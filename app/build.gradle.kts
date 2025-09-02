@@ -1,3 +1,4 @@
+import de.undercouch.gradle.tasks.download.Download
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
@@ -5,6 +6,14 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.download)
+}
+
+tasks.register("downloadDB", type = Download::class) {
+    src("https://naturblick.museumfuernaturkunde.berlin/django/app-content/db")
+    dest(layout.buildDirectory.file("assets/django-db.sqlite3"))
+    readTimeout(60000)
+    overwrite(false)
 }
 
 android {
@@ -34,6 +43,9 @@ android {
                 "proguard-rules.pro"
             )
         }
+        debug {
+            applicationIdSuffix = ".debug"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -47,10 +59,17 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets.named("main") {
+        assets {
+            srcDir(layout.buildDirectory.dir("assets"))
+        }
+    }
+    tasks.named("preBuild") {
+        dependsOn(tasks.named("downloadDB"))
+    }
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
