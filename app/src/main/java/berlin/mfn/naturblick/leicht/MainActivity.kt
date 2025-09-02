@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2025 Museum für Naturkunde Berlin.
+ * This code is licensed under MIT license (see LICENSE.txt for details)
+ */
+
 package berlin.mfn.naturblick.leicht
 
 import android.os.Bundle

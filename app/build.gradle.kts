@@ -1,3 +1,6 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -12,15 +15,20 @@ android {
         applicationId = "berlin.mfn.naturblick.leicht"
         minSdk = 25
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        val versionProperties = Properties().apply {
+            file("../version.properties").inputStream().use { fis ->
+                load(fis)
+            }
+        }
+        versionCode = versionProperties.getProperty("version.code").toInt()
+        versionName = versionProperties.getProperty("version.name")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
+        }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -31,8 +39,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_11
+        }
     }
     buildFeatures {
         compose = true
