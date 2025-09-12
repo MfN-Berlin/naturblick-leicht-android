@@ -7,12 +7,15 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.android.ksp)
+
     alias(libs.plugins.download)
+    alias(libs.plugins.room)
 }
 
 tasks.register("downloadDB", type = Download::class) {
-    src("https://naturblick.museumfuernaturkunde.berlin/django/app-content/db")
-    dest(layout.buildDirectory.file("assets/django-db.sqlite3"))
+    src("https://staging.naturblick.museumfuernaturkunde.berlin/django/app-content/leicht-db")
+    dest(layout.buildDirectory.file("assets/django-leicht-db.sqlite3"))
     readTimeout(60000)
     overwrite(false)
 }
@@ -33,7 +36,6 @@ tasks.register("downloadImages") {
             download.run {
                 src("$server$imageUrl")
                 dest(destFile)
-                readTimeout(60000)
                 overwrite(false)
             }
         }
@@ -58,6 +60,10 @@ android {
         versionName = versionProperties.getProperty("version.name")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        room {
+            schemaDirectory("$projectDir/schemas")
+        }
     }
 
     buildTypes {
@@ -106,4 +112,10 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     debugImplementation(libs.androidx.ui.tooling)
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    implementation(libs.androidx.lifecycle.compose)
+    implementation(libs.androidx.datastore)
+    ksp(libs.room.compiler)
+
 }
