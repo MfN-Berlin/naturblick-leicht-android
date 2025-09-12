@@ -5,32 +5,33 @@
 
 package berlin.mfn.naturblick.leicht.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
+import berlin.mfn.naturblick.leicht.data.ObservedSpeciesStore
 import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.data.SpeciesRepo
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import berlin.mfn.naturblick.leicht.data.room.Db
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-class SpeciesViewModel(
-    private val repo: SpeciesRepo
-) : ViewModel() {
+@OptIn(ExperimentalCoroutinesApi::class)
+class SpeciesViewModel(app: Application): AndroidViewModel(app) {
 
-    private val _species = MutableStateFlow<List<Species>>(emptyList())
-    val species: StateFlow<List<Species>> = _species.asStateFlow()
-
-    fun loadSpecies() {
-        viewModelScope.launch {
-            _species.value = repo.getSpecies()
+    private val dbSpecies = Db.getDb(application).speciesDao().getSpecies()
+    val species = dbSpecies.flatMapLatest { species ->
+        ObservedSpeciesStore.observedIdsFlow(application).map { selectedSpecies ->
+            species.map { s ->
+                Species(s, selectedSpecies.contains(s.id))
+            }
         }
     }
 
-    fun setObserved(speciesId: Int, isObserved: Boolean) {
+    fun toggleObserved(speciesId: Int) {
         viewModelScope.launch {
-            repo.setObserved(speciesId, isObserved)
-            _species.value = repo.getSpecies()
+            ObservedSpeciesStore.toggleObserved(application, speciesId)
         }
     }
 }

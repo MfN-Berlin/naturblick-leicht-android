@@ -5,9 +5,13 @@
 
 package berlin.mfn.naturblick.leicht.data
 
+import berlin.mfn.naturblick.leicht.data.room.DbSpecies
+
 data class Species(
     val id: Int,
     val name: String,
     val imageUrl: String,
     val isObserved: Boolean = false
-)
+) {
+    constructor(s: DbSpecies, isObserved: Boolean): this(s.id, s.name, s.imageUrl, isObserved)
+}

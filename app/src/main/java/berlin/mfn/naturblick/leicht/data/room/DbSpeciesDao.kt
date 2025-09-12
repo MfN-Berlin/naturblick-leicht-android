@@ -8,10 +8,11 @@ package berlin.mfn.naturblick.leicht.data.room
 import androidx.room.Dao
 import androidx.room.Query
 import berlin.mfn.naturblick.leicht.data.Species
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface DbSpeciesDao {
 
     @Query("SELECT * FROM species")
-    suspend fun getSpecies(): List<DbSpecies>
+    fun getSpecies(): Flow<List<DbSpecies>>
 }

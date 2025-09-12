@@ -60,12 +60,10 @@ android {
         versionName = versionProperties.getProperty("version.name")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        room {
-            schemaDirectory("$projectDir/schemas")
-        }
     }
-
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
     buildTypes {
         release {
             isMinifyEnabled = true
