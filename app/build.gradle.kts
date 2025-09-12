@@ -1,5 +1,6 @@
 import de.undercouch.gradle.tasks.download.Download
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.net.URL
 import java.util.Properties
 
 plugins {
@@ -15,6 +16,30 @@ tasks.register("downloadDB", type = Download::class) {
     readTimeout(60000)
     overwrite(false)
 }
+
+tasks.register("downloadImages") {
+    doLast {
+        val server = "https://staging.naturblick.museumfuernaturkunde.berlin"
+        val csvUrl = "$server/django/app-content/leicht-image-list/"
+        val csvContent = URL(csvUrl).readText().lines()
+            
+        val assetsDir = file("${projectDir}/src/main/assets")
+        assetsDir.mkdirs()
+
+        csvContent.forEach { imageUrl ->
+            val fileName = imageUrl.substring(imageUrl.lastIndexOf('/') + 1)
+
+            val destFile = File(assetsDir, fileName)
+            download.run {
+                src("$server$imageUrl")
+                dest(destFile)
+                readTimeout(60000)
+                overwrite(false)
+            }
+        }
+    }
+}
+
 
 android {
     namespace = "berlin.mfn.naturblick.leicht"
@@ -33,7 +58,7 @@ android {
         versionName = versionProperties.getProperty("version.name")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        }
+    }
 
     buildTypes {
         release {
@@ -67,6 +92,7 @@ android {
     }
     tasks.named("preBuild") {
         dependsOn(tasks.named("downloadDB"))
+        dependsOn(tasks.named("downloadImages"))
     }
 }
 
