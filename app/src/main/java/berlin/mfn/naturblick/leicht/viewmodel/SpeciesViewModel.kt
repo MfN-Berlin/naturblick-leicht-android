@@ -13,19 +13,20 @@ import berlin.mfn.naturblick.leicht.data.ObservedSpeciesStore
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.room.Db
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class SpeciesViewModel(app: Application): AndroidViewModel(app) {
+class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
 
     private val dbSpecies = Db.getDb(application).speciesDao().getSpecies()
-    val species = dbSpecies.flatMapLatest { species ->
-        ObservedSpeciesStore.observedIdsFlow(application).map { selectedSpecies ->
-            species.map { s ->
-                Species(s, selectedSpecies.contains(s.id))
-            }
+
+    val species = combine(
+        dbSpecies,
+        ObservedSpeciesStore.observedIdsFlow(application)
+    ) { dbSpecies, observedIds ->
+        dbSpecies.map {
+            Species(it, it.id in observedIds)
         }
     }
 
