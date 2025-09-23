@@ -9,6 +9,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -24,43 +25,29 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.data.SpeciesRepo
-import berlin.mfn.naturblick.leicht.data.room.Db
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickLeichtTheme
 import berlin.mfn.naturblick.leicht.util.AssetImage
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
-import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModelFactory
 
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val db = Db.getDb(applicationContext)
-        val repo = SpeciesRepo(db.speciesDao(), applicationContext)
-        val viewModelFactory = SpeciesViewModelFactory(repo)
-
         enableEdgeToEdge()
         setContent {
-            val viewModel: SpeciesViewModel = viewModel(factory = viewModelFactory)
-            LaunchedEffect(Unit) {
-                viewModel.loadSpecies()
-            }
-            val species by viewModel.species.collectAsState()
-
+            val viewModel: SpeciesViewModel by viewModels()
+            val species by viewModel.species.collectAsState(emptyList())
             NaturblickLeichtTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { _ ->
-                    Column {
-                        SpeciesBatch(species, setObserved = viewModel::setObserved)
+                Scaffold(modifier = Modifier.fillMaxSize()) { contentPadding ->
+                    Column(modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding())) {
+                        SpeciesBatch(species, toggleObserved = viewModel::toggleObserved)
                     }
                 }
             }
@@ -69,7 +56,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun SpeciesBatch(species: List<Species>, setObserved: (Int, Boolean) -> Unit) {
+fun SpeciesBatch(species: List<Species>, toggleObserved: (Int) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = Modifier.padding(8.dp)
@@ -84,7 +71,7 @@ fun SpeciesBatch(species: List<Species>, setObserved: (Int, Boolean) -> Unit) {
                         color = if (s.isObserved) Color.Green else Color.Transparent,
                         shape = RoundedCornerShape(8.dp)
                     )
-                    .clickable { setObserved(s.id, !s.isObserved) }
+                    .clickable { toggleObserved(s.id) }
                     .padding(8.dp)
             ) {
                 //TODO: remove substring if imageUrl served correctly by django
