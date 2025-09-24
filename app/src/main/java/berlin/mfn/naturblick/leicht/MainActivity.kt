@@ -12,6 +12,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,16 +23,23 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -43,6 +51,7 @@ import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 
 class MainActivity : ComponentActivity() {
 
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -50,22 +59,41 @@ class MainActivity : ComponentActivity() {
             val viewModel: SpeciesViewModel by viewModels()
             val species by viewModel.species.collectAsState(emptyList())
             var selectedSpeciesId by remember { mutableStateOf<Int?>(null) }
+            val selectedSpecies = species.firstOrNull { it.id == selectedSpeciesId }
 
             NaturblickLeichtTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { contentPadding ->
-                    Column(modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding())) {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    topBar = {
+                        TopAppBar(
+                            title = {
+                                Text(
+                                    text = selectedSpecies?.name ?: "Naturblick Leicht"
+                                )
+                            },
+                            navigationIcon = {
+                                if (selectedSpecies != null) {
+                                    IconButton(onClick = { selectedSpeciesId = null }) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                            contentDescription = "Zurück"
+                                        )
+                                    }
+                                }
+                            }
+                        )
+                    }
+                ) { contentPadding ->
+                    Column(modifier = Modifier.padding(contentPadding)) {
                         if (selectedSpeciesId == null) {
                             SpeciesBatch(species) { s ->
                                 selectedSpeciesId = s.id
                             }
                         } else {
-                            val current = species.firstOrNull { it.id == selectedSpeciesId }
                             Portrait(
-                                species = current!!,
-                                toggleObserved = { viewModel.toggleObserved(current.id) }
-                            ) {
-                                selectedSpeciesId = null
-                            }
+                                species = selectedSpecies!!,
+                                toggleObserved = { viewModel.toggleObserved(selectedSpecies.id) }
+                            )
                         }
                     }
                 }
@@ -75,24 +103,38 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Portrait(species: Species, toggleObserved: () -> Unit, onBack: () -> Unit) {
+fun Portrait(species: Species, toggleObserved: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
-            .border(
-                width = if (species.isObserved) 2.dp else 0.dp,
-                color = if (species.isObserved) Color.Green else Color.Transparent,
-                shape = RoundedCornerShape(8.dp)
-            )
     ) {
-        Button(onClick = onBack) {
-            Text("Zurück")
-        }
-        AssetImage(species.imageUrl.substring(species.imageUrl.lastIndexOf("/") + 1))
-        Text(text = species.name, style = MaterialTheme.typography.headlineMedium)
+        SpeciesImage(species)
         Button(onClick = toggleObserved) {
             Text(if (species.isObserved) "Doch nicht gesehen" else "Gesehen")
+        }
+    }
+}
+
+@Composable
+fun SpeciesImage(species: Species) {
+    Box(
+        modifier = Modifier,
+        contentAlignment = Alignment.Center
+    ) {
+        AssetImage(
+            species.imageUrl.substring(species.imageUrl.lastIndexOf("/") + 1)
+        )
+
+        if (species.isObserved) {
+            Icon(
+                imageVector = Icons.Default.CheckCircle,
+                contentDescription = "Gesehen",
+                tint = Color.Green,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(4.dp)
+            )
         }
     }
 }
