@@ -5,12 +5,13 @@
 
 package berlin.mfn.naturblick.leicht
 
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
@@ -42,10 +42,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickLeichtTheme
-import berlin.mfn.naturblick.leicht.util.AssetImage
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 
 
@@ -116,15 +117,49 @@ fun Portrait(species: Species, toggleObserved: () -> Unit) {
     }
 }
 
+
 @Composable
-fun SpeciesImage(species: Species) {
+fun SpeciesBatch(species: List<Species>, selectSpecies: (Species) -> Unit) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        modifier = Modifier.padding(8.dp)
+    ) {
+        items(species) { s ->
+            Column(
+                modifier = Modifier
+                    .padding(8.dp)
+                    .fillMaxWidth()
+                    .clickable { selectSpecies(s) }
+                    .padding(8.dp)
+            ) {
+                SpeciesImage(s)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = s.name
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun SpeciesImage(species: Species, contentDescription: String? = null) {
+    val context = LocalContext.current
+    val assetManager = context.assets
+
     Box(
         modifier = Modifier,
         contentAlignment = Alignment.Center
     ) {
-        AssetImage(
-            species.imageUrl.substring(species.imageUrl.lastIndexOf("/") + 1)
-        )
+        //TODO: remove substring if imageUrl served correctly by django
+        assetManager.open(species.imageUrl.substring(species.imageUrl.lastIndexOf("/") + 1))
+            .use { inputStream ->
+                val bitmap = BitmapFactory.decodeStream(inputStream)
+                Image(
+                    bitmap = bitmap.asImageBitmap(),
+                    contentDescription = contentDescription
+                )
+            }
 
         if (species.isObserved) {
             Icon(
@@ -138,34 +173,3 @@ fun SpeciesImage(species: Species) {
         }
     }
 }
-
-@Composable
-fun SpeciesBatch(species: List<Species>, selectSpecies: (Species) -> Unit) {
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = Modifier.padding(8.dp)
-    ) {
-        items(species) { s ->
-            Column(
-                modifier = Modifier
-                    .padding(8.dp)
-                    .fillMaxWidth()
-                    .border(
-                        width = if (s.isObserved) 2.dp else 0.dp,
-                        color = if (s.isObserved) Color.Green else Color.Transparent,
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .clickable { selectSpecies(s) }
-                    .padding(8.dp)
-            ) {
-                //TODO: remove substring if imageUrl served correctly by django
-                AssetImage(s.imageUrl.substring(s.imageUrl.lastIndexOf("/") + 1))
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = s.name
-                )
-            }
-        }
-    }
-}
-
