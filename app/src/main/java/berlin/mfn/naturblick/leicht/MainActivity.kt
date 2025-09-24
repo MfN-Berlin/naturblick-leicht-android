@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickLeichtTheme
@@ -145,22 +146,22 @@ fun SpeciesBatch(species: List<Species>, selectSpecies: (Species) -> Unit) {
 @Composable
 fun SpeciesImage(species: Species, contentDescription: String? = null) {
     val context = LocalContext.current
-    val assetManager = context.assets
 
     Box(
         modifier = Modifier,
         contentAlignment = Alignment.Center
     ) {
-        //TODO: remove substring if imageUrl served correctly by django
-        assetManager.open(species.imageUrl.substring(species.imageUrl.lastIndexOf("/") + 1))
-            .use { inputStream ->
-                val bitmap = BitmapFactory.decodeStream(inputStream)
-                Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = contentDescription
-                )
-            }
+        val name = "species_${species.id}"
 
+        val drawableId = remember(name) {
+            context.resources.getIdentifier(
+                name,
+                "drawable",
+                context.packageName
+            )
+        }
+
+        Image(painterResource(drawableId), contentDescription = contentDescription)
         if (species.isObserved) {
             Icon(
                 imageVector = Icons.Default.CheckCircle,
