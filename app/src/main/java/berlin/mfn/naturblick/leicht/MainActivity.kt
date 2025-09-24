@@ -22,11 +22,16 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -44,10 +49,24 @@ class MainActivity : ComponentActivity() {
         setContent {
             val viewModel: SpeciesViewModel by viewModels()
             val species by viewModel.species.collectAsState(emptyList())
+            var selectedSpeciesId by remember { mutableStateOf<Int?>(null) }
+
             NaturblickLeichtTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { contentPadding ->
                     Column(modifier = Modifier.padding(bottom = contentPadding.calculateBottomPadding())) {
-                        SpeciesBatch(species, toggleObserved = viewModel::toggleObserved)
+                        if (selectedSpeciesId == null) {
+                            SpeciesBatch(species) { s ->
+                                selectedSpeciesId = s.id
+                            }
+                        } else {
+                            val current = species.firstOrNull { it.id == selectedSpeciesId }
+                            Portrait(
+                                species = current!!,
+                                toggleObserved = { viewModel.toggleObserved(current.id) }
+                            ) {
+                                selectedSpeciesId = null
+                            }
+                        }
                     }
                 }
             }
@@ -56,7 +75,30 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun SpeciesBatch(species: List<Species>, toggleObserved: (Int) -> Unit) {
+fun Portrait(species: Species, toggleObserved: () -> Unit, onBack: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+            .border(
+                width = if (species.isObserved) 2.dp else 0.dp,
+                color = if (species.isObserved) Color.Green else Color.Transparent,
+                shape = RoundedCornerShape(8.dp)
+            )
+    ) {
+        Button(onClick = onBack) {
+            Text("Zurück")
+        }
+        AssetImage(species.imageUrl.substring(species.imageUrl.lastIndexOf("/") + 1))
+        Text(text = species.name, style = MaterialTheme.typography.headlineMedium)
+        Button(onClick = toggleObserved) {
+            Text(if (species.isObserved) "Doch nicht gesehen" else "Gesehen")
+        }
+    }
+}
+
+@Composable
+fun SpeciesBatch(species: List<Species>, selectSpecies: (Species) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = Modifier.padding(8.dp)
@@ -71,7 +113,7 @@ fun SpeciesBatch(species: List<Species>, toggleObserved: (Int) -> Unit) {
                         color = if (s.isObserved) Color.Green else Color.Transparent,
                         shape = RoundedCornerShape(8.dp)
                     )
-                    .clickable { toggleObserved(s.id) }
+                    .clickable { selectSpecies(s) }
                     .padding(8.dp)
             ) {
                 //TODO: remove substring if imageUrl served correctly by django
