@@ -24,15 +24,11 @@ tasks.register("downloadImages") {
     doLast {
         val server = "https://staging.naturblick.museumfuernaturkunde.berlin"
         val csvUrl = "$server/django/app-content/leicht-image-list/"
-        val csvContent = URL(csvUrl).readText().lines()
-            
-        val assetsDir = file("${projectDir}/src/main/assets")
-        assetsDir.mkdirs()
-
-        csvContent.forEach { imageUrl ->
-            val fileName = imageUrl.substring(imageUrl.lastIndexOf('/') + 1)
-
-            val destFile = File(assetsDir, fileName)
+        val csvContent = URL(csvUrl).readText().lines().map { it.split(",") }.filter {it.size == 2}
+        csvContent.forEach { line ->
+            val imageUrl = line[0]
+            val speciesId = line[1].toInt()
+            val destFile = layout.buildDirectory.file("generated/downloaded-res/drawable-nodpi/species_$speciesId.jpg".lowercase())
             download.run {
                 src("$server$imageUrl")
                 dest(destFile)
@@ -90,6 +86,9 @@ android {
         compose = true
     }
     sourceSets.named("main") {
+        res {
+            srcDir(layout.buildDirectory.dir("generated/downloaded-res"))
+        }
         assets {
             srcDir(layout.buildDirectory.dir("assets"))
         }
