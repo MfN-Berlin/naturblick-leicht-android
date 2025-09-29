@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -50,7 +51,7 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun AppScaffold(
-        navigationIcon: @Composable (() -> Unit) = {},
+        navController: NavController,
         content: @Composable (PaddingValues) -> Unit
     ) {
         Scaffold(
@@ -58,7 +59,18 @@ class MainActivity : ComponentActivity() {
             topBar = {
                 TopAppBar(
                     title = { Text("Naturblick Leicht") },
-                    navigationIcon = navigationIcon
+                    navigationIcon = if (navController.previousBackStackEntry != null) {
+                        {
+                            IconButton(onClick = { navController.navigateUp() }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = "Zurück"
+                                )
+                            }
+                        }
+                    } else {
+                        {}
+                    }
                 )
             },
             content = { contentPadding ->
@@ -81,7 +93,7 @@ class MainActivity : ComponentActivity() {
             NaturblickLeichtTheme {
                 NavHost(navController = navController, startDestination = NavDest.SpeciesList) {
                     composable<NavDest.SpeciesList> {
-                        AppScaffold {
+                        AppScaffold(navController) {
                             SpeciesListScreen(species) { selectedSpecies ->
                                 navController.navigate(
                                     route = NavDest.SpeciesPortrait(
@@ -93,15 +105,7 @@ class MainActivity : ComponentActivity() {
                     }
                     composable<NavDest.SpeciesPortrait> { backStackEntry ->
                         val speciesPortrait: NavDest.SpeciesPortrait = backStackEntry.toRoute()
-                        AppScaffold(
-                            navigationIcon = {
-                                IconButton(onClick = { navController.navigateUp() }) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                        contentDescription = "Zurück"
-                                    )
-                                }
-                            }) {
+                        AppScaffold(navController) {
                             SpeciesPortraitScreen(
                                 speciesId = speciesPortrait.speciesId,
                                 viewModel
