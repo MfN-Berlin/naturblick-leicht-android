@@ -10,6 +10,9 @@ download = "5.6.0"
 room = "2.7.2"
 lifecycleCompose = "2.9.3"
 datastore = "1.1.7"
+nav = "2.9.5"
+ser = "2.2.10"
+json = "1.9.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -26,7 +29,7 @@ room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room"}
 androidx-lifecycle-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleCompose" }
 androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
-
+androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "nav" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -35,3 +38,5 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 download = { id = "de.undercouch.download", version.ref = "download"}
 room = { id = "androidx.room", version.ref = "room"}
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "ser" }
+
