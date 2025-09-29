@@ -13,7 +13,9 @@ import berlin.mfn.naturblick.leicht.data.ObservedSpeciesStore
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.room.Db
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -29,6 +31,13 @@ class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
             Species(it, it.id in observedIds)
         }
     }
+
+    fun getSpecies(id: Int): Flow<Species?> {
+        return species.map { list ->
+            list.find { it.id == id }
+        }
+    }
+
 
     fun toggleObserved(speciesId: Int) {
         viewModelScope.launch {

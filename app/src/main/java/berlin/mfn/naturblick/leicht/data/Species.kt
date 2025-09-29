@@ -6,7 +6,9 @@
 package berlin.mfn.naturblick.leicht.data
 
 import berlin.mfn.naturblick.leicht.data.room.DbSpecies
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Species(
     val id: Int,
     val name: String,

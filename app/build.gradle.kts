@@ -11,6 +11,7 @@ plugins {
 
     alias(libs.plugins.download)
     alias(libs.plugins.room)
+    alias(libs.plugins.serialization)
 }
 
 tasks.register("downloadDB", type = Download::class) {
@@ -113,6 +114,7 @@ dependencies {
     implementation(libs.room.ktx)
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.datastore)
-    ksp(libs.room.compiler)
+    implementation(libs.androidx.navigation)
 
+    ksp(libs.room.compiler)
 }
