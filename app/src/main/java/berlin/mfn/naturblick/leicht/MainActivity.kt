@@ -10,15 +10,22 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -26,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -52,6 +60,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun AppScaffold(
         navController: NavController,
+        bottomBar: @Composable (() -> Unit) = {},
         content: @Composable (PaddingValues) -> Unit
     ) {
         Scaffold(
@@ -77,7 +86,8 @@ class MainActivity : ComponentActivity() {
                 Column(modifier = Modifier.padding(contentPadding)) {
                     content(contentPadding)
                 }
-            }
+            },
+            bottomBar = bottomBar
         )
     }
 
@@ -105,7 +115,37 @@ class MainActivity : ComponentActivity() {
                     }
                     composable<NavDest.SpeciesPortrait> { backStackEntry ->
                         val speciesPortrait: NavDest.SpeciesPortrait = backStackEntry.toRoute()
-                        AppScaffold(navController) {
+                        AppScaffold(navController, bottomBar = {
+                            Row(
+                                modifier = Modifier
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .padding(12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Button(
+                                    { navController.navigateUp() },
+                                    shape = RoundedCornerShape(50),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    )
+                                ) {
+                                    Text("Zurück")
+                                }
+                                Button(
+                                    { viewModel.toggleObserved(speciesPortrait.speciesId) },
+                                    shape = RoundedCornerShape(50),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.secondary,
+                                        contentColor = MaterialTheme.colorScheme.onSecondary
+                                    )
+                                ) {
+                                    Text(if (species.first {
+                                            it.id == speciesPortrait.speciesId
+                                        }.isObserved) "Nicht gesehen" else "Gesehen")
+                                }
+                            }
+                        }) {
                             SpeciesPortraitScreen(
                                 speciesId = speciesPortrait.speciesId,
                                 viewModel
