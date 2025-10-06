@@ -34,7 +34,7 @@ fun SpeciesListScreen(species: List<Species>, onNavigateToSpeciesPortrait: (Spec
                     .clickable { onNavigateToSpeciesPortrait(s) }
                     .padding(8.dp)
             ) {
-                SpeciesImage(s)
+                SpeciesImage(s, SpeciesImageType.AVATAR)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = s.name

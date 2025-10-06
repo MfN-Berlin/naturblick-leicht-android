@@ -8,6 +8,8 @@ package berlin.mfn.naturblick.leicht.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,16 +22,23 @@ import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 @Composable
 fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
-    species?.let {
+    species?.let { species ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
-            SpeciesImage(it)
-            Button(onClick = { viewModel.toggleObserved(it.id) }) {
-                Text(if (it.isObserved) "Doch nicht gesehen" else "Gesehen")
+            SpeciesImage(species, SpeciesImageType.AVATAR)
+            SpeciesSound(species)
+            species.recognize.split("#").forEach {
+                Text(it)
             }
+            SpeciesImage(species, SpeciesImageType.RECOGNIZE)
+            species.goodToKnow.split("#").forEach {
+                Text(it)
+            }
+            SpeciesImage(species, SpeciesImageType.GOODTOKNOW)
         }
     }
 }

@@ -5,7 +5,6 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -17,21 +16,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 
+enum class SpeciesImageType(val prefix: String) {
+    AVATAR("avatar"),
+    RECOGNIZE("recognize"),
+    GOODTOKNOW("goodtoknow")
+}
+
 @Composable
-fun SpeciesImage(species: Species, contentDescription: String? = null) {
+fun SpeciesImage(species: Species, speciesImageType: SpeciesImageType, contentDescription: String? = null) {
     val context = LocalContext.current
 
     Box(
         modifier = Modifier,
         contentAlignment = Alignment.Center
     ) {
-        val name = "species_${species.id}"
+        val name = "${speciesImageType.prefix}_${species.id}"
 
         val drawableId = remember(name) {
             context.resources.getIdentifier(

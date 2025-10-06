@@ -25,15 +25,28 @@ tasks.register("downloadImages") {
     doLast {
         val server = "https://staging.naturblick.museumfuernaturkunde.berlin"
         val csvUrl = "$server/django/app-content/leicht-image-list/"
-        val csvContent = URL(csvUrl).readText().lines().map { it.split(",") }.filter {it.size == 2}
+        val csvContent =
+            URL(csvUrl).readText().lines().map { it.split(",") }.filter { it.size == 3 }
         csvContent.forEach { line ->
-            val imageUrl = line[0]
-            val speciesId = line[1].toInt()
-            val destFile = layout.buildDirectory.file("generated/downloaded-res/drawable-nodpi/species_$speciesId.jpg".lowercase())
-            download.run {
-                src("$server$imageUrl")
-                dest(destFile)
-                overwrite(false)
+            val prefix = line[0]
+            val imageUrl = line[1]
+            val speciesId = line[2].toInt()
+            if (prefix != "audio") {
+                val destFile =
+                    layout.buildDirectory.file("generated/downloaded-res/drawable-nodpi/${prefix}_$speciesId.jpg".lowercase())
+                download.run {
+                    src("$server$imageUrl")
+                    dest(destFile)
+                    overwrite(false)
+                }
+            } else {
+                val destFile =
+                    layout.buildDirectory.file("generated/downloaded-res/raw/${prefix}_$speciesId.mp3".lowercase())
+                download.run {
+                    src("$server$imageUrl")
+                    dest(destFile)
+                    overwrite(false)
+                }
             }
         }
     }

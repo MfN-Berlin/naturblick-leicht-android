@@ -13,7 +13,16 @@ data class Species(
     val id: Int,
     val name: String,
     val imageUrl: String,
+    val recognize: String,
+    val goodToKnow: String,
     val isObserved: Boolean = false
 ) {
-    constructor(s: DbSpecies, isObserved: Boolean): this(s.id, s.name, s.imageUrl, isObserved)
+    constructor(s: DbSpecies, isObserved: Boolean) : this(
+        s.id,
+        s.name,
+        s.imageUrl,
+        s.recognize,
+        s.goodToKnow,
+        isObserved
+    )
 }
