@@ -10,23 +10,23 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -41,7 +41,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
-import berlin.mfn.naturblick.leicht.ui.theme.NaturblickLeichtTheme
+import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.serialization.Serializable
 
@@ -60,14 +60,16 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun AppScaffold(
         navController: NavController,
+        title: String = "Naturblick Leicht",
         bottomBar: @Composable (() -> Unit) = {},
-        content: @Composable (PaddingValues) -> Unit
+        content: @Composable (PaddingValues) -> Unit,
     ) {
         Scaffold(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize(),
             topBar = {
                 TopAppBar(
-                    title = { Text("Naturblick Leicht") },
+                    title = { Text(title) },
                     navigationIcon = if (navController.previousBackStackEntry != null) {
                         {
                             IconButton(onClick = { navController.navigateUp() }) {
@@ -100,56 +102,57 @@ class MainActivity : ComponentActivity() {
             val viewModel: SpeciesViewModel by viewModels()
             val species by viewModel.species.collectAsState(emptyList())
 
-            NaturblickLeichtTheme {
-                NavHost(navController = navController, startDestination = NavDest.SpeciesList) {
-                    composable<NavDest.SpeciesList> {
-                        AppScaffold(navController) {
-                            SpeciesListScreen(species) { selectedSpecies ->
-                                navController.navigate(
-                                    route = NavDest.SpeciesPortrait(
-                                        selectedSpecies.id
+            NaturblickTheme {
+                Surface {
+                    NavHost(navController = navController, startDestination = NavDest.SpeciesList) {
+                        composable<NavDest.SpeciesList> {
+                            AppScaffold(navController) {
+                                SpeciesListScreen(species) { selectedSpecies ->
+                                    navController.navigate(
+                                        route = NavDest.SpeciesPortrait(
+                                            selectedSpecies.id
+                                        )
                                     )
-                                )
+                                }
                             }
                         }
-                    }
-                    composable<NavDest.SpeciesPortrait> { backStackEntry ->
-                        val speciesPortrait: NavDest.SpeciesPortrait = backStackEntry.toRoute()
-                        AppScaffold(navController, bottomBar = {
-                            Row(
-                                modifier = Modifier
-                                    .background(MaterialTheme.colorScheme.surface)
-                                    .padding(12.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                Button(
-                                    { navController.navigateUp() },
-                                    shape = RoundedCornerShape(50),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    )
-                                ) {
-                                    Text("Zurück")
-                                }
-                                Button(
-                                    { viewModel.toggleObserved(speciesPortrait.speciesId) },
-                                    shape = RoundedCornerShape(50),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.secondary,
-                                        contentColor = MaterialTheme.colorScheme.onSecondary
-                                    )
-                                ) {
-                                    Text(if (species.first {
-                                            it.id == speciesPortrait.speciesId
-                                        }.isObserved) "Nicht gesehen" else "Gesehen")
-                                }
+                        composable<NavDest.SpeciesPortrait> { backStackEntry ->
+                            val speciesPortrait: NavDest.SpeciesPortrait = backStackEntry.toRoute()
+                            val selectedSpecies =
+                                species.first { it.id == speciesPortrait.speciesId }
+                            AppScaffold(
+                                navController,
+                                title = selectedSpecies.name,
+                                bottomBar = {
+                                    BottomAppBar {
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            FilledTonalButton(
+                                                { navController.navigateUp() },
+                                                modifier = Modifier.weight(1f)
+                                            ) {
+                                                Text("Zurück")
+                                            }
+                                            Button(
+                                                {
+                                                    viewModel.toggleObserved(speciesPortrait.speciesId)
+                                                },
+                                                modifier = Modifier.weight(1f)
+                                            ) {
+                                                Text(if (species.first {
+                                                        it.id == speciesPortrait.speciesId
+                                                    }.isObserved) "Nicht gesehen" else "Gesehen")
+                                            }
+                                        }
+                                    }
+                                }) {
+                                SpeciesPortraitScreen(
+                                    speciesId = speciesPortrait.speciesId,
+                                    viewModel
+                                )
                             }
-                        }) {
-                            SpeciesPortraitScreen(
-                                speciesId = speciesPortrait.speciesId,
-                                viewModel
-                            )
                         }
                     }
                 }

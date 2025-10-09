@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,11 +35,13 @@ fun SpeciesListScreen(species: List<Species>, onNavigateToSpeciesPortrait: (Spec
                     .clickable { onNavigateToSpeciesPortrait(s) }
                     .padding(8.dp)
             ) {
-                SpeciesImage(s, SpeciesImageType.AVATAR)
+                SpeciesImage(s, SpeciesImageType.AVATAR) {
+                    if (s.isObserved) {
+                        SeenBadge()
+                    }
+                }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = s.name
-                )
+                Text(s.name)
             }
         }
     }

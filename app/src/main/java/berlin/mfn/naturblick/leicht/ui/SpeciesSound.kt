@@ -9,7 +9,12 @@ import android.content.Context
 import android.content.res.Resources
 import android.media.MediaPlayer
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -20,30 +25,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 
 
 @Composable
-fun SpeciesSound(species: Species) {
+fun SpeciesSound(species: Species, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val name = "audio_${species.id}"
+    val mp3Id = remember(name) {
+        context.resources.getIdentifier(
+            name,
+            "raw",
+            context.packageName
+        )
+    }
 
-    Box(
-        modifier = Modifier,
-        contentAlignment = Alignment.Center
-    ) {
-        val name = "audio_${species.id}"
-
-        val mp3Id = remember(name) {
-            context.resources.getIdentifier(
-                name,
-                "raw",
-                context.packageName
-            )
-        }
-
-        if (context.resourceExists(mp3Id)) {
-            PlayMp3Button(mp3Id, context)
-        }
+    if (context.resourceExists(mp3Id)) {
+        PlayMp3Button(mp3Id, context, modifier)
     }
 }
 
@@ -57,7 +56,7 @@ fun Context.resourceExists(resId: Int): Boolean {
 }
 
 @Composable
-fun PlayMp3Button(mp3Id: Int, context: Context) {
+fun PlayMp3Button(mp3Id: Int, context: Context, modifier: Modifier = Modifier) {
     var mediaPlayer: MediaPlayer? by remember { mutableStateOf(null) }
 
     Button(onClick = {
@@ -70,7 +69,12 @@ fun PlayMp3Button(mp3Id: Int, context: Context) {
             }
             start()
         }
-    }) {
+    }, modifier = modifier) {
+        Icon(
+            imageVector = Icons.Default.PlayArrow,
+            contentDescription = "Play sound"
+        )
+        Spacer(Modifier.width(6.dp))
         Text("Anhören")
     }
 
