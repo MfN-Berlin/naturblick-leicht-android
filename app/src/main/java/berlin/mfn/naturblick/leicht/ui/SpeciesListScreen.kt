@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,7 +21,10 @@ import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 
 @Composable
-fun SpeciesListScreen(species: List<Species>, onNavigateToSpeciesPortrait: (Species) -> Unit) {
+fun SpeciesListScreen(
+    species: List<Species>,
+    onNavigateToSpeciesPortrait: (Species) -> Unit
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = Modifier.padding(8.dp)

@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +18,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.BottomAppBar
@@ -25,6 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -100,19 +104,48 @@ class MainActivity : ComponentActivity() {
         setContent {
             val navController = rememberNavController()
             val viewModel: SpeciesViewModel by viewModels()
-            val species by viewModel.species.collectAsState(emptyList())
+            val species by viewModel.speciesForSelectedLevel.collectAsState(emptyList())
+            val levels by viewModel.levels.collectAsState(emptyList())
+            val selectedLevel by viewModel.selectedLevel.collectAsState(1)
 
             NaturblickTheme {
                 Surface {
                     NavHost(navController = navController, startDestination = NavDest.SpeciesList) {
                         composable<NavDest.SpeciesList> {
-                            AppScaffold(navController) {
-                                SpeciesListScreen(species) { selectedSpecies ->
-                                    navController.navigate(
-                                        route = NavDest.SpeciesPortrait(
-                                            selectedSpecies.id
+                            AppScaffold(navController, bottomBar = {
+                                BottomAppBar {
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        modifier = Modifier
+                                            .padding(16.dp)
+                                    ) {
+                                        levels.forEach { level ->
+                                            IconButton(
+                                                onClick = { viewModel.setSelectedLevel(level) },
+                                                modifier = Modifier
+                                                    .size(48.dp)
+                                                    .background(
+                                                        color = if (level == selectedLevel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Text(
+                                                    text = level.toString(),
+                                                    color = if (level == selectedLevel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }) {
+                                Column {
+                                    SpeciesListScreen(species) { selectedSpecies ->
+                                        navController.navigate(
+                                            route = NavDest.SpeciesPortrait(
+                                                selectedSpecies.id
+                                            )
                                         )
-                                    )
+                                    }
                                 }
                             }
                         }

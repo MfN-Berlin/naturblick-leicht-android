@@ -15,6 +15,7 @@ data class Species(
     val imageUrl: String,
     val recognize: String,
     val goodToKnow: String,
+    val level: Int,
     val isObserved: Boolean = false
 ) {
     constructor(s: DbSpecies, isObserved: Boolean) : this(
@@ -23,6 +24,7 @@ data class Species(
         s.imageUrl,
         s.recognize,
         s.goodToKnow,
+        s.level,
         isObserved
     )
 }
