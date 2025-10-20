@@ -21,7 +21,10 @@ import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 
 @Composable
-fun SpeciesListScreen(species: List<Species>, onNavigateToSpeciesPortrait: (Species) -> Unit) {
+fun SpeciesListScreen(
+    species: List<Species>,
+    onNavigateToSpeciesPortrait: (Species) -> Unit
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         modifier = Modifier.padding(8.dp)
@@ -34,11 +37,13 @@ fun SpeciesListScreen(species: List<Species>, onNavigateToSpeciesPortrait: (Spec
                     .clickable { onNavigateToSpeciesPortrait(s) }
                     .padding(8.dp)
             ) {
-                SpeciesImage(s, SpeciesImageType.AVATAR)
+                SpeciesImage(s, SpeciesImageType.AVATAR) {
+                    if (s.isObserved) {
+                        SeenBadge()
+                    }
+                }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = s.name
-                )
+                Text(s.name)
             }
         }
     }
