@@ -14,7 +14,7 @@ plugins {
     alias(libs.plugins.serialization)
 }
 
-val server = "http://127.0.0.1:8000"// "https://staging.naturblick.museumfuernaturkunde.berlin/django"
+val server = "https://staging.naturblick.museumfuernaturkunde.berlin/django"
 
 tasks.register("downloadDB", type = Download::class) {
     src("$server/app-content/leicht-db")
