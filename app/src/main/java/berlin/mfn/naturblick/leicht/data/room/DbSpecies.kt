@@ -10,7 +10,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(
-    tableName = "species"
+    tableName = "portrait"
 )
 data class DbSpecies(
     @PrimaryKey @ColumnInfo(name = "rowid") val id: Int,

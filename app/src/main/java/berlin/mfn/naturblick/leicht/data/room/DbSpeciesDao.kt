@@ -13,6 +13,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface DbSpeciesDao {
 
-    @Query("SELECT * FROM species")
+    @Query("SELECT * FROM portrait")
     fun getSpecies(): Flow<List<DbSpecies>>
 }
