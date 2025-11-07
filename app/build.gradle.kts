@@ -14,10 +14,10 @@ plugins {
     alias(libs.plugins.serialization)
 }
 
-val server = "https://staging.naturblick.museumfuernaturkunde.berlin/django"
+val server = "https://staging.naturblick.museumfuernaturkunde.berlin"
 
 tasks.register("downloadDB", type = Download::class) {
-    src("$server/app-content/leicht-db")
+    src("$server/django/app-content/leicht-db")
     dest(layout.buildDirectory.file("assets/django-leicht-db.sqlite3"))
     readTimeout(60000)
     overwrite(false)
@@ -25,7 +25,7 @@ tasks.register("downloadDB", type = Download::class) {
 
 tasks.register("downloadImages") {
     doLast {
-        val csvUrl = "$server/app-content/leicht-image-list/"
+        val csvUrl = "$server/django/app-content/leicht-image-list/"
         val csvContent =
             URL(csvUrl).readText().lines().map { it.split(",") }.filter { it.size == 3 }
         csvContent.forEach { line ->

@@ -24,7 +24,6 @@ import kotlinx.coroutines.launch
 class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
 
     private val dbSpecies = Db.getDb(application).speciesDao().getSpecies()
-    val level: Int = 1
 
     private val allSpecies = combine(
         dbSpecies,
