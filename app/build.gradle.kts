@@ -74,7 +74,7 @@ android {
     }
     signingConfigs {
         create("release") {
-            keyAlias = "upload"
+            keyAlias = "naturblick-leicht"
             keyPassword = System.getenv("KEY_PASSWORD")
             storeFile = file("../upload-keystore.jks")
             storePassword = System.getenv("KEYSTORE_PASSWORD")
