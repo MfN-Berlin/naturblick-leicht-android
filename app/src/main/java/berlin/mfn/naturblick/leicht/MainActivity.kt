@@ -139,7 +139,7 @@ class MainActivity : ComponentActivity() {
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Diese App begleitet dich die Natur zu erkunden.",
+                text = "Mit dieser App kannst du die Natur entdecken.",
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
@@ -149,7 +149,7 @@ class MainActivity : ComponentActivity() {
             Button(
                 onClick = onOk
             ) {
-                Text("Jetzt loslegen")
+                Text("Jetzt starten")
             }
         }
     }
