@@ -8,6 +8,11 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import berlin.mfn.naturblick.leicht.R
 
 private val lightScheme = lightColorScheme(
     primary = primaryLight,
@@ -103,9 +108,34 @@ fun NaturblickTheme(
         else -> lightScheme
     }
 
+    val Lato = Font(R.font.lato_regular, FontWeight.Normal)
+    val LatoBlack = Font(R.font.lato_black, weight = FontWeight.Black)
+    val LatoItalic = Font(R.font.lato_italic, style = FontStyle.Italic)
+    val FamilyLato = FontFamily(Lato, LatoBlack, LatoItalic)
+
+    val AppTypography = Typography().run {
+        copy(
+            displayLarge = displayLarge.copy(fontFamily = FamilyLato),
+            displayMedium = displayMedium.copy(fontFamily = FamilyLato),
+            displaySmall = displaySmall.copy(fontFamily = FamilyLato),
+            headlineLarge = headlineLarge.copy(fontFamily = FamilyLato),
+            headlineMedium = headlineMedium.copy(fontFamily = FamilyLato),
+            headlineSmall = headlineSmall.copy(fontFamily = FamilyLato),
+            titleLarge = titleLarge.copy(fontFamily = FamilyLato),
+            titleMedium = titleMedium.copy(fontFamily = FamilyLato),
+            titleSmall = titleSmall.copy(fontFamily = FamilyLato),
+            bodyLarge = bodyLarge.copy(fontFamily = FamilyLato),
+            bodyMedium = bodyMedium.copy(fontFamily = FamilyLato),
+            bodySmall = bodySmall.copy(fontFamily = FamilyLato),
+            labelLarge = labelLarge.copy(fontFamily = FamilyLato),
+            labelMedium = labelMedium.copy(fontFamily = FamilyLato),
+            labelSmall = labelSmall.copy(fontFamily = FamilyLato)
+        )
+    }
+
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography(),
+        typography = AppTypography,
         shapes = shapes,
         content = content
     )
