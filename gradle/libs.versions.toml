@@ -1,18 +1,19 @@
 [versions]
-agp = "8.12.2"
-kotlin = "2.2.10"
+agp = "8.13.2"
+kotlin = "2.4.0"
 ksp = "2.2.10-2.0.2" # Keep initial part in sync with kotlin version
 coreKtx = "1.17.0"
-lifecycleRuntimeKtx = "2.9.3"
-activityCompose = "1.10.1"
-composeBom = "2025.08.01"
-download = "5.6.0"
-room = "2.7.2"
+lifecycleRuntimeKtx = "2.10.0"
+activityCompose = "1.13.0"
+composeBom = "2026.05.01"
+download = "5.7.0"
+room = "2.8.4"
 lifecycleCompose = "2.9.3"
-datastore = "1.1.7"
-nav = "2.9.5"
+datastore = "1.2.1"
+nav = "2.9.8"
 
 [libraries]
+androidx-compose-material-icons-core = { module = "androidx.compose.material:material-icons-core" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
