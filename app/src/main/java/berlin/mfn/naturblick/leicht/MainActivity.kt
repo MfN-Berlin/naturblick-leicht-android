@@ -12,8 +12,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -27,7 +31,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -43,6 +49,10 @@ import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.serialization.Serializable
 
 sealed interface NavDest {
+
+    @Serializable
+    object Splashscreen
+
     @Serializable
     data class SpeciesPortrait(val speciesId: Int)
 
@@ -65,7 +75,18 @@ class MainActivity : ComponentActivity() {
 
             NaturblickTheme {
                 Surface {
-                    NavHost(navController = navController, startDestination = NavDest.SpeciesList) {
+                    NavHost(navController = navController, startDestination = NavDest.Splashscreen) {
+                        composable<NavDest.Splashscreen> {
+                            AppScaffold(navController, title = "") {
+                                Splashscreen {
+                                    navController.navigate(NavDest.SpeciesList) {
+                                        popUpTo(navController.graph.startDestinationId) {
+                                            inclusive = true
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         composable<NavDest.SpeciesList> {
                             AppScaffold(navController, bottomBar = {
                                 MainBottomBar(levels, viewModel::setSelectedLevel, selectedLevel)
@@ -97,6 +118,38 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    @Composable
+    private fun Splashscreen(onOk: () -> Unit) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "Willkommen bei Naturblick",
+                style = MaterialTheme.typography.headlineMedium
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "Mit dieser App kannst du die Natur entdecken.",
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            Button(
+                onClick = onOk
+            ) {
+                Text("Jetzt starten")
             }
         }
     }
