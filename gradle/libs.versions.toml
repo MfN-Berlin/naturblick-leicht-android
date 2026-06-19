@@ -1,7 +1,7 @@
 [versions]
 agp = "8.13.2"
-kotlin = "2.4.0"
-ksp = "2.2.10-2.0.2" # Keep initial part in sync with kotlin version
+kotlin = "2.3.21"
+ksp = "2.3.9"
 coreKtx = "1.17.0"
 lifecycleRuntimeKtx = "2.10.0"
 activityCompose = "1.13.0"
