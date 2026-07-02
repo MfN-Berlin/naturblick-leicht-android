@@ -1,0 +1,21 @@
+/*
+ * Copyright © 2026 Museum für Naturkunde Berlin.
+ * This code is licensed under MIT license (see LICENSE.txt for details)
+ */
+
+package berlin.mfn.naturblick.leicht.data.fieldbook
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface Fieldbook {
+    @Query("SELECT * FROM observation")
+    fun getObservations(): Flow<List<Observation>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertObservation(observation: Observation)
+}

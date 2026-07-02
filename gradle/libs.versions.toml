@@ -11,6 +11,7 @@ room = "2.8.4"
 lifecycleCompose = "2.9.3"
 datastore = "1.2.1"
 nav = "2.9.8"
+kotlinx-datetime-version = "0.8.0"
 
 [libraries]
 androidx-compose-material-icons-core = { module = "androidx.compose.material:material-icons-core" }
@@ -29,7 +30,7 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room"}
 androidx-lifecycle-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleCompose" }
 androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "nav" }
-
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime-version"}
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp"}
