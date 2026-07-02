@@ -162,7 +162,7 @@ class MainActivity : ComponentActivity() {
         NavigationBar {
             NavigationBarItem(
                 selected = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.Start::class) ?: false
+                    it.hasRoute(NavDest.Start::class)
                 } ?: false,
                 icon = {
                     Icon(

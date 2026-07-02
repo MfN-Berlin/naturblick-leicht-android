@@ -5,8 +5,10 @@
 
 package berlin.mfn.naturblick.leicht.data
 
+import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.room.DbSpecies
 import kotlinx.serialization.Serializable
+import kotlinx.datetime.LocalDate
 
 @Serializable
 data class Species(
@@ -15,14 +17,16 @@ data class Species(
     val description: String,
     val location: String,
     val initiallyVisible: Boolean,
-    val isObserved: Boolean = false
+    val observedAt: LocalDate?
 ) {
-    constructor(s: DbSpecies, isObserved: Boolean) : this(
+    constructor(s: DbSpecies, observation: Observation?) : this(
         s.id,
         s.name,
         s.description,
         s.location,
         s.initiallyVisible == 1,
-        isObserved
+        observation?.date
     )
+
+    val isObserved get() = observedAt != null
 }

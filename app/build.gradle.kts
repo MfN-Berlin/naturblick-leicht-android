@@ -139,6 +139,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.datastore)
     implementation(libs.androidx.navigation)
+    implementation(libs.kotlinx.datetime)
 
     ksp(libs.room.compiler)
 }
