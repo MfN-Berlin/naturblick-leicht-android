@@ -10,23 +10,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.BottomAppBar
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -35,12 +32,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.AppScaffold
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
@@ -48,6 +48,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.serialization.Serializable
 
+@Serializable
 sealed interface NavDest {
 
     @Serializable
@@ -58,8 +59,16 @@ sealed interface NavDest {
 
     @Serializable
     object SpeciesList
-}
 
+    @Serializable
+    object Start
+
+    @Serializable
+    object Discover
+
+    @Serializable
+    object FieldBook
+}
 
 class MainActivity : ComponentActivity() {
 
@@ -70,23 +79,14 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             val viewModel: SpeciesViewModel by viewModels()
             val species by viewModel.allSpecies.collectAsState(emptyList())
-
             NaturblickTheme {
-                Surface {
-                    NavHost(navController = navController, startDestination = NavDest.Splashscreen) {
-                        composable<NavDest.Splashscreen> {
-                            AppScaffold(navController, title = "") {
-                                Splashscreen {
-                                    navController.navigate(NavDest.SpeciesList) {
-                                        popUpTo(navController.graph.startDestinationId) {
-                                            inclusive = true
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        composable<NavDest.SpeciesList> {
-                            AppScaffold(navController) {
+                AppScaffold(
+                    bottomBar = {
+                        MainBottomBar(navController)
+                    }) {
+                    NavHost(navController = navController, startDestination = NavDest.Start) {
+                        navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
+                            composable<NavDest.SpeciesList> {
                                 SpeciesListScreen(species) { selectedSpecies ->
                                     navController.navigate(
                                         route = NavDest.SpeciesPortrait(
@@ -95,23 +95,23 @@ class MainActivity : ComponentActivity() {
                                     )
                                 }
                             }
-                        }
-                        composable<NavDest.SpeciesPortrait> { backStackEntry ->
-                            val speciesPortrait: NavDest.SpeciesPortrait = backStackEntry.toRoute()
-                            val selectedSpecies =
-                                species.first { it.id == speciesPortrait.speciesId }
-                            AppScaffold(
-                                navController,
-                                title = selectedSpecies.name,
-                                bottomBar = {
-                                    PortraitBottomBar(navController, viewModel::toggleObserved, speciesPortrait, selectedSpecies)
-                                }) {
+                            composable<NavDest.SpeciesPortrait> { backStackEntry ->
+                                val speciesPortrait: NavDest.SpeciesPortrait =
+                                    backStackEntry.toRoute()
                                 SpeciesPortraitScreen(
                                     speciesId = speciesPortrait.speciesId,
                                     viewModel
                                 )
                             }
                         }
+                        composable<NavDest.Start> {
+                            Splashscreen {
+                                navController.navigate(
+                                    route = NavDest.SpeciesList
+                                )
+                            }
+                        }
+                        composable<NavDest.FieldBook> { }
                     }
                 }
             }
@@ -152,63 +152,38 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun MainBottomBar(
-        levels: List<Int>,
-        setSelectedLevel: (Int) -> Unit,
-        selectedLevel: Int
+        navHostController: NavHostController
     ) {
-        BottomAppBar {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .padding(16.dp)
-            ) {
-                levels.forEach { level ->
-                    IconButton(
-                        onClick = { setSelectedLevel(level) },
-                        modifier = Modifier
-                            .size(48.dp)
-                            .background(
-                                color = if (level == selectedLevel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-                                shape = CircleShape
-                            )
-                    ) {
-                        Text(
-                            text = level.toString(),
-                            color = if (level == selectedLevel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-                        )
-                    }
+        val currentDestination by navHostController.currentBackStackEntryAsState()
+        NavigationBar {
+            NavigationBarItem(
+                selected = currentDestination?.destination?.hierarchy?.any {
+                    it.hasRoute(NavDest.Start::class) ?: false
+                } ?: false,
+                icon = {
+                    Icon(
+                        Icons.Default.Home,
+                        contentDescription = "Home"
+                    )
+                },
+                onClick = {
+                    navHostController.navigate(NavDest.Start)
                 }
-            }
-        }
-    }
-
-    @Composable
-    private fun PortraitBottomBar(
-        navController: NavHostController,
-        toggleObserved: (Int) -> Unit,
-        speciesPortrait: NavDest.SpeciesPortrait,
-        selectedSpecies: Species
-    ) {
-        BottomAppBar {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                FilledTonalButton(
-                    { navController.navigateUp() },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Zurück")
+            )
+            NavigationBarItem(
+                selected = currentDestination?.destination?.hierarchy?.any {
+                    it.hasRoute(NavDest.Discover::class)
+                } ?: false,
+                icon = {
+                    Icon(
+                        Icons.Default.Search,
+                        contentDescription = "Discover"
+                    )
+                },
+                onClick = {
+                    navHostController.navigate(NavDest.Discover)
                 }
-                Button(
-                    {
-                        toggleObserved(speciesPortrait.speciesId)
-                    },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(if (selectedSpecies.isObserved) "Nicht gesehen" else "Gesehen")
-                }
-            }
+            )
         }
     }
 }
