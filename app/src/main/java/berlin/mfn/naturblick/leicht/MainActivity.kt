@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -41,7 +42,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import berlin.mfn.naturblick.leicht.ui.AppScaffold
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
@@ -80,11 +80,15 @@ class MainActivity : ComponentActivity() {
             val viewModel: SpeciesViewModel by viewModels()
             val species by viewModel.allSpecies.collectAsState(emptyList())
             NaturblickTheme {
-                AppScaffold(
+                Scaffold(
                     bottomBar = {
                         MainBottomBar(navController)
-                    }) {
-                    NavHost(navController = navController, startDestination = NavDest.Start) {
+                    }) { contentPadding ->
+                    NavHost(
+                        navController = navController,
+                        startDestination = NavDest.Start,
+                        modifier = Modifier.padding(contentPadding)
+                    ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
                                 SpeciesListScreen(species) { selectedSpecies ->
