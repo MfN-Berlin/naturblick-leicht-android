@@ -69,9 +69,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val navController = rememberNavController()
             val viewModel: SpeciesViewModel by viewModels()
-            val species by viewModel.speciesForSelectedLevel.collectAsState(emptyList())
-            val levels by viewModel.levels.collectAsState(emptyList())
-            val selectedLevel by viewModel.selectedLevel.collectAsState(1)
+            val species by viewModel.allSpecies.collectAsState(emptyList())
 
             NaturblickTheme {
                 Surface {
@@ -88,9 +86,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         composable<NavDest.SpeciesList> {
-                            AppScaffold(navController, bottomBar = {
-                                MainBottomBar(levels, viewModel::setSelectedLevel, selectedLevel)
-                            }) {
+                            AppScaffold(navController) {
                                 SpeciesListScreen(species) { selectedSpecies ->
                                     navController.navigate(
                                         route = NavDest.SpeciesPortrait(

@@ -87,12 +87,12 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
                 )
             ) {
                 Text(
-                    text = "Zu erkennen an",
+                    text = "Information",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(16.dp)
                 )
-                species.recognize.split("#").forEach {
+                species.description.split("#").forEach {
                     Text(
                         it,
                         modifier = Modifier.padding(start = 16.dp, bottom = 8.dp)
@@ -114,17 +114,15 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
                             .padding(16.dp)
                     ) {
                         Text(
-                            text = "Gut zu wissen",
+                            text = "Tipp",
                             fontWeight = FontWeight.Bold,
                             style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.padding(bottom = 16.dp)
                         )
-                        species.goodToKnow.split("#").forEach {
-                            Text(
-                                it,
-                                modifier = Modifier.padding(bottom = 8.dp)
-                            )
-                        }
+                        Text(
+                            species.location,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
                     }
                 }
             }
