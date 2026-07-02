@@ -25,7 +25,7 @@ class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
 
     private val dbSpecies = Db.getDb(application).speciesDao().getSpecies()
 
-    private val allSpecies = combine(
+    val allSpecies = combine(
         dbSpecies,
         ObservedSpeciesStore.observedIdsFlow(application)
     ) { dbSpecies, observedIds ->
@@ -33,20 +33,6 @@ class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
             Species(it, it.id in observedIds)
         }
     }
-
-    val levels = allSpecies.map {
-        it.map { s -> s.level }.distinct().sorted()
-    }
-    private val _selectedLevel = MutableStateFlow(1)
-    val selectedLevel: StateFlow<Int> = _selectedLevel
-    fun setSelectedLevel(level: Int) {
-        _selectedLevel.value = level
-    }
-
-    val speciesForSelectedLevel: Flow<List<Species>> =
-        combine(allSpecies, _selectedLevel) { list, level ->
-            list.filter { it.level == level }
-        }
 
     fun getSpecies(id: Int): Flow<Species?> {
         return allSpecies.map { list ->

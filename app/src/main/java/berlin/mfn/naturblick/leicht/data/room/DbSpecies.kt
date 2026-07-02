@@ -15,7 +15,7 @@ import androidx.room.PrimaryKey
 data class DbSpecies(
     @PrimaryKey @ColumnInfo(name = "rowid") val id: Int,
     val name: String,
-    val recognize: String,
-    @ColumnInfo(name = "good_to_know") val goodToKnow: String,
-    val level: Int
+    val description: String,
+    val location: String,
+    @ColumnInfo(name = "initially_visible") val initiallyVisible: Int
 )

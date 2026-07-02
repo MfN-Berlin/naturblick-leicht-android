@@ -12,17 +12,17 @@ import kotlinx.serialization.Serializable
 data class Species(
     val id: Int,
     val name: String,
-    val recognize: String,
-    val goodToKnow: String,
-    val level: Int,
+    val description: String,
+    val location: String,
+    val initiallyVisible: Boolean,
     val isObserved: Boolean = false
 ) {
     constructor(s: DbSpecies, isObserved: Boolean) : this(
         s.id,
         s.name,
-        s.recognize,
-        s.goodToKnow,
-        s.level,
+        s.description,
+        s.location,
+        s.initiallyVisible == 1,
         isObserved
     )
 }
