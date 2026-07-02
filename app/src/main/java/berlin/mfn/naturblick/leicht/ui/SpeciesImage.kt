@@ -23,12 +23,6 @@ import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.badge
 
-enum class SpeciesImageType(val prefix: String) {
-    AVATAR("avatar"),
-    RECOGNIZE("recognize"),
-    GOODTOKNOW("goodtoknow")
-}
-
 @Composable
 fun BoxScope.SeenBadge() {
     Badge(
@@ -42,7 +36,6 @@ fun BoxScope.SeenBadge() {
 @Composable
 fun SpeciesImage(
     species: Species,
-    speciesImageType: SpeciesImageType,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     seenBadge: @Composable (BoxScope.() -> Unit) = {}
@@ -53,7 +46,7 @@ fun SpeciesImage(
         modifier = modifier,
         contentAlignment = Alignment.Center
     ) {
-        val name = "${speciesImageType.prefix}_${species.id}"
+        val name = "avatar_${species.id}"
 
         val drawableId = remember(name) {
             context.resources.getIdentifier(

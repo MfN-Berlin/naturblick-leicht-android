@@ -44,7 +44,6 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
             Box(modifier = Modifier.fillMaxSize()) {
                 SpeciesImage(
                     species,
-                    SpeciesImageType.RECOGNIZE,
                     modifier = Modifier.fillMaxSize()
                 ) {
                     if (species.isObserved) {
@@ -126,8 +125,6 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
                     }
                 }
             }
-
-            SpeciesImage(species, SpeciesImageType.GOODTOKNOW)
         }
     }
 }

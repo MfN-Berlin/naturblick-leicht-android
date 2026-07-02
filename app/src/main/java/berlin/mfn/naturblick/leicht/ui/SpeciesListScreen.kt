@@ -37,7 +37,7 @@ fun SpeciesListScreen(
                     .clickable { onNavigateToSpeciesPortrait(s) }
                     .padding(8.dp)
             ) {
-                SpeciesImage(s, SpeciesImageType.AVATAR) {
+                SpeciesImage(s) {
                     if (s.isObserved) {
                         SeenBadge()
                     }
