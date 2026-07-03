@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,9 +43,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
+import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.serialization.Serializable
 
@@ -77,6 +80,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val navController = rememberNavController()
+            val fieldbookViewModel: FieldbookViewModel by viewModels()
             val viewModel: SpeciesViewModel by viewModels()
             val species by viewModel.allSpecies.collectAsState(emptyList())
             NaturblickTheme {
@@ -115,7 +119,9 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         }
-                        composable<NavDest.FieldBook> { }
+                        composable<NavDest.FieldBook> {
+                            Fieldbook(fieldbookViewModel, species)
+                        }
                     }
                 }
             }
@@ -186,6 +192,20 @@ class MainActivity : ComponentActivity() {
                 },
                 onClick = {
                     navHostController.navigate(NavDest.Discover)
+                }
+            )
+            NavigationBarItem(
+                selected = currentDestination?.destination?.hierarchy?.any {
+                    it.hasRoute(NavDest.FieldBook::class)
+                } ?: false,
+                icon = {
+                    Icon(
+                        Icons.Default.ShoppingCart,
+                        contentDescription = "Fieldbook"
+                    )
+                },
+                onClick = {
+                    navHostController.navigate(NavDest.FieldBook)
                 }
             )
         }
