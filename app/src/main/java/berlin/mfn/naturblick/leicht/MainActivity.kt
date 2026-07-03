@@ -120,7 +120,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         composable<NavDest.FieldBook> {
-                            Fieldbook(fieldbookViewModel)
+                            Fieldbook(fieldbookViewModel, species)
                         }
                     }
                 }
