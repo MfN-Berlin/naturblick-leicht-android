@@ -18,10 +18,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +56,6 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
-import berlin.mfn.naturblick.leicht.ui.theme.NaturblickCardDefaults
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -146,26 +148,28 @@ class MainActivity : ComponentActivity() {
                     contentDescription = null,
                     modifier = Modifier.height(64.dp)
                 )
-                Text("Vorlesen")
+                Button(onClick = {
+                }) {
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = "Play sound"
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("Vorlesen")
+                }
+
             }
             Card(
-                colors = NaturblickCardDefaults.colors(),
                 modifier = Modifier.padding(24.dp)
             ) {
                 Column(
                     modifier = Modifier
                         .padding(24.dp),
                     verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.Start
                 ) {
                     Text(
-                        text = "Hallo Naturfreund.",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Start
-                    )
-                    Text(
-                        text = "Hallo Naturfreundin.",
+                        text = "Hallo Naturfreund.\nHallo Naturfreundin.",
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Start

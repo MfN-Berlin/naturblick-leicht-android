@@ -35,7 +35,7 @@ private val lightScheme = lightColorScheme(
     background = backgroundLight,
     onBackground = onBackgroundLight,
     surface = surfaceLight,
-    onSurface = onSurfaceLight,
+    onSurface = black,
     surfaceVariant = surfaceVariantLight,
     onSurfaceVariant = secondaryDark,
     outline = outlineLight,
@@ -73,7 +73,7 @@ private val darkScheme = darkColorScheme(
     background = backgroundDark,
     onBackground = onBackgroundDark,
     surface = surfaceDark,
-    onSurface = onSurfaceDark,
+    onSurface = black,
     surfaceVariant = surfaceVariantDark,
     onSurfaceVariant = secondaryDark,
     outline = outlineDark,
@@ -98,15 +98,6 @@ data class ColorFamily(
     val colorContainer: Color,
     val onColorContainer: Color
 )
-
-object NaturblickCardDefaults {
-    @Composable
-    fun colors() = CardDefaults.cardColors(
-        containerColor = sleep50,
-        contentColor = MaterialTheme.colorScheme.secondaryContainer
-    )
-}
-
 
 @Composable
 fun NaturblickTheme(
