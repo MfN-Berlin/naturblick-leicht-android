@@ -2,6 +2,7 @@ package berlin.mfn.naturblick.leicht.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -97,6 +98,18 @@ data class ColorFamily(
     val colorContainer: Color,
     val onColorContainer: Color
 )
+
+object NaturblickNavigationBarDefaults {
+    @Composable
+    fun itemColors() = NavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.secondaryContainer,
+        selectedTextColor = MaterialTheme.colorScheme.secondaryContainer,
+        unselectedIconColor = MaterialTheme.colorScheme.secondaryContainer,
+        unselectedTextColor = MaterialTheme.colorScheme.secondaryContainer,
+        indicatorColor = signalDarkFun
+    )
+}
+
 
 @Composable
 fun NaturblickTheme(

@@ -46,6 +46,7 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
+import berlin.mfn.naturblick.leicht.ui.theme.NaturblickNavigationBarDefaults
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -178,7 +179,10 @@ class MainActivity : ComponentActivity() {
                 },
                 onClick = {
                     navHostController.navigate(NavDest.Start)
-                }
+                },
+                label = { Text("Start") },
+                colors = NaturblickNavigationBarDefaults.itemColors()
+
             )
             NavigationBarItem(
                 selected = currentDestination?.destination?.hierarchy?.any {
@@ -192,7 +196,9 @@ class MainActivity : ComponentActivity() {
                 },
                 onClick = {
                     navHostController.navigate(NavDest.Discover)
-                }
+                },
+                label = { Text("Entdecken") },
+                colors = NaturblickNavigationBarDefaults.itemColors()
             )
             NavigationBarItem(
                 selected = currentDestination?.destination?.hierarchy?.any {
@@ -206,7 +212,9 @@ class MainActivity : ComponentActivity() {
                 },
                 onClick = {
                     navHostController.navigate(NavDest.FieldBook)
-                }
+                },
+                label = { Text("Mein Natur-Buch") },
+                colors = NaturblickNavigationBarDefaults.itemColors()
             )
         }
     }
