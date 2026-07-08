@@ -12,6 +12,7 @@ val feature = Color(0xFF2F99C6)
 val badge = Color(0xFF4CAF50)
 
 val signalDarkFun = Color(0xFFFFBA52)
+val sleep50 = Color(0xFFD8E9F2)
 
 
 /**

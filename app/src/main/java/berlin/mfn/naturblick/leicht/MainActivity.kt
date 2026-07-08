@@ -10,17 +10,19 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -32,7 +34,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -46,6 +53,7 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
+import berlin.mfn.naturblick.leicht.ui.theme.NaturblickCardDefaults
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickNavigationBarDefaults
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
@@ -114,11 +122,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         composable<NavDest.Start> {
-                            Splashscreen {
-                                navController.navigate(
-                                    route = NavDest.SpeciesList
-                                )
-                            }
+                            Splashscreen()
                         }
                         composable<NavDest.FieldBook> {
                             Fieldbook(fieldbookViewModel, species)
@@ -130,35 +134,66 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Splashscreen(onOk: () -> Unit) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = "Willkommen bei Naturblick",
-                style = MaterialTheme.typography.headlineMedium
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = "Mit dieser App kannst du die Natur entdecken.",
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Button(
-                onClick = onOk
+    private fun Splashscreen() {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Jetzt starten")
+                Image(
+                    painter = painterResource(id = R.drawable.ic_museum_logo),
+                    contentDescription = null,
+                    modifier = Modifier.height(64.dp)
+                )
+                Text("Vorlesen")
+            }
+            Card(
+                colors = NaturblickCardDefaults.colors(),
+                modifier = Modifier.padding(24.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Hallo Naturfreund.",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Start
+                    )
+                    Text(
+                        text = "Hallo Naturfreundin.",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Start
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = buildAnnotatedString {
+                            append("Schön, dass du da bist.\n")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                append("Entdecke ")
+                            }
+                            append("Tiere und Pflanzen in deiner Umgebung.\n\n")
+                            append("Wenn du ein Tier oder eine Pflanzen entdeckt hast, wird sie in ")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                append("Mein Natur-Buch")
+                            }
+                            append(" gespeichert.\n\nViel Spaß.")
+                        },
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Start
+                    )
+                }
             }
         }
+
     }
 
     @Composable

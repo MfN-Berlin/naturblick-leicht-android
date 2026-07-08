@@ -1,6 +1,7 @@
 package berlin.mfn.naturblick.leicht.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Typography
@@ -107,6 +108,14 @@ object NaturblickNavigationBarDefaults {
         unselectedIconColor = MaterialTheme.colorScheme.secondaryContainer,
         unselectedTextColor = MaterialTheme.colorScheme.secondaryContainer,
         indicatorColor = signalDarkFun
+    )
+}
+
+object NaturblickCardDefaults {
+    @Composable
+    fun colors() = CardDefaults.cardColors(
+        containerColor = sleep50,
+        contentColor = MaterialTheme.colorScheme.secondaryContainer
     )
 }
 
