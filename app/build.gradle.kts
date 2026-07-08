@@ -1,11 +1,9 @@
 import de.undercouch.gradle.tasks.download.Download
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.net.URL
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.android.ksp)
 
@@ -56,7 +54,9 @@ tasks.register("downloadImages") {
 
 android {
     namespace = "berlin.mfn.naturblick.leicht"
-    compileSdk = 36
+    compileSdk {
+        version = release(37)
+    }
 
     defaultConfig {
         applicationId = "berlin.mfn.naturblick.leicht"
@@ -101,28 +101,18 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlin {
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_17
-        }
-    }
     buildFeatures {
         compose = true
     }
-    sourceSets.named("main") {
-        res {
-            srcDir(layout.buildDirectory.dir("generated/downloaded-res"))
-        }
-        assets {
-            srcDir(layout.buildDirectory.dir("assets"))
-        }
+    androidComponents.onVariants { variant ->
+        variant.sources.res!!.addStaticSourceDirectory("build/generated/downloaded-res")
+        variant.sources.assets!!.addStaticSourceDirectory("build/assets")
     }
     tasks.named("preBuild") {
         dependsOn(tasks.named("downloadDB"))
         dependsOn(tasks.named("downloadImages"))
     }
 }
-
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
