@@ -22,7 +22,7 @@ val primaryLight = primaryButtonBlue            // Hintergrund Button oder Fille
 val onPrimaryLight = white                      // Text Button
 val primaryContainerLight = primaryButtonBlue   // FAB Background
 val onPrimaryContainerLight = white             // FAB Text
-val secondaryContainerLight = darkBlue          // FilledTonalButton, role such as "next"
+val secondaryContainerLight = signalDarkFun          // FilledTonalButton, role such as "next"
 val onSecondaryContainerLight = white
 
 val backgroundLight = lightBlue                 // Hintergrundfarbe Screens
@@ -64,7 +64,7 @@ val primaryDark = primaryButtonBlue                 // Hintergrund Button oder F
 val onPrimaryDark = white                           // Text Button
 val primaryContainerDark = primaryButtonBlue        // FAB Background
 val onPrimaryContainerDark = white                  // FAB Text
-val secondaryContainerDark = darkBlue               // FilledTonalButton, role such as "next"
+val secondaryContainerDark = signalDarkFun               // FilledTonalButton, role such as "next"
 val onSecondaryContainerDark = white
 val backgroundDark = lightBlue                      // Hintergrundfarbe Screens
 val onBackgroundDark = white

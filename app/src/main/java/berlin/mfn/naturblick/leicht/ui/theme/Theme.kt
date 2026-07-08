@@ -3,7 +3,6 @@ package berlin.mfn.naturblick.leicht.ui.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -38,7 +37,7 @@ private val lightScheme = lightColorScheme(
     surface = surfaceLight,
     onSurface = onSurfaceLight,
     surfaceVariant = surfaceVariantLight,
-    onSurfaceVariant = onSurfaceVariantLight,
+    onSurfaceVariant = secondaryDark,
     outline = outlineLight,
     outlineVariant = outlineVariantLight,
     scrim = scrimLight,
@@ -62,7 +61,7 @@ private val darkScheme = darkColorScheme(
     secondary = secondaryDark,
     onSecondary = onSecondaryDark,
     secondaryContainer = secondaryContainerDark,
-    onSecondaryContainer = onSecondaryContainerDark,
+    onSecondaryContainer = onSecondaryContainerLight,
     tertiary = tertiaryDark,
     onTertiary = onTertiaryDark,
     tertiaryContainer = tertiaryContainerDark,
@@ -76,7 +75,7 @@ private val darkScheme = darkColorScheme(
     surface = surfaceDark,
     onSurface = onSurfaceDark,
     surfaceVariant = surfaceVariantDark,
-    onSurfaceVariant = onSurfaceVariantDark,
+    onSurfaceVariant = secondaryDark,
     outline = outlineDark,
     outlineVariant = outlineVariantDark,
     scrim = scrimDark,
@@ -99,17 +98,6 @@ data class ColorFamily(
     val colorContainer: Color,
     val onColorContainer: Color
 )
-
-object NaturblickNavigationBarDefaults {
-    @Composable
-    fun itemColors() = NavigationBarItemDefaults.colors(
-        selectedIconColor = MaterialTheme.colorScheme.secondaryContainer,
-        selectedTextColor = MaterialTheme.colorScheme.secondaryContainer,
-        unselectedIconColor = MaterialTheme.colorScheme.secondaryContainer,
-        unselectedTextColor = MaterialTheme.colorScheme.secondaryContainer,
-        indicatorColor = signalDarkFun
-    )
-}
 
 object NaturblickCardDefaults {
     @Composable
