@@ -47,14 +47,6 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
                 .verticalScroll(rememberScrollState())
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                SpeciesImage(
-                    species,
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    if (species.isObserved) {
-                        SeenBadge()
-                    }
-                }
                 SpeciesSound(
                     species, modifier = Modifier
                         .align(Alignment.TopEnd)
