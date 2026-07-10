@@ -7,5 +7,9 @@ package berlin.mfn.naturblick.leicht.ui.theme
 
 import androidx.compose.ui.unit.dp
 
+val cardRadius = 22.dp
+
+val halfPadding = 16.dp
+
 val defaultPadding = 32.dp
 val edgePadding = 48.dp

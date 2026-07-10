@@ -66,9 +66,6 @@ import kotlinx.serialization.Serializable
 sealed interface NavDest {
 
     @Serializable
-    object Splashscreen
-
-    @Serializable
     data class SpeciesPortrait(val speciesId: Int)
 
     @Serializable
