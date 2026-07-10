@@ -22,11 +22,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +55,9 @@ import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
+import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
+import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.sleep500
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.serialization.Serializable
@@ -190,49 +194,51 @@ class MainActivity : ComponentActivity() {
         navHostController: NavHostController
     ) {
         val currentDestination by navHostController.currentBackStackEntryAsState()
-        NavigationBar {
-            NavigationBarItem(
-                selected = currentDestination?.destination?.hierarchy?.any {
+        BottomAppBar(containerColor = sleep500, ) {
+            ButtonGroup(
+                overflowIndicator = { menuState ->
+                    ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
+                },
+                horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(horizontal = edgePadding)
+            ) {
+                toggleableItem(checked = currentDestination?.destination?.hierarchy?.any {
                     it.hasRoute(NavDest.Start::class)
-                } ?: false,
-                icon = {
+                } ?: false, onCheckedChange = { checked ->
+                    if(checked)
+                        navHostController.navigate(NavDest.Start)
+                }, label = "Start", icon = {
                     Icon(
                         Icons.Default.Home,
-                        contentDescription = "Home"
+                        contentDescription = "Start"
                     )
                 },
-                onClick = {
-                    navHostController.navigate(NavDest.Start)
-                }
-            )
-            NavigationBarItem(
-                selected = currentDestination?.destination?.hierarchy?.any {
+                    weight = 1.0f)
+                toggleableItem(checked = currentDestination?.destination?.hierarchy?.any {
                     it.hasRoute(NavDest.Discover::class)
-                } ?: false,
-                icon = {
+                } ?: false, onCheckedChange = { checked ->
+                    if(checked)
+                        navHostController.navigate(NavDest.Discover)
+                }, label = "Entdecken", icon = {
                     Icon(
                         Icons.Default.Search,
-                        contentDescription = "Discover"
+                        contentDescription = "Entdecken"
                     )
                 },
-                onClick = {
-                    navHostController.navigate(NavDest.Discover)
-                }
-            )
-            NavigationBarItem(
-                selected = currentDestination?.destination?.hierarchy?.any {
+                    weight = 1.0f)
+                toggleableItem(checked = currentDestination?.destination?.hierarchy?.any {
                     it.hasRoute(NavDest.FieldBook::class)
-                } ?: false,
-                icon = {
+                } ?: false, onCheckedChange = {
+                    navHostController.navigate(NavDest.FieldBook)
+                }, label = "Mein Natur-Buch", icon = {
                     Icon(
                         Icons.Default.ShoppingCart,
-                        contentDescription = "Fieldbook"
+                        contentDescription = "Mein Natur-Buch"
                     )
                 },
-                onClick = {
-                    navHostController.navigate(NavDest.FieldBook)
-                }
-            )
+                    weight = 1.0f)
+            }
         }
     }
 }

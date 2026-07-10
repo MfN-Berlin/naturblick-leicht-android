@@ -21,12 +21,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.ui.theme.badge
+import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 
 @Composable
 fun BoxScope.SeenBadge() {
     Badge(
-        containerColor = badge,
+        containerColor = signalDarkFun,
         modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
     ) {
         Text("Gesehen")

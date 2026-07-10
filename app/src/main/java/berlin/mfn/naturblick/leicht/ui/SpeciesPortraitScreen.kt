@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,10 +35,6 @@ import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Clock
 
 @Composable
 fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
@@ -89,10 +84,6 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
                     topEnd = 16.dp,
                     bottomStart = 0.dp,
                     bottomEnd = 0.dp
-                ),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest, // default
-                    contentColor = if (isDark) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.inverseOnSurface
                 )
             ) {
                 Text(
@@ -112,10 +103,6 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel) {
                     modifier = Modifier
                         .padding(8.dp)
                         .fillMaxSize(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        contentColor = MaterialTheme.colorScheme.onBackground
-                    ),
                     shape = MaterialTheme.shapes.medium
                 ) {
                     Column(
