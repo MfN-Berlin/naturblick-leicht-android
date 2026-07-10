@@ -18,4 +18,7 @@ interface Fieldbook {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertObservation(observation: Observation)
+
+    @Query("DELETE FROM observation WHERE rowid = :speciesId")
+    suspend fun deleteObservation(speciesId: Int)
 }

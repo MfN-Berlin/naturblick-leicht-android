@@ -29,4 +29,6 @@ data class Species(
     )
 
     val isObserved get() = observedAt != null
+
+
 }

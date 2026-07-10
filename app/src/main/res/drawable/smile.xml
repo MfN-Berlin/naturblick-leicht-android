@@ -1,0 +1,18 @@
+<!--
+  ~ Copyright © 2026 Museum für Naturkunde Berlin.
+  ~ This code is licensed under MIT license (see LICENSE.txt for details)
+  -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+  <path
+      android:pathData="M8.306,15.113C8.306,15.113 10.008,17.381 12.844,17.381C15.68,17.381 17.381,15.113 17.381,15.113M9.441,9.441H9.452M16.247,9.441H16.258M24.188,12.844C24.188,19.109 19.109,24.188 12.844,24.188C6.579,24.188 1.5,19.109 1.5,12.844C1.5,6.579 6.579,1.5 12.844,1.5C19.109,1.5 24.188,6.579 24.188,12.844Z"
+      android:strokeLineJoin="round"
+      android:strokeWidth="3"
+      android:fillColor="#00000000"
+      android:strokeColor="#000000"
+      android:strokeLineCap="round"/>
+</vector>

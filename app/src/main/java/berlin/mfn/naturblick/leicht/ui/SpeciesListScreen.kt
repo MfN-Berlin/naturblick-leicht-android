@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -34,11 +33,10 @@ import androidx.compose.ui.text.style.TextAlign
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.black
-import berlin.mfn.naturblick.leicht.ui.theme.cardRadius
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.doubleCardRadius
-import berlin.mfn.naturblick.leicht.ui.theme.halfCardRadius
+import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.quarterPadding
 import berlin.mfn.naturblick.leicht.ui.theme.springGradient
 import berlin.mfn.naturblick.leicht.ui.theme.white
 
@@ -46,7 +44,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.white
 fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val context = LocalContext.current
     Card(
-        shape = RoundedCornerShape(cardRadius),
         onClick = onClick,
         modifier = Modifier.aspectRatio(6f / 5f)
     ) {
@@ -66,19 +63,19 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
                 contentScale = ContentScale.Crop,
                 modifier = modifier.fillMaxWidth()
             )
-            Icon(
-                painter = painterResource(R.drawable.seen),
-                contentDescription = "Gesehen",
-                modifier = Modifier.align(Alignment.TopEnd).padding(halfCardRadius).size(
-                    doubleCardRadius
+            if(s.isObserved) {
+                Icon(
+                    painter = painterResource(R.drawable.seen),
+                    contentDescription = "Gesehen",
+                    modifier = Modifier.align(Alignment.TopEnd).padding(halfPadding).size(edgePadding)
                 )
-            )
+            }
             Text(
                 s.name,
                 color = black,
                 modifier = Modifier
                     .background(white)
-                    .padding(horizontal = cardRadius, vertical = halfPadding)
+                    .padding(horizontal = quarterPadding, vertical = halfPadding)
                     .fillMaxWidth()
             )
         }

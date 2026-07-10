@@ -14,3 +14,4 @@ val customColorDeactivatedButtons = Color(0xFF5A99C4)
 val customColorTip = Color(0xFFFFF9DE)
 
 val springGradient = Brush.verticalGradient(listOf(Color(0xFFE3F2DD), Color(0xFFE8F4E4)))
+val portraitGradient = Brush.verticalGradient(listOf(Color(0xFF174D74), Color(0xFF066BA9)))

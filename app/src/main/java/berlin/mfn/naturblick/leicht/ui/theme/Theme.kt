@@ -16,6 +16,8 @@ private val lightScheme = lightColorScheme(
     primary = signalDarkFun,
     onPrimary = black,
     surfaceContainer = customColorDeactivatedButtons,
+    secondaryContainer = sleep50,
+    surfaceContainerHighest = sleep50,
     onSurface = white,
     onSurfaceVariant = white,
     secondary = sleep50,
@@ -62,7 +64,6 @@ fun NaturblickTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = AppTypography,
-        shapes = shapes,
         content = content
     )
 }

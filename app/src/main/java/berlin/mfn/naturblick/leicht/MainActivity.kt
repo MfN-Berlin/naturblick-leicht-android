@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,23 +19,30 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.BottomAppBarDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -55,6 +63,7 @@ import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
+import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.sleep500
@@ -117,7 +126,9 @@ class MainActivity : ComponentActivity() {
                                 SpeciesPortraitScreen(
                                     speciesId = speciesPortrait.speciesId,
                                     viewModel
-                                )
+                                ) {
+                                    navController.navigateUp()
+                                }
                             }
                         }
                         composable<NavDest.Start> {
@@ -187,54 +198,84 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
+    fun BottomBarButton(
+        title: String,
+        imageVector: ImageVector,
+        checked: Boolean,
+        modifier: Modifier = Modifier,
+        onCheckedChange: (Boolean) -> Unit
+    ) {
+        ToggleButton(
+            contentPadding = ButtonDefaults.MediumContentPadding,
+            checked = checked,
+            modifier = modifier,
+            onCheckedChange = onCheckedChange
+        ) {
+            Icon(
+                imageVector,
+                contentDescription = "",
+                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+            )
+            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+            Text(title, fontSize = buttonTextSize)
+        }
+    }
+
+    @Composable
     private fun MainBottomBar(
         navHostController: NavHostController
     ) {
         val currentDestination by navHostController.currentBackStackEntryAsState()
-        BottomAppBar(containerColor = sleep500, ) {
+        Surface(
+            color = sleep500,
+            modifier = Modifier
+                .background(sleep500)
+                .windowInsetsPadding(BottomAppBarDefaults.windowInsets)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
+        ) {
             ButtonGroup(
                 overflowIndicator = { menuState ->
                     ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
                 },
                 horizontalArrangement = Arrangement.spacedBy(defaultPadding),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = edgePadding)
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                toggleableItem(checked = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.Start::class)
-                } ?: false, onCheckedChange = { checked ->
-                    if(checked)
-                        navHostController.navigate(NavDest.Start)
-                }, label = "Start", icon = {
-                    Icon(
+                customItem(buttonGroupContent = {
+                    BottomBarButton(
+                        "Start",
                         Icons.Default.Home,
-                        contentDescription = "Start"
-                    )
-                },
-                    weight = 1.0f)
-                toggleableItem(checked = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.Discover::class)
-                } ?: false, onCheckedChange = { checked ->
-                    if(checked)
-                        navHostController.navigate(NavDest.Discover)
-                }, label = "Entdecken", icon = {
-                    Icon(
+                        checked = currentDestination?.destination?.hierarchy?.any {
+                            it.hasRoute(NavDest.Start::class)
+                        } ?: false,
+                        modifier = Modifier.weight(1.0f)) { checked ->
+                        if (checked)
+                            navHostController.navigate(NavDest.Start)
+                    }
+                }, menuContent = {})
+                customItem(buttonGroupContent = {
+                    BottomBarButton(
+                        "Entdecken",
                         Icons.Default.Search,
-                        contentDescription = "Entdecken"
-                    )
-                },
-                    weight = 1.0f)
-                toggleableItem(checked = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.FieldBook::class)
-                } ?: false, onCheckedChange = {
-                    navHostController.navigate(NavDest.FieldBook)
-                }, label = "Mein Natur-Buch", icon = {
-                    Icon(
+                        checked = currentDestination?.destination?.hierarchy?.any {
+                            it.hasRoute(NavDest.Discover::class)
+                        } ?: false,
+                        modifier = Modifier.weight(1.0f)) { checked ->
+                        if (checked)
+                            navHostController.navigate(NavDest.Discover)
+                    }
+                }, menuContent = {})
+                customItem(buttonGroupContent = {
+                    BottomBarButton(
+                        "Mein Natur-Buch",
                         Icons.Default.ShoppingCart,
-                        contentDescription = "Mein Natur-Buch"
-                    )
-                },
-                    weight = 1.0f)
+                        checked = currentDestination?.destination?.hierarchy?.any {
+                            it.hasRoute(NavDest.FieldBook::class)
+                        } ?: false,
+                        modifier = Modifier.weight(1.0f)) { checked ->
+                        if (checked)
+                            navHostController.navigate(NavDest.FieldBook)
+                    }
+                }, menuContent = {})
             }
         }
     }
