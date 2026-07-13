@@ -11,36 +11,44 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.BottomAppBarDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -54,15 +62,19 @@ import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
+import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
+import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
+import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.logoSize
+import berlin.mfn.naturblick.leicht.ui.theme.mainGradient
+import berlin.mfn.naturblick.leicht.ui.theme.sleep500
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
 sealed interface NavDest {
-
-    @Serializable
-    object Splashscreen
 
     @Serializable
     data class SpeciesPortrait(val speciesId: Int)
@@ -116,7 +128,9 @@ class MainActivity : ComponentActivity() {
                                 SpeciesPortraitScreen(
                                     speciesId = speciesPortrait.speciesId,
                                     viewModel
-                                )
+                                ) {
+                                    navController.navigateUp()
+                                }
                             }
                         }
                         composable<NavDest.Start> {
@@ -133,25 +147,24 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun Splashscreen() {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
-                horizontalArrangement = Arrangement.Start
-            ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+            modifier = Modifier
+                .background(mainGradient)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .fillMaxSize()
+        ) {
+            Row {
                 Image(
                     painter = painterResource(id = R.drawable.ic_museum_logo),
                     contentDescription = null,
-                    modifier = Modifier.height(64.dp)
+                    modifier = Modifier.height(logoSize)
                 )
             }
-            Card(
-                modifier = Modifier.padding(24.dp)
-            ) {
+            Card(modifier = Modifier.fillMaxSize()) {
                 Column(
                     modifier = Modifier
-                        .padding(24.dp),
+                        .padding(defaultPadding),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.Start
                 ) {
@@ -162,7 +175,7 @@ class MainActivity : ComponentActivity() {
                         textAlign = TextAlign.Start
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(halfPadding))
 
                     Text(
                         text = buildAnnotatedString {
@@ -171,7 +184,8 @@ class MainActivity : ComponentActivity() {
                                 append("Entdecke ")
                             }
                             append("Tiere und Pflanzen in deiner Umgebung.\n\n")
-                            append("Wenn du ein Tier oder eine Pflanzen entdeckt hast, wird sie in ")
+                            append("Wenn du ein Tier oder eine Pflanzen entdeckt hast,\n")
+                            append(" wird sie in ")
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
                                 append("Mein Natur-Buch")
                             }
@@ -186,53 +200,85 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
+    fun BottomBarButton(
+        title: String,
+        imageVector: ImageVector,
+        checked: Boolean,
+        modifier: Modifier = Modifier,
+        onCheckedChange: (Boolean) -> Unit
+    ) {
+        ToggleButton(
+            contentPadding = ButtonDefaults.MediumContentPadding,
+            checked = checked,
+            modifier = modifier,
+            onCheckedChange = onCheckedChange
+        ) {
+            Icon(
+                imageVector,
+                contentDescription = "",
+                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+            )
+            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+            Text(title, fontSize = buttonTextSize)
+        }
+    }
+
+    @Composable
     private fun MainBottomBar(
         navHostController: NavHostController
     ) {
         val currentDestination by navHostController.currentBackStackEntryAsState()
-        NavigationBar {
-            NavigationBarItem(
-                selected = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.Start::class)
-                } ?: false,
-                icon = {
-                    Icon(
+        Surface(
+            color = sleep500,
+            modifier = Modifier
+                .background(sleep500)
+                .windowInsetsPadding(BottomAppBarDefaults.windowInsets)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
+        ) {
+            ButtonGroup(
+                overflowIndicator = { menuState ->
+                    ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
+                },
+                horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                customItem(buttonGroupContent = {
+                    BottomBarButton(
+                        "Start",
                         Icons.Default.Home,
-                        contentDescription = "Home"
-                    )
-                },
-                onClick = {
-                    navHostController.navigate(NavDest.Start)
-                }
-            )
-            NavigationBarItem(
-                selected = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.Discover::class)
-                } ?: false,
-                icon = {
-                    Icon(
+                        checked = currentDestination?.destination?.hierarchy?.any {
+                            it.hasRoute(NavDest.Start::class)
+                        } ?: false,
+                        modifier = Modifier.weight(1.0f)) { checked ->
+                        if (checked)
+                            navHostController.navigate(NavDest.Start)
+                    }
+                }, menuContent = {})
+                customItem(buttonGroupContent = {
+                    BottomBarButton(
+                        "Entdecken",
                         Icons.Default.Search,
-                        contentDescription = "Discover"
-                    )
-                },
-                onClick = {
-                    navHostController.navigate(NavDest.Discover)
-                }
-            )
-            NavigationBarItem(
-                selected = currentDestination?.destination?.hierarchy?.any {
-                    it.hasRoute(NavDest.FieldBook::class)
-                } ?: false,
-                icon = {
-                    Icon(
+                        checked = currentDestination?.destination?.hierarchy?.any {
+                            it.hasRoute(NavDest.Discover::class)
+                        } ?: false,
+                        modifier = Modifier.weight(1.0f)) { checked ->
+                        if (checked)
+                            navHostController.navigate(NavDest.Discover)
+                    }
+                }, menuContent = {})
+                customItem(buttonGroupContent = {
+                    BottomBarButton(
+                        "Mein Natur-Buch",
                         Icons.Default.ShoppingCart,
-                        contentDescription = "Fieldbook"
-                    )
-                },
-                onClick = {
-                    navHostController.navigate(NavDest.FieldBook)
-                }
-            )
+                        checked = currentDestination?.destination?.hierarchy?.any {
+                            it.hasRoute(NavDest.FieldBook::class)
+                        } ?: false,
+                        modifier = Modifier.weight(1.0f)) { checked ->
+                        if (checked)
+                            navHostController.navigate(NavDest.FieldBook)
+                    }
+                }, menuContent = {})
+            }
         }
     }
 }
