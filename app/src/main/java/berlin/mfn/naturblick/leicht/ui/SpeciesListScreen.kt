@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +38,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.quarterPadding
+import berlin.mfn.naturblick.leicht.ui.theme.signalPeace
 import berlin.mfn.naturblick.leicht.ui.theme.springGradient
 import berlin.mfn.naturblick.leicht.ui.theme.white
 
@@ -64,11 +66,21 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
                 modifier = modifier.fillMaxWidth()
             )
             if(s.isObserved) {
-                Icon(
-                    painter = painterResource(R.drawable.seen),
-                    contentDescription = "Gesehen",
-                    modifier = Modifier.align(Alignment.TopEnd).padding(halfPadding).size(edgePadding)
-                )
+                Box(
+                    modifier = Modifier.align(Alignment.TopEnd).padding(halfPadding).wrapContentSize()) {
+                    Icon(
+                        painter = painterResource(R.drawable.seen),
+                        tint = white,
+                        contentDescription = "Gesehen",
+                        modifier = Modifier.size(edgePadding)
+                    )
+                    Icon(
+                        painter = painterResource(R.drawable.seen_check),
+                        tint = signalPeace,
+                        contentDescription = "",
+                        modifier = Modifier.size(edgePadding)
+                    )
+                }
             }
             Text(
                 s.name,

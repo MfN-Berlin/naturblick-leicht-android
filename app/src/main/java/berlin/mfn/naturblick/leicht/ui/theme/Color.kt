@@ -7,6 +7,7 @@ val white = Color(0xFFFFFFFF)
 val black = Color(0xFF000000)
 val feature = Color(0xFF2F99C6)
 val signalDarkFun = Color(0xFFFFBA52)
+val signalPeace = Color(0xFF849200)
 val sleep50 = Color(0xFFD8E9F2)
 
 val sleep500 = Color(0xFF12466a)
