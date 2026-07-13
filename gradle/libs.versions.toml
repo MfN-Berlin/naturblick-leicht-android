@@ -6,7 +6,6 @@ coreKtx = "1.19.0"
 lifecycleRuntimeKtx = "2.11.0"
 activityCompose = "1.13.0"
 composeBom = "2026.06.01"
-download = "5.7.0"
 room = "2.8.4"
 lifecycleCompose = "2.11.0"
 datastore = "1.2.1"
@@ -36,6 +35,5 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 android-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp"}
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-download = { id = "de.undercouch.download", version.ref = "download"}
 room = { id = "androidx.room", version.ref = "room"}
 

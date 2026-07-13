@@ -56,15 +56,6 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
     val scope = rememberCoroutineScope()
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     species?.let { s ->
-        val name = "avatar_${s.id}"
-
-        val drawableId = remember(name) {
-            context.resources.getIdentifier(
-                name,
-                "drawable",
-                context.packageName
-            )
-        }
         Column(
             verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
@@ -89,7 +80,7 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
             Card {
                 Row {
                     Image(
-                        painterResource(drawableId),
+                        painterResource(s.image),
                         contentDescription = s.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.weight(6f)
@@ -107,12 +98,7 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
                             textAlign = TextAlign.Start
                         )
                         Text(
-                            text = buildString {
-                                append("Ameisen sind kleine Tiere.\n")
-                                append("Viele Ameisen leben zusammen in Ameisenhaufen.\n")
-                                append("Sie können Dinge tragen,\n")
-                                append("die größer sind als sie selbst.")
-                            },
+                            text = s.description,
                             style = MaterialTheme.typography.bodyLarge,
                             textAlign = TextAlign.Start
                         )
@@ -138,10 +124,7 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
                                         textAlign = TextAlign.Start
                                     )
                                     Text(
-                                        text = buildString {
-                                            append("Schaue auf den Boden,\n")
-                                            append("an Mauern oder an Bäumen.")
-                                        },
+                                        text = s.tip,
                                         style = MaterialTheme.typography.bodyLarge,
                                         textAlign = TextAlign.Start
                                     )
@@ -149,7 +132,7 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
                             }
                         }
                         Text(
-                            text = "Hast du die Ameise entdeckt?",
+                            text = "Hast du  ${s.article} ${s.name} entdeckt?",
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Start

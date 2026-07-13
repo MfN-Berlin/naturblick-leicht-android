@@ -44,23 +44,13 @@ import berlin.mfn.naturblick.leicht.ui.theme.white
 
 @Composable
 fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val context = LocalContext.current
     Card(
         onClick = onClick,
         modifier = Modifier.aspectRatio(6f / 5f)
     ) {
-        val name = "avatar_${s.id}"
-
-        val drawableId = remember(name) {
-            context.resources.getIdentifier(
-                name,
-                "drawable",
-                context.packageName
-            )
-        }
         Box(contentAlignment = Alignment.BottomStart) {
             Image(
-                painterResource(drawableId),
+                painterResource(s.image),
                 contentDescription = s.name,
                 contentScale = ContentScale.Crop,
                 modifier = modifier.fillMaxWidth()

@@ -1,56 +1,14 @@
-import de.undercouch.gradle.tasks.download.Download
-import java.net.URL
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.android.ksp)
-
-    alias(libs.plugins.download)
     alias(libs.plugins.room)
     alias(libs.plugins.serialization)
 }
 
 val server = "https://naturblick.museumfuernaturkunde.berlin"
-
-tasks.register("downloadDB", type = Download::class) {
-    src("$server/app-content/leicht-db")
-    dest(layout.buildDirectory.file("assets/django-leicht-db.sqlite3"))
-    readTimeout(60000)
-    overwrite(false)
-}
-
-tasks.register("downloadImages") {
-    doLast {
-        val csvUrl = "$server/app-content/leicht-image-list/"
-        val csvContent =
-            URL(csvUrl).readText().lines().map { it.split(",") }.filter { it.size == 3 }
-        csvContent.forEach { line ->
-            val prefix = line[0]
-            val imageUrl = line[1]
-            val speciesId = line[2].toInt()
-            if (prefix != "audio") {
-                val destFile =
-                    layout.buildDirectory.file("generated/downloaded-res/drawable-nodpi/${prefix}_$speciesId.jpg".lowercase())
-                download.run {
-                    src("$server$imageUrl")
-                    dest(destFile)
-                    overwrite(false)
-                }
-            } else {
-                val destFile =
-                    layout.buildDirectory.file("generated/downloaded-res/raw/${prefix}_$speciesId.mp3".lowercase())
-                download.run {
-                    src("$server$imageUrl")
-                    dest(destFile)
-                    overwrite(false)
-                }
-            }
-        }
-    }
-}
-
 
 android {
     namespace = "berlin.mfn.naturblick.leicht"
@@ -103,14 +61,6 @@ android {
     }
     buildFeatures {
         compose = true
-    }
-    androidComponents.onVariants { variant ->
-        variant.sources.res!!.addStaticSourceDirectory("build/generated/downloaded-res")
-        variant.sources.assets!!.addStaticSourceDirectory("build/assets")
-    }
-    tasks.named("preBuild") {
-        dependsOn(tasks.named("downloadDB"))
-        dependsOn(tasks.named("downloadImages"))
     }
 }
 dependencies {
