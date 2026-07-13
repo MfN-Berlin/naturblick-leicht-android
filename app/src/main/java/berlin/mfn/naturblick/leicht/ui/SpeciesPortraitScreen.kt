@@ -132,7 +132,7 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
                             }
                         }
                         Text(
-                            text = "Hast du  ${s.article} ${s.name} entdeckt?",
+                            text = "Hast du ${s.article} ${s.name} entdeckt?",
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Start
