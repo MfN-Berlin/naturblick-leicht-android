@@ -25,8 +25,8 @@ free to open up an issue or just contact us <naturblick@mfn.berlin>.
 * Update the version file [`version.properties`](version.properties)
   with the new version
 * Add the version file to the commit `git add version.properties`
-* Commit the version update `git commit -m "Releasing version
-  <x.y.z>"`, e.g. "Releasing version 1.2.3"
+* Commit the version update `git commit -m "Releasing version <x.y.z>"`,
+  e.g. "Releasing version 1.2.3"
 * Push the commit  `git push`
 * Tag the commit `git tag v<x.y.z>`, e.g. "v1.2.3"
 * Push the tag `git push origin v<x.y.z>`
