@@ -12,6 +12,6 @@ val defaultPadding = 32.dp
 val halfPadding = defaultPadding / 2
 val quarterPadding = defaultPadding / 4
 val edgePadding = 48.dp
-
-val buttonIconSize = 24.dp
 val buttonTextSize = 24.sp
+
+val logoSize = 100.dp

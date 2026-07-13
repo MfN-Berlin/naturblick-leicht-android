@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -69,6 +70,7 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onBack: (
             modifier = Modifier
                 .background(portraitGradient)
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .fillMaxSize()
         ) {
             Row(modifier = Modifier.padding(horizontal = halfPadding)) {
 

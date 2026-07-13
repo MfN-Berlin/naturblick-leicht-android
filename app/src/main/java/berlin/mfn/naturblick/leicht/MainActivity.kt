@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -49,7 +49,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -66,6 +65,9 @@ import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.logoSize
+import berlin.mfn.naturblick.leicht.ui.theme.mainGradient
 import berlin.mfn.naturblick.leicht.ui.theme.sleep500
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -145,25 +147,24 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun Splashscreen() {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(24.dp),
-                horizontalArrangement = Arrangement.Start
-            ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+            modifier = Modifier
+                .background(mainGradient)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .fillMaxSize()
+        ) {
+            Row {
                 Image(
                     painter = painterResource(id = R.drawable.ic_museum_logo),
                     contentDescription = null,
-                    modifier = Modifier.height(64.dp)
+                    modifier = Modifier.height(logoSize)
                 )
             }
-            Card(
-                modifier = Modifier.padding(24.dp)
-            ) {
+            Card(modifier = Modifier.fillMaxSize()) {
                 Column(
                     modifier = Modifier
-                        .padding(24.dp),
+                        .padding(defaultPadding),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.Start
                 ) {
@@ -174,7 +175,7 @@ class MainActivity : ComponentActivity() {
                         textAlign = TextAlign.Start
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(halfPadding))
 
                     Text(
                         text = buildAnnotatedString {
@@ -183,7 +184,8 @@ class MainActivity : ComponentActivity() {
                                 append("Entdecke ")
                             }
                             append("Tiere und Pflanzen in deiner Umgebung.\n\n")
-                            append("Wenn du ein Tier oder eine Pflanzen entdeckt hast, wird sie in ")
+                            append("Wenn du ein Tier oder eine Pflanzen entdeckt hast,\n")
+                            append(" wird sie in ")
                             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
                                 append("Mein Natur-Buch")
                             }

@@ -87,7 +87,7 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
                 color = black,
                 modifier = Modifier
                     .background(white)
-                    .padding(horizontal = quarterPadding, vertical = halfPadding)
+                    .padding(horizontal = quarterPadding, vertical = quarterPadding)
                     .fillMaxWidth()
             )
         }
