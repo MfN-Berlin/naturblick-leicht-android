@@ -5,8 +5,9 @@
 
 package berlin.mfn.naturblick.leicht.data
 
+import androidx.annotation.DrawableRes
+import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
-import berlin.mfn.naturblick.leicht.data.room.DbSpecies
 import kotlinx.serialization.Serializable
 import kotlinx.datetime.LocalDate
 
@@ -15,16 +16,27 @@ data class Species(
     val id: Int,
     val name: String,
     val description: String,
-    val location: String,
-    val initiallyVisible: Boolean,
+    val tip: String,
+    val article: String,
+    @DrawableRes val image: Int,
+    val imageLicense: String,
+    val imageAuthor: String,
+    val imageUrl: String,
+    val authorUrl: String?,
     val observedAt: LocalDate?
 ) {
-    constructor(s: DbSpecies, observation: Observation?) : this(
-        s.id,
-        s.name,
-        s.description,
-        s.location,
-        s.initiallyVisible == 1,
+
+    constructor(entry: SpeciesEntry, observation: Observation?) : this(
+        entry.id,
+        entry.name,
+        "Beschreibung kommt hier.\nMaximal vier Zeilen.\nHier ist mehr text,\nund noch was wichtiges.",
+        "Tip kommt hier.\nMaximal zwei Zeilen.\n",
+        entry.article,
+        R.drawable.bumblebee,
+        "CC BY-SA 3.0",
+        "Sputniktilt",
+        "https://commons.wikimedia.org/wiki/File:Bombus_hypnorum_Zurich_2014_3.jpg",
+        "https://commons.wikimedia.org/wiki/User:Sputniktilt",
         observation?.date
     )
 
