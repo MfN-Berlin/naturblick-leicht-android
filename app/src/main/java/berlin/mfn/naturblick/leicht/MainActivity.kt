@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,10 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
@@ -42,7 +39,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -202,7 +198,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun BottomBarButton(
         title: String,
-        imageVector: ImageVector,
+        @DrawableRes iconResource: Int,
         checked: Boolean,
         modifier: Modifier = Modifier,
         onCheckedChange: (Boolean) -> Unit
@@ -213,10 +209,9 @@ class MainActivity : ComponentActivity() {
             modifier = modifier,
             onCheckedChange = onCheckedChange
         ) {
-            Icon(
-                imageVector,
+            Icon(painter = painterResource(iconResource),
                 contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+                modifier = Modifier.size(ButtonDefaults.LargeIconSize)
             )
             Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
             Text(title, fontSize = buttonTextSize)
@@ -245,7 +240,7 @@ class MainActivity : ComponentActivity() {
                 customItem(buttonGroupContent = {
                     BottomBarButton(
                         "Start",
-                        Icons.Default.Home,
+                        R.drawable.home,
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Start::class)
                         } ?: false,
@@ -257,7 +252,7 @@ class MainActivity : ComponentActivity() {
                 customItem(buttonGroupContent = {
                     BottomBarButton(
                         "Entdecken",
-                        Icons.Default.Search,
+                        R.drawable.discover,
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Discover::class)
                         } ?: false,
@@ -269,7 +264,7 @@ class MainActivity : ComponentActivity() {
                 customItem(buttonGroupContent = {
                     BottomBarButton(
                         "Mein Natur-Buch",
-                        Icons.Default.ShoppingCart,
+                        R.drawable.fieldbook,
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.FieldBook::class)
                         } ?: false,
