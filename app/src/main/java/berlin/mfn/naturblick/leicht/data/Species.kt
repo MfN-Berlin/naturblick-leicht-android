@@ -30,7 +30,7 @@ data class Species(
         entry.id,
         entry.name,
         "Beschreibung kommt hier.\nMaximal vier Zeilen.\nHier ist mehr text,\nund noch was wichtiges.",
-        "Tip kommt hier.\nMaximal zwei Zeilen.\n",
+        "Tip kommt hier.\nMaximal zwei Zeilen.",
         entry.article,
         R.drawable.bumblebee,
         "CC BY-SA 3.0",
