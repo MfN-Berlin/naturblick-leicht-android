@@ -5,11 +5,13 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
@@ -27,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -84,6 +87,17 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
     }
 }
 
+
+@Composable
+fun SpeciesColumn(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(edgePadding),
+        modifier = modifier
+    ) {
+        content()
+    }
+}
+
 @Composable
 fun SpeciesRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
@@ -94,34 +108,55 @@ fun SpeciesRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -
     }
 }
 
+
 @Composable
 fun SpeciesListScreen(
+    species: List<Species>,
+                            onNavigateToSpeciesPortrait: (Species) -> Unit) {
+        val orientation = LocalConfiguration.current.orientation
+
+    if(species.isNotEmpty()) {
+        if (orientation == ORIENTATION_LANDSCAPE) {
+            SpeciesListScreenLandscape(species, onNavigateToSpeciesPortrait)
+        } else {
+            SpeciesListScreenPortrait(species, onNavigateToSpeciesPortrait)
+        }
+    }
+}
+
+@Composable
+fun TextContent() {
+    Text(
+        text = "Entdecken",
+        style = MaterialTheme.typography.headlineMedium,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Start
+    )
+    Text(
+        text = buildString {
+            append("Jetzt ist Sommer.\n")
+            append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
+            append("Tippe auf ein Bild für mehr Infos.")
+        },
+        style = MaterialTheme.typography.bodyLarge,
+        textAlign = TextAlign.Start
+    )
+}
+
+@Composable
+fun SpeciesListScreenLandscape(
     species: List<Species>,
     onNavigateToSpeciesPortrait: (Species) -> Unit
 ) {
     Box(
-        contentAlignment = Alignment.BottomCenter,
+        contentAlignment = Alignment.TopCenter,
         modifier = Modifier
             .background(springGradient)
             .padding(defaultPadding)
             .fillMaxSize()
     ) {
         Column {
-            Text(
-                text = "Entdecken",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Start
-            )
-            Text(
-                text = buildString {
-                    append("Jetzt ist Sommer.\n")
-                    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
-                    append("Tippe auf ein Bild für mehr Infos.")
-                },
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Start
-            )
+            TextContent()
             Column(
                 verticalArrangement = Arrangement.spacedBy(defaultPadding),
                 modifier = Modifier.padding(top = defaultPadding)
@@ -147,6 +182,59 @@ fun SpeciesListScreen(
                     SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
                         onNavigateToSpeciesPortrait(species[5])
                     }
+                    SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[4])
+                    }
+                    SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[5])
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SpeciesListScreenPortrait(
+    species: List<Species>,
+    onNavigateToSpeciesPortrait: (Species) -> Unit
+) {
+    Box(
+        contentAlignment = Alignment.TopCenter,
+        modifier = Modifier
+            .background(springGradient)
+            .padding(defaultPadding)
+            .fillMaxSize()
+    ) {
+        Column {
+            TextContent()
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+                modifier = Modifier.padding(top = defaultPadding)
+            ) {
+                SpeciesColumn(modifier = Modifier.weight(1f)) {
+                    SpeciesCard(species[0], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[0])
+                    }
+                    SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[1])
+                    }
+                    SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[2])
+                    }
+                }
+                SpeciesColumn(modifier = Modifier.weight(1f)) {
+                    SpeciesCard(species[3], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[3])
+                    }
+                    SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[4])
+                    }
+                    SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
+                        onNavigateToSpeciesPortrait(species[5])
+                    }
+                }
+                SpeciesColumn(modifier = Modifier.weight(1f)) {
                     SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
                         onNavigateToSpeciesPortrait(species[4])
                     }
