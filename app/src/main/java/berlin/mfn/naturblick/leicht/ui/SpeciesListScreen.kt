@@ -171,11 +171,11 @@ fun SpeciesListScreenLandscape(
             SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
                 onNavigateToSpeciesPortrait(species[5])
             }
-            SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
-                onNavigateToSpeciesPortrait(species[4])
+            SpeciesCard(species[6], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[6])
             }
-            SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
-                onNavigateToSpeciesPortrait(species[5])
+            SpeciesCard(species[7], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[7])
             }
         }
     }
@@ -194,27 +194,27 @@ fun SpeciesListScreenPortrait(
             SpeciesCard(species[0], modifier = Modifier.weight(1f)) {
                 onNavigateToSpeciesPortrait(species[0])
             }
-            SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
-                onNavigateToSpeciesPortrait(species[1])
-            }
-            SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
-                onNavigateToSpeciesPortrait(species[2])
-            }
-        }
-        SpeciesColumn(modifier = Modifier.weight(1f)) {
             SpeciesCard(species[3], modifier = Modifier.weight(1f)) {
                 onNavigateToSpeciesPortrait(species[3])
             }
-            SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
-                onNavigateToSpeciesPortrait(species[4])
-            }
-            SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
-                onNavigateToSpeciesPortrait(species[5])
+            SpeciesCard(species[6], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[6])
             }
         }
         SpeciesColumn(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[1])
+            }
             SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
                 onNavigateToSpeciesPortrait(species[4])
+            }
+            SpeciesCard(species[7], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[7])
+            }
+        }
+        SpeciesColumn(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[2])
             }
             SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
                 onNavigateToSpeciesPortrait(species[5])

@@ -15,8 +15,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -279,7 +281,8 @@ class MainActivity : ComponentActivity() {
                     ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
                 },
                 horizontalArrangement = Arrangement.spacedBy(defaultPadding),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.height(IntrinsicSize.Max)
             ) {
                 customItem(buttonGroupContent = {
                     BottomBarButton(
@@ -288,7 +291,7 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Start::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f)) { checked ->
+                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.Start)
                     }
@@ -300,7 +303,7 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Discover::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f)) { checked ->
+                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.Discover)
                     }
@@ -312,7 +315,7 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.FieldBook::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f)) { checked ->
+                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.FieldBook)
                     }
