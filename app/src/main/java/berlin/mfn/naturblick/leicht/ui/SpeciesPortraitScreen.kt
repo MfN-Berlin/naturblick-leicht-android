@@ -135,7 +135,6 @@ fun PortraitPortrait(s: Species, onSpeciesDiscovered: (Species) -> Unit,back: ()
                 PortraitContent(ORIENTATION_PORTRAIT, s, onSpeciesDiscovered, back)
             }
         }
-
     }
 }
 

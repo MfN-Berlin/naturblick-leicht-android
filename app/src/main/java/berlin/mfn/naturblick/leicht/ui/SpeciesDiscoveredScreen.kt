@@ -36,6 +36,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
@@ -48,7 +49,81 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-fun SpeciesDiscoveredScreen(speciesId: Int, date: LocalDate, viewModel: SpeciesViewModel, onReturn: () -> Unit, onUndo: () -> Unit) {
+fun Content(
+    orientation: Int, s: Species, date: LocalDate, onReturn: () -> Unit, onUndo: () -> Unit
+) {
+    Text(
+        text = "Neue Entdeckung",
+        style = MaterialTheme.typography.headlineMedium,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Start
+    )
+    Text(
+        text = buildAnnotatedString {
+            append("Super du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
+            append("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in\n")
+            append("deinem Natur-Buch gespeichert.\n")
+        }, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start
+    )
+    YellowCard(R.drawable.calendar) {
+        Text(
+            text = "Wann entdeckt?",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Start
+        )
+        Text(
+            text = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
+                .format(date.toJavaLocalDate()),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Start
+        )
+    }
+    Row(
+        horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Button(
+            contentPadding = ButtonDefaults.MediumContentPadding,
+            colors = ButtonDefaults.buttonColors(containerColor = customColorButton),
+            onClick = onReturn
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.eye),
+                contentDescription = "",
+                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+            )
+            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+            Text("Mehr entdecken.", fontSize = buttonTextSize)
+        }
+        Spacer(modifier = Modifier.width(defaultPadding))
+        Button(
+            contentPadding = ButtonDefaults.MediumContentPadding,
+            colors = ButtonDefaults.buttonColors(containerColor = white),
+            onClick = onUndo
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.reset),
+                contentDescription = "",
+                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+            )
+            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+            Text(
+                "Doch nicht entdeckt.", fontSize = buttonTextSize
+            )
+        }
+
+    }
+}
+
+@Composable
+fun SpeciesDiscoveredScreen(
+    speciesId: Int,
+    date: LocalDate,
+    viewModel: SpeciesViewModel,
+    onReturn: () -> Unit,
+    onUndo: () -> Unit
+) {
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     val orientation = LocalConfiguration.current.orientation
     Box(
@@ -58,82 +133,41 @@ fun SpeciesDiscoveredScreen(speciesId: Int, date: LocalDate, viewModel: SpeciesV
             .padding(defaultPadding)
             .fillMaxSize()
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
-            species?.let { s ->
-                Image(
-                    painterResource(s.image),
-                    contentDescription = s.name,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.medium)
-                        .weight(1f, fill = false)
-                )
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                    modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Neue Entdeckung",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Start
+        if (orientation == ORIENTATION_LANDSCAPE) {
+            Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
+                species?.let { s ->
+                    Image(
+                        painterResource(s.image),
+                        contentDescription = s.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .clip(MaterialTheme.shapes.medium)
+                            .weight(1f, fill = false)
                     )
-                    Text(
-                        text = buildAnnotatedString {
-                            append("Super du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
-                            append("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in\n")
-                            append("deinem Natur-Buch gespeichert.\n")
-                        },
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Start
-                    )
-                    YellowCard(R.drawable.calendar) {
-                        Text(
-                            text = "Wann entdeckt?",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Start
-                        )
-                        Text(
-                            text = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).format(date.toJavaLocalDate()),
-                            style = MaterialTheme.typography.bodyLarge,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-                    Row(
-                        horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth()
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Button(
-                            contentPadding = ButtonDefaults.MediumContentPadding,
-                            colors = ButtonDefaults.buttonColors(containerColor = customColorButton),
-                            onClick = onReturn
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.eye),
-                                contentDescription = "",
-                                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-                            )
-                            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-                            Text("Mehr entdecken.", fontSize = buttonTextSize)
-                        }
-                        Spacer(modifier = Modifier.width(defaultPadding))
-                        Button(
-                            contentPadding = ButtonDefaults.MediumContentPadding,
-                            colors = ButtonDefaults.buttonColors(containerColor = white),
-                            onClick = onUndo
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.reset),
-                                contentDescription = "",
-                                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-                            )
-                            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-                            Text(
-                                "Doch nicht entdeckt.",
-                                fontSize = buttonTextSize
-                            )
-                        }
-
+                        Content(orientation, s, date, onReturn, onUndo)
+                    }
+                }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
+                species?.let { s ->
+                    Image(
+                        painterResource(s.image),
+                        contentDescription = s.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .clip(MaterialTheme.shapes.medium)
+                            .weight(1f, fill = false)
+                    )
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Content(orientation, s, date, onReturn, onUndo)
                     }
                 }
             }
