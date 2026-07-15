@@ -137,11 +137,6 @@ class MainActivity : ComponentActivity() {
                                     viewModel,
                                     onSpeciesDiscovered = { discoveredSpecies ->
                                         val observation = Observation(discoveredSpecies.id)
-                                        scope.launch {
-                                            FieldbookDb.db(context).fieldbook().insertObservation(
-                                                Observation(discoveredSpecies.id)
-                                            )
-                                        }
                                         navController.navigate(
                                             route = NavDest.SpeciesDiscovered(
                                                 discoveredSpecies.id,
@@ -162,6 +157,11 @@ class MainActivity : ComponentActivity() {
                                     viewModel,
                                     onReturn = {
                                         navController.popBackStack(NavDest.SpeciesList, false)
+                                        scope.launch {
+                                            FieldbookDb.db(context).fieldbook().insertObservation(
+                                                Observation(discovered.speciesId)
+                                            )
+                                        }
                                     }
                                 ) {
                                     scope.launch {
