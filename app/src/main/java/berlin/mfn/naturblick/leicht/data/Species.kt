@@ -8,8 +8,8 @@ package berlin.mfn.naturblick.leicht.data
 import androidx.annotation.DrawableRes
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
-import kotlinx.serialization.Serializable
 import kotlinx.datetime.LocalDate
+import kotlinx.serialization.Serializable
 
 @Serializable
 data class Species(
@@ -18,6 +18,7 @@ data class Species(
     val description: String,
     val tip: String,
     val article: String,
+    val articleAccusative: String,
     @DrawableRes val image: Int,
     val imageLicense: String,
     val imageAuthor: String,
@@ -31,7 +32,8 @@ data class Species(
         entry.name,
         "Beschreibung kommt hier.\nMaximal vier Zeilen.\nHier ist mehr text,\nund noch was wichtiges.",
         "Tip kommt hier.\nMaximal zwei Zeilen.",
-        entry.article,
+        entry.gender.nominative,
+        entry.gender.accusative,
         R.drawable.bumblebee,
         "CC BY-SA 3.0",
         "Sputniktilt",

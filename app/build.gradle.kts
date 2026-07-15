@@ -18,7 +18,7 @@ android {
 
     defaultConfig {
         applicationId = "berlin.mfn.naturblick.leicht"
-        minSdk = 25
+        minSdk = 26
         targetSdk = 36
         val versionProperties = Properties().apply {
             file("../version.properties").inputStream().use { fis ->

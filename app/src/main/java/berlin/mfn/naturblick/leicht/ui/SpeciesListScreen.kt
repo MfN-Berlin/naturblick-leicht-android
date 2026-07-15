@@ -25,12 +25,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -42,7 +40,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.quarterPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalPeace
-import berlin.mfn.naturblick.leicht.ui.theme.springGradient
+import berlin.mfn.naturblick.leicht.ui.theme.summerColor
 import berlin.mfn.naturblick.leicht.ui.theme.white
 
 @Composable
@@ -58,9 +56,13 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
                 contentScale = ContentScale.Crop,
                 modifier = modifier.fillMaxWidth()
             )
-            if(s.isObserved) {
+            if (s.isObserved) {
                 Box(
-                    modifier = Modifier.align(Alignment.TopEnd).padding(halfPadding).wrapContentSize()) {
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(halfPadding)
+                        .wrapContentSize()
+                ) {
                     Icon(
                         painter = painterResource(R.drawable.seen),
                         tint = white,
@@ -112,14 +114,26 @@ fun SpeciesRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -
 @Composable
 fun SpeciesListScreen(
     species: List<Species>,
-                            onNavigateToSpeciesPortrait: (Species) -> Unit) {
-        val orientation = LocalConfiguration.current.orientation
+    onNavigateToSpeciesPortrait: (Species) -> Unit
+) {
+    val orientation = LocalConfiguration.current.orientation
 
-    if(species.isNotEmpty()) {
-        if (orientation == ORIENTATION_LANDSCAPE) {
-            SpeciesListScreenLandscape(species, onNavigateToSpeciesPortrait)
-        } else {
-            SpeciesListScreenPortrait(species, onNavigateToSpeciesPortrait)
+    if (species.isNotEmpty()) {
+        Box(
+            contentAlignment = Alignment.TopCenter,
+            modifier = Modifier
+                .background(summerColor)
+                .padding(defaultPadding)
+                .fillMaxSize()
+        ) {
+            Column {
+                TextContent()
+                if (orientation == ORIENTATION_LANDSCAPE) {
+                    SpeciesListScreenLandscape(species, onNavigateToSpeciesPortrait)
+                } else {
+                    SpeciesListScreenPortrait(species, onNavigateToSpeciesPortrait)
+                }
+            }
         }
     }
 }
@@ -148,47 +162,37 @@ fun SpeciesListScreenLandscape(
     species: List<Species>,
     onNavigateToSpeciesPortrait: (Species) -> Unit
 ) {
-    Box(
-        contentAlignment = Alignment.TopCenter,
-        modifier = Modifier
-            .background(springGradient)
-            .padding(defaultPadding)
-            .fillMaxSize()
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+        modifier = Modifier.padding(top = defaultPadding)
     ) {
-        Column {
-            TextContent()
-            Column(
-                verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                modifier = Modifier.padding(top = defaultPadding)
-            ) {
-                SpeciesRow(modifier = Modifier.weight(1f)) {
-                    SpeciesCard(species[0], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[0])
-                    }
-                    SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[1])
-                    }
-                    SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[2])
-                    }
-                    SpeciesCard(species[3], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[3])
-                    }
-                }
-                SpeciesRow(modifier = Modifier.weight(1f)) {
-                    SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[4])
-                    }
-                    SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[5])
-                    }
-                    SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[4])
-                    }
-                    SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[5])
-                    }
-                }
+        SpeciesRow(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[0], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[0])
+            }
+            SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[1])
+            }
+            SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[2])
+            }
+            SpeciesCard(species[3], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[3])
+            }
+        }
+        SpeciesRow(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[4])
+            }
+            SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[5])
+            }
+            SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[4])
+            }
+            SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[5])
             }
         }
     }
@@ -199,49 +203,38 @@ fun SpeciesListScreenPortrait(
     species: List<Species>,
     onNavigateToSpeciesPortrait: (Species) -> Unit
 ) {
-    Box(
-        contentAlignment = Alignment.TopCenter,
-        modifier = Modifier
-            .background(springGradient)
-            .padding(defaultPadding)
-            .fillMaxSize()
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+        modifier = Modifier.padding(top = defaultPadding)
     ) {
-        Column {
-            TextContent()
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(defaultPadding),
-                modifier = Modifier.padding(top = defaultPadding)
-            ) {
-                SpeciesColumn(modifier = Modifier.weight(1f)) {
-                    SpeciesCard(species[0], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[0])
-                    }
-                    SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[1])
-                    }
-                    SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[2])
-                    }
-                }
-                SpeciesColumn(modifier = Modifier.weight(1f)) {
-                    SpeciesCard(species[3], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[3])
-                    }
-                    SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[4])
-                    }
-                    SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[5])
-                    }
-                }
-                SpeciesColumn(modifier = Modifier.weight(1f)) {
-                    SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[4])
-                    }
-                    SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
-                        onNavigateToSpeciesPortrait(species[5])
-                    }
-                }
+        SpeciesColumn(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[0], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[0])
+            }
+            SpeciesCard(species[1], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[1])
+            }
+            SpeciesCard(species[2], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[2])
+            }
+        }
+        SpeciesColumn(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[3], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[3])
+            }
+            SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[4])
+            }
+            SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[5])
+            }
+        }
+        SpeciesColumn(modifier = Modifier.weight(1f)) {
+            SpeciesCard(species[4], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[4])
+            }
+            SpeciesCard(species[5], modifier = Modifier.weight(1f)) {
+                onNavigateToSpeciesPortrait(species[5])
             }
         }
     }
