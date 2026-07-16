@@ -10,16 +10,19 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,6 +43,13 @@ import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.quarterPadding
 import berlin.mfn.naturblick.leicht.ui.theme.summerColor
 import berlin.mfn.naturblick.leicht.ui.theme.white
+import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+
+val summerText = buildString {
+    append("Jetzt ist Sommer.\n")
+    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
+    append("Tippe auf ein Bild für mehr Infos.")
+}
 
 @Composable
 fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
@@ -97,6 +107,7 @@ fun SpeciesRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -
 @Composable
 fun SpeciesListScreen(
     species: List<Species>,
+    ttsModel: TTSViewModel,
     onNavigateToSpeciesPortrait: (Species) -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
@@ -106,10 +117,13 @@ fun SpeciesListScreen(
             contentAlignment = Alignment.TopCenter,
             modifier = Modifier
                 .background(summerColor)
-                .padding(defaultPadding)
+                .padding(vertical = defaultPadding, horizontal = edgePadding)
                 .fillMaxSize()
         ) {
-            Column {
+            Column(modifier = Modifier.width(IntrinsicSize.Max)) {
+                Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
+                    TTSButton(summerText, ttsModel)
+                }
                 TextContent()
                 if (orientation == ORIENTATION_LANDSCAPE) {
                     SpeciesListScreenLandscape(species, onNavigateToSpeciesPortrait)
@@ -130,11 +144,7 @@ fun TextContent() {
         textAlign = TextAlign.Start
     )
     Text(
-        text = buildString {
-            append("Jetzt ist Sommer.\n")
-            append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
-            append("Tippe auf ein Bild für mehr Infos.")
-        },
+        text = summerText,
         style = MaterialTheme.typography.bodyLarge,
         textAlign = TextAlign.Start
     )

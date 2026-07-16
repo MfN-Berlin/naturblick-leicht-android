@@ -46,10 +46,22 @@ import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.portraitGradient
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
+
+const val tip = "Tipp"
+
+fun didYouDiscover(article: String, name: String): String {
+    return "Hast du $article $name entdeckt?"
+}
 
 @Composable
-fun PortraitContent(orientation: Int, s: Species, onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit) {
+fun PortraitContent(
+    orientation: Int,
+    s: Species,
+    onSpeciesDiscovered: (Species) -> Unit,
+    back: () -> Unit
+) {
     Text(
         text = s.name,
         style = MaterialTheme.typography.headlineMedium,
@@ -63,7 +75,7 @@ fun PortraitContent(orientation: Int, s: Species, onSpeciesDiscovered: (Species)
     )
     YellowCard(R.drawable.bulb) {
         Text(
-            text = "Tipp",
+            text = tip,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Start
@@ -75,7 +87,7 @@ fun PortraitContent(orientation: Int, s: Species, onSpeciesDiscovered: (Species)
         )
     }
     Text(
-        text = "Hast du ${s.articleAccusative} ${s.name} entdeckt?",
+        text = didYouDiscover(s.articleAccusative, s.name),
         style = MaterialTheme.typography.bodyLarge,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Start
@@ -117,7 +129,7 @@ fun PortraitContent(orientation: Int, s: Species, onSpeciesDiscovered: (Species)
 }
 
 @Composable
-fun PortraitPortrait(s: Species, onSpeciesDiscovered: (Species) -> Unit,back: () -> Unit) {
+fun PortraitPortrait(s: Species, onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit) {
     Card(modifier = Modifier.padding(horizontal = halfPadding)) {
         Column {
             Image(
@@ -139,7 +151,7 @@ fun PortraitPortrait(s: Species, onSpeciesDiscovered: (Species) -> Unit,back: ()
 }
 
 @Composable
-fun LandscapePortrait(s: Species,onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit) {
+fun LandscapePortrait(s: Species, onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Row {
             Image(
@@ -162,7 +174,12 @@ fun LandscapePortrait(s: Species,onSpeciesDiscovered: (Species) -> Unit, back: (
 }
 
 @Composable
-fun Portrait(orientation: Int, s: Species, onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit) {
+fun Portrait(
+    orientation: Int,
+    s: Species,
+    onSpeciesDiscovered: (Species) -> Unit,
+    back: () -> Unit
+) {
     if (orientation == ORIENTATION_LANDSCAPE) {
         LandscapePortrait(s, onSpeciesDiscovered, back)
     } else {
@@ -171,7 +188,13 @@ fun Portrait(orientation: Int, s: Species, onSpeciesDiscovered: (Species) -> Uni
 }
 
 @Composable
-fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onSpeciesDiscovered: (Species) -> Unit, onBack: () -> Unit) {
+fun SpeciesPortraitScreen(
+    speciesId: Int,
+    viewModel: SpeciesViewModel,
+    ttsModel: TTSViewModel,
+    onSpeciesDiscovered: (Species) -> Unit,
+    onBack: () -> Unit
+) {
     val orientation = LocalConfiguration.current.orientation
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     species?.let { s ->
@@ -182,7 +205,12 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onSpecies
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
-            Row(modifier = if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier) {
+            val rowModifier =
+                if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = rowModifier.fillMaxWidth()
+            ) {
                 FilledTonalButton(
                     shape = ButtonDefaults.squareShape,
                     contentPadding = ButtonDefaults.MediumContentPadding,
@@ -197,6 +225,16 @@ fun SpeciesPortraitScreen(speciesId: Int, viewModel: SpeciesViewModel, onSpecies
                     Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
                     Text("Zurück", fontSize = buttonTextSize)
                 }
+                TTSButton(buildString {
+                    append(s.name)
+                    append("\n")
+                    append(s.description)
+                    append("\n")
+                    append(tip)
+                    append("\n")
+                    append(s.tip)
+                    append(didYouDiscover(s.articleAccusative, s.name))
+                }, ttsModel)
             }
             Portrait(orientation, s, onSpeciesDiscovered, back = onBack)
         }

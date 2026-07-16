@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -40,13 +41,30 @@ import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
+import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.springGradient
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+
+const val whenDiscovered = "Wann entdeckt?"
+fun discovered(s: Species): AnnotatedString {
+    return buildAnnotatedString {
+        append("Super du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
+        append("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in\n")
+        append("deinem Natur-Buch gespeichert.\n")
+    }
+}
+
+fun dateToText(date: LocalDate): String {
+    return DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
+        .format(date.toJavaLocalDate())
+}
 
 @Composable
 fun Content(
@@ -59,22 +77,19 @@ fun Content(
         textAlign = TextAlign.Start
     )
     Text(
-        text = buildAnnotatedString {
-            append("Super du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
-            append("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in\n")
-            append("deinem Natur-Buch gespeichert.\n")
-        }, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Start
+        text = discovered(s),
+        style = MaterialTheme.typography.bodyLarge,
+        textAlign = TextAlign.Start
     )
     YellowCard(R.drawable.calendar) {
         Text(
-            text = "Wann entdeckt?",
+            text = whenDiscovered,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Start
         )
         Text(
-            text = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
-                .format(date.toJavaLocalDate()),
+            text = dateToText(date),
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Start
         )
@@ -121,6 +136,7 @@ fun SpeciesDiscoveredScreen(
     speciesId: Int,
     date: LocalDate,
     viewModel: SpeciesViewModel,
+    ttsModel: TTSViewModel,
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
@@ -130,44 +146,61 @@ fun SpeciesDiscoveredScreen(
         contentAlignment = Alignment.TopCenter,
         modifier = Modifier
             .background(springGradient)
-            .padding(defaultPadding)
+            .padding(vertical = defaultPadding, horizontal = edgePadding)
             .fillMaxSize()
     ) {
-        if (orientation == ORIENTATION_LANDSCAPE) {
-            Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
-                species?.let { s ->
-                    Image(
-                        painterResource(s.image),
-                        contentDescription = s.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .clip(MaterialTheme.shapes.medium)
-                            .weight(1f, fill = false)
-                    )
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Content(orientation, s, date, onReturn, onUndo)
-                    }
-                }
-            }
-        } else {
+        species?.let { s ->
             Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-                species?.let { s ->
-                    Image(
-                        painterResource(s.image),
-                        contentDescription = s.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .clip(MaterialTheme.shapes.medium)
-                            .weight(1f, fill = false)
-                    )
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                        modifier = Modifier.weight(1f)
+                val rowModifier =
+                    if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier
+                Row(
+                    horizontalArrangement = Arrangement.End,
+                    modifier = rowModifier
+                        .fillMaxWidth()
+                ) {
+                    TTSButton(buildString {
+                        append(discovered(s))
+                        append("\n")
+                        append(whenDiscovered)
+                        append("\n")
+                        append(dateToText(date))
+                    }, ttsModel)
+                }
+                if (orientation == ORIENTATION_LANDSCAPE) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
+                        Image(
+                            painterResource(s.image),
+                            contentDescription = s.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .clip(MaterialTheme.shapes.medium)
+                                .weight(1f, fill = false)
+                        )
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Content(orientation, s, date, onReturn, onUndo)
+                        }
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                        modifier = Modifier.padding(horizontal = halfPadding)
                     ) {
-                        Content(orientation, s, date, onReturn, onUndo)
+                        Image(
+                            painterResource(s.image),
+                            contentDescription = s.name,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .clip(MaterialTheme.shapes.medium)
+                                .weight(1f, fill = false)
+                        )
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Content(orientation, s, date, onReturn, onUndo)
+                        }
                     }
                 }
             }

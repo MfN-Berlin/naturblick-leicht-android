@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht
 
 import android.os.Bundle
+import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,6 +14,7 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -20,12 +22,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.BottomAppBarDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
@@ -64,6 +68,7 @@ import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
+import berlin.mfn.naturblick.leicht.ui.TTSButton
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
@@ -74,6 +79,8 @@ import berlin.mfn.naturblick.leicht.ui.theme.mainGradient
 import berlin.mfn.naturblick.leicht.ui.theme.sleep500
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
@@ -101,6 +108,21 @@ sealed interface NavDest {
 
 class MainActivity : ComponentActivity() {
 
+    private val welcomeTitle = "Hallo Naturfreund.\nHallo Naturfreundin."
+    private val welcomeText = buildAnnotatedString {
+        append("Schön, dass du da bist.\n")
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+            append("Entdecke ")
+        }
+        append("Tiere und Pflanzen in deiner Umgebung.\n\n")
+        append("Wenn du ein Tier oder eine Pflanzen entdeckt hast,\n")
+        append(" wird sie in ")
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+            append("Mein Natur-Buch")
+        }
+        append(" gespeichert.\n\nViel Spaß.")
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -110,6 +132,7 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             val fieldbookViewModel: FieldbookViewModel by viewModels()
             val viewModel: SpeciesViewModel by viewModels()
+            val ttsModel: TTSViewModel by viewModels()
             val species by viewModel.allSpecies.collectAsState(emptyList())
             NaturblickTheme {
                 Scaffold(
@@ -123,7 +146,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
-                                SpeciesListScreen(species) { selectedSpecies ->
+                                SpeciesListScreen(species, ttsModel) { selectedSpecies ->
                                     navController.navigate(
                                         route = NavDest.SpeciesPortrait(
                                             selectedSpecies.id
@@ -137,6 +160,7 @@ class MainActivity : ComponentActivity() {
                                 SpeciesPortraitScreen(
                                     speciesId = speciesPortrait.speciesId,
                                     viewModel,
+                                    ttsModel,
                                     onSpeciesDiscovered = { discoveredSpecies ->
                                         val observation = Observation(discoveredSpecies.id)
                                         navController.navigate(
@@ -157,6 +181,7 @@ class MainActivity : ComponentActivity() {
                                     speciesId = discovered.speciesId,
                                     date = LocalDate.fromEpochDays(discovered.date),
                                     viewModel,
+                                    ttsModel,
                                     onReturn = {
                                         navController.popBackStack(NavDest.SpeciesList, false)
                                         scope.launch {
@@ -176,7 +201,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         composable<NavDest.Start> {
-                            Splashscreen()
+                            Splashscreen(ttsModel)
                         }
                         composable<NavDest.FieldBook> {
                             Fieldbook(fieldbookViewModel, species)
@@ -188,7 +213,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Splashscreen() {
+    private fun Splashscreen(ttsModel: TTSViewModel) {
         Column(
             verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
@@ -196,12 +221,13 @@ class MainActivity : ComponentActivity() {
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
-            Row {
+            Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_museum_logo),
                     contentDescription = null,
                     modifier = Modifier.height(logoSize)
                 )
+                TTSButton(welcomeTitle + "\n" + welcomeText, ttsModel)
             }
             Card(modifier = Modifier.fillMaxSize()) {
                 Column(
@@ -211,7 +237,7 @@ class MainActivity : ComponentActivity() {
                     horizontalAlignment = Alignment.Start
                 ) {
                     Text(
-                        text = "Hallo Naturfreund.\nHallo Naturfreundin.",
+                        text = welcomeTitle,
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Start
@@ -220,19 +246,7 @@ class MainActivity : ComponentActivity() {
                     Spacer(modifier = Modifier.height(halfPadding))
 
                     Text(
-                        text = buildAnnotatedString {
-                            append("Schön, dass du da bist.\n")
-                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                append("Entdecke ")
-                            }
-                            append("Tiere und Pflanzen in deiner Umgebung.\n\n")
-                            append("Wenn du ein Tier oder eine Pflanzen entdeckt hast,\n")
-                            append(" wird sie in ")
-                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                                append("Mein Natur-Buch")
-                            }
-                            append(" gespeichert.\n\nViel Spaß.")
-                        },
+                        text = welcomeText,
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Start
                     )
