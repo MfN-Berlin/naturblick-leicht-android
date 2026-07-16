@@ -18,24 +18,31 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
@@ -55,9 +62,26 @@ val summerText = buildString {
 fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val animatedAlpha by animateFloatAsState(
         targetValue = if (s.isObserved) 0f else 1f,
-        animationSpec = tween(2000,0)
+        animationSpec = tween(5000,0)
     )
-    Card(
+    Box {
+        Card(
+            colors = CardDefaults.cardColors(containerColor = Color(0x22444444)),
+            modifier = Modifier.graphicsLayer {
+            alpha = 1.0f - animatedAlpha
+        }.aspectRatio(6f / 5f)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxSize()) {
+                Icon(
+                    painter = painterResource(R.drawable.smile),
+                    tint = Color(0x22444444),
+                    contentDescription = ""
+                )
+                Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+                Text("Entdeckt", color = Color(0x22444444))
+            }
+        }
+        Card(
         onClick = if (s.isObserved) ({}) else onClick,
         modifier = Modifier.graphicsLayer {
             alpha = animatedAlpha
@@ -79,6 +103,7 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
                     .fillMaxWidth()
             )
         }
+    }
     }
 }
 
