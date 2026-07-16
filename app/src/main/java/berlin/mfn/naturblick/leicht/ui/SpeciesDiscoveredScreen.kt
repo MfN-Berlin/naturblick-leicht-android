@@ -55,7 +55,7 @@ import java.time.format.FormatStyle
 const val whenDiscovered = "Wann entdeckt?"
 fun discovered(s: Species): AnnotatedString {
     return buildAnnotatedString {
-        append("Super du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
+        append("Super, du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
         append("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in\n")
         append("deinem Natur-Buch gespeichert.\n")
     }
