@@ -15,8 +15,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -37,8 +39,10 @@ import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -54,7 +58,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
+import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.Fieldbook
+import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
@@ -67,11 +74,15 @@ import berlin.mfn.naturblick.leicht.ui.theme.mainGradient
 import berlin.mfn.naturblick.leicht.ui.theme.sleep500
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
 
 @Serializable
 sealed interface NavDest {
 
+    @Serializable
+    data class SpeciesDiscovered(val speciesId: Int, val date: Long)
     @Serializable
     data class SpeciesPortrait(val speciesId: Int)
 
@@ -94,6 +105,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val scope = rememberCoroutineScope()
+            val context = LocalContext.current
             val navController = rememberNavController()
             val fieldbookViewModel: FieldbookViewModel by viewModels()
             val viewModel: SpeciesViewModel by viewModels()
@@ -123,8 +136,41 @@ class MainActivity : ComponentActivity() {
                                     backStackEntry.toRoute()
                                 SpeciesPortraitScreen(
                                     speciesId = speciesPortrait.speciesId,
-                                    viewModel
+                                    viewModel,
+                                    onSpeciesDiscovered = { discoveredSpecies ->
+                                        val observation = Observation(discoveredSpecies.id)
+                                        navController.navigate(
+                                            route = NavDest.SpeciesDiscovered(
+                                                discoveredSpecies.id,
+                                                observation.date.toEpochDays()
+                                            )
+                                        )
+                                    }
                                 ) {
+                                    navController.navigateUp()
+                                }
+                            }
+                            composable<NavDest.SpeciesDiscovered> { backStackEntry ->
+                                val discovered: NavDest.SpeciesDiscovered =
+                                    backStackEntry.toRoute()
+                                SpeciesDiscoveredScreen(
+                                    speciesId = discovered.speciesId,
+                                    date = LocalDate.fromEpochDays(discovered.date),
+                                    viewModel,
+                                    onReturn = {
+                                        navController.popBackStack(NavDest.SpeciesList, false)
+                                        scope.launch {
+                                            FieldbookDb.db(context).fieldbook().insertObservation(
+                                                Observation(discovered.speciesId)
+                                            )
+                                        }
+                                    }
+                                ) {
+                                    scope.launch {
+                                        FieldbookDb.db(context).fieldbook().deleteObservation(
+                                            discovered.speciesId
+                                        )
+                                    }
                                     navController.navigateUp()
                                 }
                             }
@@ -235,7 +281,8 @@ class MainActivity : ComponentActivity() {
                     ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
                 },
                 horizontalArrangement = Arrangement.spacedBy(defaultPadding),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.height(IntrinsicSize.Max)
             ) {
                 customItem(buttonGroupContent = {
                     BottomBarButton(
@@ -244,7 +291,7 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Start::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f)) { checked ->
+                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.Start)
                     }
@@ -256,7 +303,7 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Discover::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f)) { checked ->
+                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.Discover)
                     }
@@ -268,7 +315,7 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.FieldBook::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f)) { checked ->
+                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.FieldBook)
                     }

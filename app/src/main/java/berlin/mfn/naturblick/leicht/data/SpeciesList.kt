@@ -5,19 +5,25 @@
 
 package berlin.mfn.naturblick.leicht.data
 
+enum class Gender(val nominative: String, val accusative: String) {
+    MASCULINE("der", "den"),
+    FEMININE("die", "die"),
+    NEUTER("das", "das")
+}
+
 data class SpeciesEntry(
     val id: Int,
     val name: String,
-    val article: String,
-    )
+    val gender: Gender
+)
 
 val speciesList = listOf(
-    SpeciesEntry(1, "Hummel", "die"),
-    SpeciesEntry(2, "Libelle", "die"),
-    SpeciesEntry(3, "Schmetterling", "den"),
-    SpeciesEntry(4, "Brennnessel", "die"),
-    SpeciesEntry(5, "Distel", "die"),
-    SpeciesEntry(6, "Klee", "den"),
-    SpeciesEntry(7, "Meise", "die"),
-    SpeciesEntry(8, "Ahorn", "den")
+    SpeciesEntry(1, "Hummel", Gender.FEMININE),
+    SpeciesEntry(2, "Libelle", Gender.FEMININE),
+    SpeciesEntry(3, "Schmetterling", Gender.MASCULINE),
+    SpeciesEntry(4, "Brennnessel", Gender.FEMININE),
+    SpeciesEntry(5, "Distel", Gender.FEMININE),
+    SpeciesEntry(6, "Klee", Gender.MASCULINE),
+    SpeciesEntry(7, "Meise", Gender.FEMININE),
+    SpeciesEntry(8, "Ahorn", Gender.MASCULINE)
 )
