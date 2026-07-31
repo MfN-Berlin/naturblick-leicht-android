@@ -31,7 +31,7 @@ data class Species(
         entry.id,
         entry.name,
         entry.description,
-        "Tip kommt hier.\nMaximal zwei Zeilen.",
+        entry.tip,
         entry.gender.nominative,
         entry.gender.accusative,
         R.drawable.bumblebee,
