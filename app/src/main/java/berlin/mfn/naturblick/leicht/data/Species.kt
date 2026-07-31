@@ -30,7 +30,7 @@ data class Species(
     constructor(entry: SpeciesEntry, observation: Observation?) : this(
         entry.id,
         entry.name,
-        "Beschreibung kommt hier.\nMaximal vier Zeilen.\nHier ist mehr text,\nund noch was wichtiges.",
+        entry.description,
         "Tip kommt hier.\nMaximal zwei Zeilen.",
         entry.gender.nominative,
         entry.gender.accusative,
