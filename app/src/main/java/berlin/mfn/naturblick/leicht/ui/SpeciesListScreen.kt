@@ -41,7 +41,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.quarterPadding
-import berlin.mfn.naturblick.leicht.ui.theme.summerColor
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -116,7 +115,6 @@ fun SpeciesListScreen(
         Box(
             contentAlignment = Alignment.TopCenter,
             modifier = Modifier
-                .background(summerColor)
                 .padding(vertical = defaultPadding, horizontal = edgePadding)
                 .fillMaxSize()
         ) {

@@ -75,12 +75,10 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
-import berlin.mfn.naturblick.leicht.ui.theme.mainGradient
-import berlin.mfn.naturblick.leicht.ui.theme.sleep500
+import berlin.mfn.naturblick.leicht.ui.theme.sleep900
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
@@ -142,7 +140,7 @@ class MainActivity : ComponentActivity() {
                     NavHost(
                         navController = navController,
                         startDestination = NavDest.Start,
-                        modifier = Modifier.padding(contentPadding)
+                        modifier = Modifier.background(MaterialTheme.colorScheme.background).padding(contentPadding)
                     ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
@@ -217,7 +215,6 @@ class MainActivity : ComponentActivity() {
         Column(
             verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
-                .background(mainGradient)
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
@@ -284,9 +281,9 @@ class MainActivity : ComponentActivity() {
     ) {
         val currentDestination by navHostController.currentBackStackEntryAsState()
         Surface(
-            color = sleep500,
+            color = sleep900,
             modifier = Modifier
-                .background(sleep500)
+                .background(sleep900)
                 .windowInsetsPadding(BottomAppBarDefaults.windowInsets)
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
         ) {

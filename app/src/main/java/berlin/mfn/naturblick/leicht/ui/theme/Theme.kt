@@ -13,15 +13,17 @@ import androidx.compose.ui.text.font.FontWeight
 import berlin.mfn.naturblick.leicht.R
 
 private val lightScheme = lightColorScheme(
-    primary = signalDarkFun,
+    primary = sleep50,
     onPrimary = black,
-    surfaceContainer = customColorDeactivatedButtons,
+    surfaceContainer = relax960,
     secondaryContainer = sleep50,
-    surfaceContainerHighest = sleep50,
-    onSurface = white,
+    surfaceContainerHighest = white,
+    onSurface = black,
     onSurfaceVariant = white,
     secondary = sleep50,
-    onSecondary = black
+    onSecondary = black,
+    background = sleep500,
+    onBackground = white
 )
 
 private val darkScheme = darkColorScheme()
