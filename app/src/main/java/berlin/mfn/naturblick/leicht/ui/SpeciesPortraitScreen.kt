@@ -43,7 +43,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.ui.theme.portraitGradient
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -201,7 +200,6 @@ fun SpeciesPortraitScreen(
         Column(
             verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
-                .background(portraitGradient)
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
