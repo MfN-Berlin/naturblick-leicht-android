@@ -46,7 +46,9 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.quadrupleEdgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.triplePadding
+import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -58,29 +60,36 @@ val counterText = "von 8 entdeckt"
 
 @Composable
 fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val animatedAlpha by animateFloatAsState(
-        targetValue = if (s.isObserved) 0f else 1f,
-        animationSpec = tween(2000, 0)
-    )
     Column(
         verticalArrangement = Arrangement.spacedBy(halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .graphicsLayer {
-                alpha = animatedAlpha
-            }
             .clickable(!s.isObserved, onClick = onClick)
     ) {
-        Image(
-            painterResource(s.image),
-            contentDescription = s.name,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .aspectRatio(1f)
-                .clip(CircleShape)
-                .fillMaxWidth()
+        if(!s.isObserved) {
+            Image(
+                painterResource(s.image),
+                contentDescription = s.name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .aspectRatio(1f)
+                    .clip(CircleShape)
+                    .fillMaxWidth()
+            )
+        } else {
+            Image(
+                painterResource(R.drawable.star_filled),
+                contentDescription = s.name,
+                modifier = Modifier
+                    .aspectRatio(1f)
+                    .fillMaxWidth()
+            )
+        }
+        Text(
+            s.name,
+            color = if(s.isObserved) signalDarkFun else white,
+            style = MaterialTheme.typography.titleMedium
         )
-        Text(s.name)
     }
 }
 @Composable
