@@ -15,7 +15,7 @@ import berlin.mfn.naturblick.leicht.R
 private val lightScheme = lightColorScheme(
     primary = sleep50,
     onPrimary = black,
-    surfaceContainer = relax960,
+    surfaceContainer = sleep900,
     secondaryContainer = sleep50,
     surfaceContainerHighest = white,
     onSurface = black,

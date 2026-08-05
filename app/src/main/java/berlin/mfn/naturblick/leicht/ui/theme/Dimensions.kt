@@ -9,9 +9,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 val defaultPadding = 32.dp
+val doublePadding = defaultPadding * 2
+val triplePadding = defaultPadding * 3
 val halfPadding = defaultPadding / 2
-val quarterPadding = defaultPadding / 4
 val edgePadding = 48.dp
+val quadrupleEdgePadding = edgePadding * 4
 val buttonTextSize = 24.sp
 
 val logoSize = 100.dp
