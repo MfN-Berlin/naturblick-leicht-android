@@ -15,24 +15,20 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroup
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -72,7 +68,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
-import berlin.mfn.naturblick.leicht.ui.theme.sleep900
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -138,7 +133,9 @@ class MainActivity : ComponentActivity() {
                     NavHost(
                         navController = navController,
                         startDestination = NavDest.Start,
-                        modifier = Modifier.background(MaterialTheme.colorScheme.background).padding(contentPadding)
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.background)
+                            .padding(contentPadding)
                     ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
@@ -284,62 +281,57 @@ class MainActivity : ComponentActivity() {
     ) {
         val currentDestination by navHostController.currentBackStackEntryAsState()
         Surface(
-            color = sleep900,
+            color = MaterialTheme.colorScheme.surfaceContainer,
             modifier = Modifier
-                .background(sleep900)
-                .windowInsetsPadding(BottomAppBarDefaults.windowInsets)
-                .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(vertical = halfPadding, horizontal = halfPadding)
         ) {
-            ButtonGroup(
-                overflowIndicator = { menuState ->
-                    ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
-                },
-                horizontalArrangement = Arrangement.spacedBy(defaultPadding),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.height(IntrinsicSize.Max)
-            ) {
-                customItem(buttonGroupContent = {
-                    BottomBarButton(
-                        "Start",
-                        R.drawable.home,
-                        checked = currentDestination?.destination?.hierarchy?.any {
-                            it.hasRoute(NavDest.Start::class)
-                        } ?: false,
-                        modifier = Modifier
-                            .weight(1.0f)
-                            .fillMaxHeight()) { checked ->
-                        if (checked)
-                            navHostController.navigate(NavDest.Start)
+            NavigationBar {
+                NavigationBarItem(
+                    icon = {
+                        Icon(
+                            painterResource(R.drawable.home),
+                            contentDescription = "Start"
+                        )
+                    },
+                    label = { Text("Start") },
+                    selected = currentDestination?.destination?.hierarchy?.any {
+                        it.hasRoute(NavDest.Start::class)
+                    } ?: false,
+                    onClick = {
+                        navHostController.navigate(NavDest.Start)
                     }
-                }, menuContent = {})
-                customItem(buttonGroupContent = {
-                    BottomBarButton(
-                        "Entdecken",
-                        R.drawable.discover,
-                        checked = currentDestination?.destination?.hierarchy?.any {
-                            it.hasRoute(NavDest.Discover::class)
-                        } ?: false,
-                        modifier = Modifier
-                            .weight(1.0f)
-                            .fillMaxHeight()) { checked ->
-                        if (checked)
-                            navHostController.navigate(NavDest.Discover)
+                )
+                NavigationBarItem(
+                    icon = {
+                        Icon(
+                            painterResource(R.drawable.discover),
+                            contentDescription = "Entdecken"
+                        )
+                    },
+                    label = { Text("Entdecken") },
+                    selected = currentDestination?.destination?.hierarchy?.any {
+                        it.hasRoute(NavDest.Discover::class)
+                    } ?: false,
+                    onClick = {
+                        navHostController.navigate(NavDest.Discover)
                     }
-                }, menuContent = {})
-                customItem(buttonGroupContent = {
-                    BottomBarButton(
-                        "Mein Natur-Buch",
-                        R.drawable.fieldbook,
-                        checked = currentDestination?.destination?.hierarchy?.any {
-                            it.hasRoute(NavDest.FieldBook::class)
-                        } ?: false,
-                        modifier = Modifier
-                            .weight(1.0f)
-                            .fillMaxHeight()) { checked ->
-                        if (checked)
-                            navHostController.navigate(NavDest.FieldBook)
+                )
+                NavigationBarItem(
+                    icon = {
+                        Icon(
+                            painterResource(R.drawable.fieldbook),
+                            contentDescription = "Mein Natur-Buch"
+                        )
+                    },
+                    label = { Text("Mein Natur-Buch", textAlign = TextAlign.Center) },
+                    selected = currentDestination?.destination?.hierarchy?.any {
+                        it.hasRoute(NavDest.FieldBook::class)
+                    } ?: false,
+                    onClick = {
+                        navHostController.navigate(NavDest.FieldBook)
                     }
-                }, menuContent = {})
+                )
             }
         }
     }
