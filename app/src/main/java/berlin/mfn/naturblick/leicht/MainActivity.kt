@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht
 
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -14,7 +13,6 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -29,7 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.BottomAppBarDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
@@ -88,6 +85,7 @@ sealed interface NavDest {
 
     @Serializable
     data class SpeciesDiscovered(val speciesId: Int, val date: Long)
+
     @Serializable
     data class SpeciesPortrait(val speciesId: Int)
 
@@ -144,7 +142,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
-                                SpeciesListScreen(species, ttsModel) { selectedSpecies ->
+                                SpeciesListScreen(species, ttsModel, viewModel) { selectedSpecies ->
                                     navController.navigate(
                                         route = NavDest.SpeciesPortrait(
                                             selectedSpecies.id
@@ -218,7 +216,11 @@ class MainActivity : ComponentActivity() {
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
-            Row(horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_museum_logo),
                     contentDescription = null,
@@ -266,7 +268,8 @@ class MainActivity : ComponentActivity() {
             modifier = modifier,
             onCheckedChange = onCheckedChange
         ) {
-            Icon(painter = painterResource(iconResource),
+            Icon(
+                painter = painterResource(iconResource),
                 contentDescription = "",
                 modifier = Modifier.size(ButtonDefaults.LargeIconSize)
             )
@@ -302,7 +305,9 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Start::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
+                        modifier = Modifier
+                            .weight(1.0f)
+                            .fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.Start)
                     }
@@ -314,7 +319,9 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.Discover::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
+                        modifier = Modifier
+                            .weight(1.0f)
+                            .fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.Discover)
                     }
@@ -326,7 +333,9 @@ class MainActivity : ComponentActivity() {
                         checked = currentDestination?.destination?.hierarchy?.any {
                             it.hasRoute(NavDest.FieldBook::class)
                         } ?: false,
-                        modifier = Modifier.weight(1.0f).fillMaxHeight()) { checked ->
+                        modifier = Modifier
+                            .weight(1.0f)
+                            .fillMaxHeight()) { checked ->
                         if (checked)
                             navHostController.navigate(NavDest.FieldBook)
                     }

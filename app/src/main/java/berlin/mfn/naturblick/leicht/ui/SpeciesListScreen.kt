@@ -10,7 +10,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,49 +17,65 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.quarterPadding
 import berlin.mfn.naturblick.leicht.ui.theme.white
+import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val summerText = buildString {
-    append("Jetzt ist Sommer.\n")
     append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
-    append("Tippe auf ein Bild für mehr Infos.")
 }
+
+val summerSeasonText = "Sommer"
+
+val counterText = "von 8 entdeckt"
 
 @Composable
 fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val animatedAlpha by animateFloatAsState(
         targetValue = if (s.isObserved) 0f else 1f,
-        animationSpec = tween(2000,0)
+        animationSpec = tween(2000, 0)
     )
     Card(
         onClick = if (s.isObserved) ({}) else onClick,
-        modifier = Modifier.graphicsLayer {
-            alpha = animatedAlpha
-        }.aspectRatio(6f / 5f)
+        modifier = Modifier
+            .graphicsLayer {
+                alpha = animatedAlpha
+            }
+            .aspectRatio(6f / 5f)
     ) {
         Box(contentAlignment = Alignment.BottomStart) {
             Image(
@@ -107,6 +122,7 @@ fun SpeciesRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -
 fun SpeciesListScreen(
     species: List<Species>,
     ttsModel: TTSViewModel,
+    viewModel: SpeciesViewModel,
     onNavigateToSpeciesPortrait: (Species) -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
@@ -122,7 +138,40 @@ fun SpeciesListScreen(
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
                     TTSButton(summerText, ttsModel)
                 }
-                TextContent()
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = Color.White,
+                        modifier = Modifier.size(90.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.sunny_24px),
+                                contentDescription = "",
+                                modifier = Modifier.size(ButtonDefaults.LargeIconSize),
+                                tint = Color.Unspecified
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                summerSeasonText,
+                                color = Color.Black,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+
+                    Column {
+                        TextContent()
+                        Counter(viewModel)
+                    }
+                }
+
                 if (orientation == ORIENTATION_LANDSCAPE) {
                     SpeciesListScreenLandscape(species, onNavigateToSpeciesPortrait)
                 } else {
@@ -130,6 +179,39 @@ fun SpeciesListScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun Counter(viewModel: SpeciesViewModel) {
+    val count by viewModel.obsCount.collectAsState(0)
+
+    Row {
+        repeat(count) {
+            Icon(
+                painter = painterResource(R.drawable.circle_filled_24px),
+                contentDescription = "circle filled",
+                tint = Color.Unspecified
+            )
+        }
+        repeat(8 - count) {
+            Icon(
+                painter = painterResource(R.drawable.circle_24px),
+                contentDescription = "circle",
+                tint = Color.Unspecified
+            )
+        }
+        Text(
+            text = "$count",
+            style = MaterialTheme.typography.bodyMediumEmphasized,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+        Text(
+            text = counterText,
+            style = MaterialTheme.typography.bodyMediumEmphasized,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
