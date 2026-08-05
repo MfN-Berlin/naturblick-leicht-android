@@ -62,6 +62,7 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.Fieldbook
+import berlin.mfn.naturblick.leicht.ui.FieldbookPortrait
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
@@ -99,6 +100,10 @@ sealed interface NavDest {
     object Discover
 
     @Serializable
+    data class FieldbookPortrait(val speciesId: Int)
+
+
+    @Serializable
     object FieldBook
 }
 
@@ -127,9 +132,9 @@ class MainActivity : ComponentActivity() {
             val context = LocalContext.current
             val navController = rememberNavController()
             val fieldbookViewModel: FieldbookViewModel by viewModels()
-            val viewModel: SpeciesViewModel by viewModels()
+            val speciesViewModel: SpeciesViewModel by viewModels()
             val ttsModel: TTSViewModel by viewModels()
-            val species by viewModel.allSpecies.collectAsState(emptyList())
+            val species by speciesViewModel.allSpecies.collectAsState(emptyList())
             NaturblickTheme {
                 Scaffold(
                     bottomBar = {
@@ -138,11 +143,13 @@ class MainActivity : ComponentActivity() {
                     NavHost(
                         navController = navController,
                         startDestination = NavDest.Start,
-                        modifier = Modifier.background(MaterialTheme.colorScheme.background).padding(contentPadding)
+                        modifier = Modifier
+                            .background(MaterialTheme.colorScheme.background)
+                            .padding(contentPadding)
                     ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
-                                SpeciesListScreen(species, ttsModel, viewModel) { selectedSpecies ->
+                                SpeciesListScreen(species, ttsModel, speciesViewModel) { selectedSpecies ->
                                     navController.navigate(
                                         route = NavDest.SpeciesPortrait(
                                             selectedSpecies.id
@@ -155,7 +162,7 @@ class MainActivity : ComponentActivity() {
                                     backStackEntry.toRoute()
                                 SpeciesPortraitScreen(
                                     speciesId = speciesPortrait.speciesId,
-                                    viewModel,
+                                    speciesViewModel,
                                     ttsModel,
                                     onSpeciesDiscovered = { discoveredSpecies ->
                                         val observation = Observation(discoveredSpecies.id)
@@ -176,7 +183,7 @@ class MainActivity : ComponentActivity() {
                                 SpeciesDiscoveredScreen(
                                     speciesId = discovered.speciesId,
                                     date = LocalDate.fromEpochDays(discovered.date),
-                                    viewModel,
+                                    speciesViewModel,
                                     ttsModel,
                                     onReturn = {
                                         navController.popBackStack(NavDest.SpeciesList, false)
@@ -200,7 +207,14 @@ class MainActivity : ComponentActivity() {
                             Splashscreen(ttsModel)
                         }
                         composable<NavDest.FieldBook> {
-                            Fieldbook(fieldbookViewModel, species)
+                            Fieldbook(fieldbookViewModel, species) { o ->
+                                navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                            }
+                        }
+                        composable<NavDest.FieldbookPortrait> { backStackEntry ->
+                            val speciesId: Int =
+                                backStackEntry.toRoute<NavDest.FieldbookPortrait>().speciesId
+                            FieldbookPortrait(fieldbookViewModel, speciesViewModel, speciesId)
                         }
                     }
                 }

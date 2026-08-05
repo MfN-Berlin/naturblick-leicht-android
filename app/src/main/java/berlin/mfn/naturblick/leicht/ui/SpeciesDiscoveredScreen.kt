@@ -7,7 +7,6 @@ package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,7 +42,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.datetime.LocalDate
@@ -97,36 +95,9 @@ fun Content(
         horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Button(
-            contentPadding = ButtonDefaults.MediumContentPadding,
-            colors = ButtonDefaults.buttonColors(containerColor = customColorButton),
-            onClick = onReturn
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.eye),
-                contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-            )
-            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            Text("Mehr entdecken.", fontSize = buttonTextSize)
-        }
+        IconButton("Mehr entdecken", R.drawable.eye, onReturn, ButtonDefaults.buttonColors(containerColor = customColorButton))
         Spacer(modifier = Modifier.width(defaultPadding))
-        Button(
-            contentPadding = ButtonDefaults.MediumContentPadding,
-            colors = ButtonDefaults.buttonColors(containerColor = white),
-            onClick = onUndo
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.reset),
-                contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-            )
-            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            Text(
-                "Doch nicht entdeckt.", fontSize = buttonTextSize
-            )
-        }
-
+        IconButton("Doch nicht entdeckt", R.drawable.reset, onUndo)
     }
 }
 
