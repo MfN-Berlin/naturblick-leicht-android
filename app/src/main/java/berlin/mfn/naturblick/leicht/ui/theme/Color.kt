@@ -13,3 +13,6 @@ val sleep500 = Color(0xFF12466a)
 val sleep900 = Color(0xFF0b2a40)
 val customColorTip = Color(0xFFFFF9DE)
 val customColorButton = Color(0xFFC7D96A)
+
+val gray = Color(0xFFD6DDE3)
+

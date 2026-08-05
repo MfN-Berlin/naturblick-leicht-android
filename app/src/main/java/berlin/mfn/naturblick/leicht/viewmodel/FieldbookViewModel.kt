@@ -8,7 +8,15 @@ package berlin.mfn.naturblick.leicht.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
+import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import kotlinx.coroutines.flow.Flow
 
 class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
-    val observations = FieldbookDb.db(app).fieldbook().getObservations()
+
+    private val fieldbook = FieldbookDb.db(app).fieldbook()
+    fun getObservation(speciesId: Int): Flow<Observation?> {
+        return fieldbook.getObservation(speciesId)
+    }
+
+    val observations = fieldbook.getObservations()
 }

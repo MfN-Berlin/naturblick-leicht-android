@@ -135,19 +135,10 @@ fun LazyGridScope.gridContent(species: List<Species>, ttsModel: TTSViewModel, vi
                 verticalAlignment = Alignment.Bottom,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = "Entdecken",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Start
-                )
+                Headline(text = "Entdecken")
                 TTSButton(summerText, ttsModel)
             }
-            Text(
-                text = summerText,
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Start
-            )
+            BodyText(text = summerText)
             Counter(viewModel)
         }
     }
