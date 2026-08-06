@@ -283,30 +283,6 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    fun BottomBarButton(
-        title: String,
-        @DrawableRes iconResource: Int,
-        checked: Boolean,
-        modifier: Modifier = Modifier,
-        onCheckedChange: (Boolean) -> Unit
-    ) {
-        ToggleButton(
-            contentPadding = ButtonDefaults.MediumContentPadding,
-            checked = checked,
-            modifier = modifier,
-            onCheckedChange = onCheckedChange
-        ) {
-            Icon(
-                painter = painterResource(iconResource),
-                contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.LargeIconSize)
-            )
-            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            Text(title, fontSize = buttonTextSize)
-        }
-    }
-
-    @Composable
     private fun MainBottomBar(
         navHostController: NavHostController
     ) {
