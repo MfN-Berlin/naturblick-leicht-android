@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -53,7 +54,7 @@ import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val summerText = buildString {
-    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
+    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.")
 }
 
 val counterText = "von 8 entdeckt"
@@ -129,15 +130,20 @@ fun LazyGridScope.gridContent(species: List<Species>, ttsModel: TTSViewModel, vi
     item(span = {
         GridItemSpan(maxLineSpan)
     }) {
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
             Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Bottom,
-                modifier = Modifier.fillMaxWidth()
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Headline(text = "Entdecken")
+                Icon(
+                    painter = painterResource(R.drawable.bird24),
+                    contentDescription = "",
+                    tint = Color.Unspecified
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Headline(text = "Entdecken", modifier = Modifier.weight(1f))
                 TTSButton(summerText, ttsModel)
             }
+
             BodyText(text = summerText)
             Counter(viewModel)
         }
