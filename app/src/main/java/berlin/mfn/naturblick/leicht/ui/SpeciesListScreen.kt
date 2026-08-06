@@ -97,18 +97,19 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
 fun Counter(viewModel: SpeciesViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
-    Row {
+    Row(verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         repeat(count) {
             Icon(
-                painter = painterResource(R.drawable.circle_filled_24px),
-                contentDescription = "circle filled",
+                painter = painterResource(R.drawable.star_small),
+                contentDescription = "star filled",
                 tint = Color.Unspecified
             )
         }
         repeat(8 - count) {
             Icon(
-                painter = painterResource(R.drawable.circle_24px),
-                contentDescription = "circle",
+                painter = painterResource(R.drawable.star),
+                contentDescription = "star",
                 tint = Color.Unspecified
             )
         }
@@ -117,7 +118,6 @@ fun Counter(viewModel: SpeciesViewModel) {
             style = MaterialTheme.typography.bodyMediumEmphasized,
             fontWeight = FontWeight.Bold
         )
-        Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = counterText,
             style = MaterialTheme.typography.bodyMediumEmphasized,
