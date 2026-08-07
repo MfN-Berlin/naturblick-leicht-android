@@ -13,6 +13,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 
 

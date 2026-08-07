@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
@@ -60,7 +61,7 @@ val summerText = buildString {
 val counterText = "von 8 entdeckt"
 
 @Composable
-fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
     Column(
         verticalArrangement = Arrangement.spacedBy(halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -88,7 +89,8 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
         }
         Text(
             s.name,
-            color = if(s.isObserved) signalDarkFun else white,
+            color = if (light) black else
+                if(s.isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium
         )
     }

@@ -12,13 +12,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,55 +59,12 @@ fun FieldbookScreen(
     val observations by viewModel.observations.collectAsState(emptyList())
     val orientation = LocalConfiguration.current.orientation
 
-    if (observations.isNotEmpty()) {
-        val scale = LocalConfiguration.current.fontScale
-        if (orientation == ORIENTATION_LANDSCAPE) {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(4),
-                verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                horizontalArrangement = Arrangement.spacedBy(triplePadding * (1 / (scale * scale))),
-                contentPadding = PaddingValues(
-                    horizontal = quadrupleEdgePadding * (1 / (scale * scale)),
-                    vertical = defaultPadding
-                )
-            ) {
-                gridContent(
-                    observations,
-                    species,
-                    ttsModel,
-                    onNavigateToFieldbookPortrait
-                )
-            }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
-                verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                horizontalArrangement = Arrangement.spacedBy(defaultPadding * (1 / scale)),
-                contentPadding = PaddingValues(
-                    horizontal = edgePadding * (1 / scale),
-                    vertical = defaultPadding
-                )
-            ) {
-                gridContent(
-                    observations,
-                    species,
-                    ttsModel,
-                    onNavigateToFieldbookPortrait
-                )
-            }
-        }
-    }
-}
-
-fun LazyGridScope.gridContent(
-    observations: List<Observation>,
-    species: List<Species>,
-    ttsModel: TTSViewModel,
-    onNavigateToFieldbookPortrait: (Observation) -> Unit
-) {
-    item(span = {
-        GridItemSpan(maxLineSpan)
-    }) {
+    Column(
+        modifier = Modifier
+            .padding(horizontal = edgePadding, vertical = defaultPadding)
+            .fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(defaultPadding)
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically
@@ -119,12 +81,63 @@ fun LazyGridScope.gridContent(
 
             BodyText(text = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast")
         }
+        if (observations.isNotEmpty()) {
+            val scale = LocalConfiguration.current.fontScale
+            if (orientation == ORIENTATION_LANDSCAPE) {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(4),
+                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                        horizontalArrangement = Arrangement.spacedBy(triplePadding * (1 / (scale * scale))),
+                        contentPadding = PaddingValues(
+                            horizontal = quadrupleEdgePadding * (1 / (scale * scale)),
+                            vertical = defaultPadding
+                        )
+                    ) {
+                        gridContent(
+                            observations,
+                            species,
+                            onNavigateToFieldbookPortrait
+                        )
+                    }
+                }
+            } else {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(3),
+                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                        horizontalArrangement = Arrangement.spacedBy(defaultPadding * (1 / scale)),
+                        contentPadding = PaddingValues(
+                            horizontal = edgePadding * (1 / scale),
+                            vertical = defaultPadding
+                        )
+                    ) {
+                        gridContent(
+                            observations,
+                            species,
+                            onNavigateToFieldbookPortrait
+                        )
+                    }
+                }
+            }
+        }
     }
+
+
+}
+
+fun LazyGridScope.gridContent(
+    observations: List<Observation>,
+    species: List<Species>,
+    onNavigateToFieldbookPortrait: (Observation) -> Unit
+) {
     item(span = {
         GridItemSpan(maxLineSpan)
     }) {
-        Row(verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
             HeadlineSmall("Du hast bereits")
             Box(
                 contentAlignment = Alignment.Center
@@ -144,12 +157,12 @@ fun LazyGridScope.gridContent(
                     textAlign = TextAlign.Center
                 )
             }
-            HeadlineSmall("Tiere und Pflanzen entdeckt")
+            HeadlineSmall(if (observations.size == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt")
         }
     }
     items(observations.size) { i ->
         species.find { it.id == observations[i].speciesId }?.let {
-            SpeciesCard(it.copy(observedAt = null)) {
+            SpeciesCard(it.copy(observedAt = null), light = true) {
                 onNavigateToFieldbookPortrait(observations[i])
             }
         }
