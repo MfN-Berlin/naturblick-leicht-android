@@ -8,24 +8,21 @@ package berlin.mfn.naturblick.leicht.ui
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -33,14 +30,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.gray
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -67,24 +62,36 @@ fun dateToText(date: LocalDate): String {
 fun Content(
     orientation: Int, s: Species, date: LocalDate, onReturn: () -> Unit, onUndo: () -> Unit
 ) {
-    Headline(
-        text = "Neue Entdeckung"
-    )
-    BodyText(text = discovered(s))
-    YellowCard(R.drawable.calendar) {
+    Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
         Headline(
-            text = whenDiscovered,
-            style = MaterialTheme.typography.headlineSmall
+            text = "Neue Entdeckung"
         )
-        BodyText(text = dateToText(date))
-    }
-    Row(
-        horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        IconButton("Mehr entdecken", R.drawable.eye, onReturn, ButtonDefaults.buttonColors(containerColor = customColorButton))
-        Spacer(modifier = Modifier.width(defaultPadding))
-        IconButton("Doch nicht entdeckt", R.drawable.reset, onUndo)
+        BodyText(text = discovered(s))
+        YellowCard(R.drawable.calendar) {
+            Headline(
+                text = whenDiscovered,
+                style = MaterialTheme.typography.headlineSmall
+            )
+            BodyText(text = dateToText(date))
+        }
+        Row(
+            horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            IconButton(
+                "Mehr entdecken",
+                R.drawable.eye,
+                onReturn,
+                ButtonDefaults.buttonColors(containerColor = customColorButton)
+            )
+            Spacer(modifier = Modifier.width(defaultPadding))
+            IconButton(
+                "Doch nicht entdeckt",
+                R.drawable.reset,
+                onUndo,
+                colors = ButtonDefaults.buttonColors(containerColor = gray)
+            )
+        }
     }
 }
 
@@ -99,67 +106,42 @@ fun SpeciesDiscoveredScreen(
 ) {
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     val orientation = LocalConfiguration.current.orientation
-    Box(
-        contentAlignment = Alignment.TopCenter,
-        modifier = Modifier
-            .padding(vertical = defaultPadding, horizontal = edgePadding)
-            .fillMaxSize()
-    ) {
-        species?.let { s ->
-            Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-                val rowModifier =
-                    if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier
-                Row(
-                    horizontalArrangement = Arrangement.End,
-                    modifier = rowModifier
-                        .fillMaxWidth()
-                ) {
-                    TTSButton(buildString {
-                        append(discovered(s))
-                        append("\n")
-                        append(whenDiscovered)
-                        append("\n")
-                        append(dateToText(date))
-                    }, ttsModel)
-                }
-                if (orientation == ORIENTATION_LANDSCAPE) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
-                        Image(
-                            painterResource(s.image),
-                            contentDescription = s.name,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .clip(MaterialTheme.shapes.medium)
-                                .weight(1f, fill = false)
-                        )
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Content(orientation, s, date, onReturn, onUndo)
-                        }
-                    }
-                } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                        modifier = Modifier.padding(horizontal = halfPadding)
-                    ) {
-                        Image(
-                            painterResource(s.image),
-                            contentDescription = s.name,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .clip(MaterialTheme.shapes.medium)
-                                .weight(1f, fill = false)
-                        )
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Content(orientation, s, date, onReturn, onUndo)
-                        }
-                    }
-                }
+    species?.let { s ->
+        Column(
+            modifier = Modifier.verticalScroll(rememberScrollState())
+        ) {
+            val rowModifier =
+                if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier
+            Row(
+                horizontalArrangement = Arrangement.End,
+                modifier = rowModifier
+                    .fillMaxWidth()
+                    .padding(horizontal = edgePadding)
+            ) {
+                TTSButton(buildString {
+                    append(discovered(s))
+                    append("\n")
+                    append(whenDiscovered)
+                    append("\n")
+                    append(dateToText(date))
+                }, ttsModel)
             }
+            Card(modifier = Modifier.padding(horizontal = edgePadding, vertical = defaultPadding)) {
+                DefaultLayout(orientation, modifier = Modifier.padding(defaultPadding), left = {
+                    Image(
+                        painterResource(s.image),
+                        contentDescription = s.name,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .clip(MaterialTheme.shapes.medium)
+                            .aspectRatio(1f),
+
+                        )
+                }, right = {
+                    Content(orientation, s, date, onReturn, onUndo)
+                })
+            }
+
         }
     }
 }

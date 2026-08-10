@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -63,7 +61,7 @@ fun FieldbookScreen(
         modifier = Modifier
             .padding(horizontal = edgePadding, vertical = defaultPadding)
             .fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(defaultPadding)
+        verticalArrangement = Arrangement.spacedBy(defaultPadding),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
             Row(

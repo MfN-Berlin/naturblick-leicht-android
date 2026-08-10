@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -32,6 +33,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.gray
@@ -59,6 +62,7 @@ fun FieldbookPortraitScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = defaultPadding)
         ) {
             Row(
@@ -73,63 +77,61 @@ fun FieldbookPortraitScreen(
                 Headline(text = species.name, modifier = Modifier.weight(1f))
                 TTSButton(species.name + "\n" + species.description, ttsModel)
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = defaultPadding),
-                horizontalArrangement = Arrangement.spacedBy(defaultPadding)
-            ) {
+            DefaultLayout(orientation, modifier = Modifier.padding(defaultPadding), left = {
                 Image(
                     painterResource(species.image),
                     contentDescription = species.name,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .clip(MaterialTheme.shapes.medium)
-                        .weight(1f, fill = false)
+                        .aspectRatio(1f)
                 )
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    Headline(text = "Info")
-                    BodyText(text = species.description)
-                    Spacer(modifier = Modifier.height(defaultPadding))
-                    observation?.let {
-                        Headline(text = "Wann entdeckt?")
-                        BodyText(text = dateToText(it.date))
-                    }
-                    Spacer(modifier = Modifier.height(defaultPadding))
-
-                    if (orientation == ORIENTATION_LANDSCAPE) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
-                            IconButton(
-                                "Mein Naturbuch",
-                                R.drawable.arrow_back_24px,
-                                onClick = onReturn,
-                                colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-                            )
-                            IconButton(
-                                "Doch nicht entdeckt", R.drawable.reset, onClick = onUndo,
-                                colors = ButtonDefaults.buttonColors(containerColor = gray)
-                            )
-                        }
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-                            IconButton(
-                                "Mein Naturbuch",
-                                R.drawable.arrow_back_24px,
-                                onClick = onReturn,
-                                colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-                            )
-                            IconButton(
-                                "Doch nicht entdeckt", R.drawable.reset, onClick = onUndo,
-                                colors = ButtonDefaults.buttonColors(containerColor = gray)
-                            )
-                        }
-                    }
-                }
-            }
+            }, right = {
+                Content(species, observation, orientation, onReturn, onUndo)
+            })
         }
     }
+}
+
+
+@Composable
+private fun Content(
+    species: Species,
+    observation: Observation?,
+    orientation: Int,
+    onReturn: () -> Unit,
+    onUndo: () -> Unit
+) {
+    Headline(text = "Info")
+    BodyText(text = species.description)
+    Spacer(modifier = Modifier.height(defaultPadding))
+    observation?.let {
+        Headline(text = "Wann entdeckt?")
+        BodyText(text = dateToText(it.date))
+    }
+    Spacer(modifier = Modifier.height(defaultPadding))
+
+    if (orientation == ORIENTATION_LANDSCAPE) {
+        Row(horizontalArrangement = Arrangement.spacedBy(defaultPadding)) {
+            Buttons(onReturn, onUndo)
+        }
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
+            Buttons(onReturn, onUndo)
+        }
+    }
+}
+
+@Composable
+private fun Buttons(onReturn: () -> Unit, onUndo: () -> Unit) {
+    IconButton(
+        "Mein Naturbuch",
+        R.drawable.arrow_back_24px,
+        onClick = onReturn,
+        colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+    )
+    IconButton(
+        "Doch nicht entdeckt", R.drawable.reset, onClick = onUndo,
+        colors = ButtonDefaults.buttonColors(containerColor = gray)
+    )
 }
