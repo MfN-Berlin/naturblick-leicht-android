@@ -40,6 +40,7 @@ import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.gray
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -99,19 +100,7 @@ fun PortraitContent(
                 ButtonText("Ja, entdeckt.")
             }
             Spacer(modifier = Modifier.width(defaultPadding))
-            Button(
-                contentPadding = ButtonDefaults.MediumContentPadding,
-                colors = ButtonDefaults.buttonColors(containerColor = white),
-                onClick = back
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.cross),
-                    contentDescription = "",
-                    modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-                )
-                Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-                ButtonText("Nein, noch nicht.")
-            }
+            IconButton(text = "Nein, noch nicht.", resourceId = R.drawable.cross, onClick = back, colors = ButtonDefaults.buttonColors(containerColor = gray))
         }
     }
 }
