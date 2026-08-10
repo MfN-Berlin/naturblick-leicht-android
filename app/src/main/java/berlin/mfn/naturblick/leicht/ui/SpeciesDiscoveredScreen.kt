@@ -63,11 +63,13 @@ fun Content(
     orientation: Int, s: Species, date: LocalDate, onReturn: () -> Unit, onUndo: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-        Headline(
-            text = "Neue Entdeckung"
-        )
-        BodyText(text = discovered(s))
-        YellowCard(R.drawable.calendar) {
+        Column {
+            Headline(
+                text = "Neue Entdeckung"
+            )
+            BodyText(text = discovered(s))
+        }
+        Column {
             Headline(
                 text = whenDiscovered,
                 style = MaterialTheme.typography.headlineSmall

@@ -61,9 +61,11 @@ fun PortraitContent(
     Column(
         verticalArrangement = Arrangement.spacedBy(defaultPadding)
     ) {
-        Headline(text = s.name)
-        BodyText(text = s.description)
-        YellowCard(R.drawable.bulb) {
+        Column {
+            Headline(text = s.name)
+            BodyText(text = s.description)
+        }
+        Column {
             Headline(
                 text = tip,
                 style = MaterialTheme.typography.headlineSmall
