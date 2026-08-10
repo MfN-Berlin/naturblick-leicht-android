@@ -20,14 +20,15 @@ import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 @Composable
-fun TTSButton(text: String, ttsModel: TTSViewModel) {
+fun TTSButton(text: String, ttsModel: TTSViewModel, modifier: Modifier = Modifier) {
     val ttsAvailable by ttsModel.available.collectAsState()
     Button(
         contentPadding = ButtonDefaults.MediumContentPadding,
         enabled = ttsAvailable,
         onClick = {
             ttsModel.speak(text)
-        }
+        },
+        modifier = modifier
     ) {
         Icon(
             painter = painterResource(R.drawable.speaker),

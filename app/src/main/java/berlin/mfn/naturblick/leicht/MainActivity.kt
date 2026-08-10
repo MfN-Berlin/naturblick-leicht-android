@@ -10,21 +10,21 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -32,7 +32,6 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -57,15 +56,17 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.ui.BodyText
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
+import berlin.mfn.naturblick.leicht.ui.Headline
+import berlin.mfn.naturblick.leicht.ui.IconButton
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.TTSButton
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
-import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
+import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
@@ -130,17 +131,29 @@ class MainActivity : ComponentActivity() {
             val speciesViewModel: SpeciesViewModel by viewModels()
             val ttsModel: TTSViewModel by viewModels()
             val species by speciesViewModel.allSpecies.collectAsState(emptyList())
+            val navBackStackEntry by navController.currentBackStackEntryAsState()
+            val currentDestination = navBackStackEntry?.destination
+            val isSplash =
+                currentDestination?.hasRoute<NavDest.Start>() == true
+
             NaturblickTheme {
                 Scaffold(
+                    contentWindowInsets = if (isSplash) {
+                        WindowInsets.navigationBars
+                    } else WindowInsets.systemBars,
                     bottomBar = {
                         MainBottomBar(navController)
                     }) { contentPadding ->
+
+                    val modifier = Modifier
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(contentPadding)
+
+
                     NavHost(
                         navController = navController,
                         startDestination = NavDest.Start,
-                        modifier = Modifier
-                            .background(MaterialTheme.colorScheme.background)
-                            .padding(contentPadding)
+                        modifier = modifier
                     ) {
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
@@ -203,7 +216,9 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         composable<NavDest.Start> {
-                            Splashscreen(ttsModel)
+                            Splashscreen(
+                                ttsModel,
+                                toEntd = { navController.navigate(NavDest.SpeciesList) })
                         }
                         composable<NavDest.FieldBook> {
                             FieldbookScreen(fieldbookViewModel, species, ttsModel) { o ->
@@ -237,48 +252,65 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Splashscreen(ttsModel: TTSViewModel) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(defaultPadding),
-            modifier = Modifier
-                .padding(horizontal = edgePadding, vertical = defaultPadding)
-                .fillMaxSize()
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top,
-                modifier = Modifier.fillMaxWidth()
-            ) {
+    private fun Splashscreen(ttsModel: TTSViewModel, toEntd: () -> Unit) {
+        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Box {
                 Image(
-                    painter = painterResource(id = R.drawable.ic_museum_logo),
-                    contentDescription = null,
-                    modifier = Modifier.height(logoSize)
+                    painter = painterResource(id = R.drawable.splash_img),
+                    contentDescription = "splash image",
+                    modifier = Modifier.fillMaxWidth()
                 )
-                TTSButton(welcomeTitle + "\n" + welcomeText, ttsModel)
-            }
-            Card(modifier = Modifier.fillMaxSize()) {
-                Column(
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier
-                        .padding(defaultPadding),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.Start
+                        .fillMaxWidth()
+                        .padding(edgePadding)
+                        .align(Alignment.TopCenter)
                 ) {
-                    Text(
-                        text = welcomeTitle,
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Start
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_museum_logo),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .height(logoSize)
                     )
-
-                    Spacer(modifier = Modifier.height(halfPadding))
-
-                    Text(
-                        text = welcomeText,
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Start
-                    )
+                    TTSButton(welcomeTitle + "\n" + welcomeText, ttsModel)
                 }
             }
+
+            Column(
+                modifier = Modifier
+                    .padding(
+                        start = edgePadding,
+                        top = edgePadding,
+                        end = edgePadding,
+                        bottom = halfPadding
+                    ),
+                verticalArrangement = Arrangement.spacedBy(halfPadding)
+
+            ) {
+                Headline("Schön, dass du da bist.")
+                BodyText(text = buildAnnotatedString {
+                    withStyle(
+                        style = SpanStyle(fontWeight = FontWeight.Black)
+                    ) {
+                        append("Entdecke ")
+                    }
+                    append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie in ")
+                    withStyle(
+                        style = SpanStyle(fontWeight = FontWeight.Black)
+                    ) {
+                        append("Mein Natur-Buch ")
+                    }
+                    append("gespeichert.")
+                })
+                IconButton(
+                    "Gehe auf Entdeckungstour",
+                    R.drawable.bird24,
+                    onClick = toEntd,
+                    colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+                )
+            }
+
         }
     }
 

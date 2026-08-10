@@ -51,13 +51,12 @@ fun BodyText(text: String, fontWeight: FontWeight = FontWeight.Normal) {
 
 @Composable
 fun BodyText(
-    text: AnnotatedString, fontWeight: FontWeight = FontWeight.Normal,
+    text: AnnotatedString
 ) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyLarge,
-        textAlign = TextAlign.Start,
-        fontWeight = fontWeight,
+        textAlign = TextAlign.Start
     )
 }
 
