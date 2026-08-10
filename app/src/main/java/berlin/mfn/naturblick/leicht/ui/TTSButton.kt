@@ -11,14 +11,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 @Composable
@@ -37,6 +35,6 @@ fun TTSButton(text: String, ttsModel: TTSViewModel) {
             modifier = Modifier.size(ButtonDefaults.MediumIconSize)
         )
         Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-        Text("Vorlesen", fontSize = buttonTextSize)
+        ButtonText("Vorlesen")
     }
 }

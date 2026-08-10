@@ -13,12 +13,14 @@ import berlin.mfn.naturblick.leicht.data.Converters
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import kotlinx.serialization.Serializable
 import kotlin.time.Clock
 
 @Entity(
     tableName = "observation"
 )
 @TypeConverters(Converters::class)
+@Serializable
 data class Observation(
     @PrimaryKey @ColumnInfo(name = "rowid") val speciesId: Int,
     val date: LocalDate

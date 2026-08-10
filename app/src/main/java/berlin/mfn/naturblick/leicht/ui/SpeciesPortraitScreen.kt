@@ -8,7 +8,6 @@ package berlin.mfn.naturblick.leicht.ui
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import android.content.res.Configuration.ORIENTATION_PORTRAIT
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
@@ -26,7 +27,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,10 +35,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
@@ -61,68 +59,59 @@ fun PortraitContent(
     onSpeciesDiscovered: (Species) -> Unit,
     back: () -> Unit
 ) {
-    Text(
-        text = s.name,
-        style = MaterialTheme.typography.headlineMedium,
-        fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Start
-    )
-    Text(
-        text = s.description,
-        style = MaterialTheme.typography.bodyLarge,
-        textAlign = TextAlign.Start
-    )
-    YellowCard(R.drawable.bulb) {
-        Text(
-            text = tip,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Start
-        )
-        Text(
-            text = s.tip,
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Start
-        )
-    }
-    Text(
-        text = didYouDiscover(s.articleAccusative, s.name),
-        style = MaterialTheme.typography.bodyLarge,
-        fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Start
-    )
-    Row(
-        horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth()
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(defaultPadding),
+        verticalArrangement = Arrangement.spacedBy(defaultPadding)
     ) {
-        Button(
-            contentPadding = ButtonDefaults.MediumContentPadding,
-            colors = ButtonDefaults.buttonColors(containerColor = customColorButton),
-            onClick = {
-                onSpeciesDiscovered(s)
-            }
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.smile),
-                contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+        Headline(text = s.name)
+        BodyText(text = s.description)
+        YellowCard(R.drawable.bulb) {
+            Headline(
+                text = tip,
+                style = MaterialTheme.typography.headlineSmall
             )
-            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            Text("Ja, entdeckt.", fontSize = buttonTextSize)
+            BodyText(text = s.tip)
         }
-        Spacer(modifier = Modifier.width(defaultPadding))
-        Button(
-            contentPadding = ButtonDefaults.MediumContentPadding,
-            colors = ButtonDefaults.buttonColors(containerColor = white),
-            onClick = back
+        BodyText(
+            text = didYouDiscover(s.articleAccusative, s.name),
+            fontWeight = FontWeight.Bold
+        )
+        Row(
+            horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(
-                painter = painterResource(R.drawable.cross),
-                contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-            )
-            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            Text("Nein, noch nicht.", fontSize = buttonTextSize)
+            Button(
+                contentPadding = ButtonDefaults.MediumContentPadding,
+                colors = ButtonDefaults.buttonColors(containerColor = customColorButton),
+                onClick = {
+                    onSpeciesDiscovered(s)
+                }
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.smile),
+                    contentDescription = "",
+                    modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+                )
+                Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+                ButtonText("Ja, entdeckt.")
+            }
+            Spacer(modifier = Modifier.width(defaultPadding))
+            Button(
+                contentPadding = ButtonDefaults.MediumContentPadding,
+                colors = ButtonDefaults.buttonColors(containerColor = white),
+                onClick = back
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.cross),
+                    contentDescription = "",
+                    modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+                )
+                Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+                ButtonText("Nein, noch nicht.")
+            }
         }
     }
 }
@@ -221,7 +210,7 @@ fun SpeciesPortraitScreen(
                         modifier = Modifier.size(ButtonDefaults.MediumIconSize)
                     )
                     Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-                    Text("Zurück", fontSize = buttonTextSize)
+                    ButtonText("Zurück")
                 }
                 TTSButton(buildString {
                     append(s.name)

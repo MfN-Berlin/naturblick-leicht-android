@@ -16,6 +16,9 @@ interface Fieldbook {
     @Query("SELECT * FROM observation")
     fun getObservations(): Flow<List<Observation>>
 
+    @Query("SELECT * FROM observation WHERE rowid = :speciesId LIMIT 1")
+    fun getObservation(speciesId: Int): Flow<Observation?>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertObservation(observation: Observation)
 
