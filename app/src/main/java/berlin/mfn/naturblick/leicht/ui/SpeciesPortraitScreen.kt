@@ -21,7 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
@@ -42,7 +41,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.gray
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -84,23 +82,19 @@ fun PortraitContent(
             horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Button(
-                contentPadding = ButtonDefaults.MediumContentPadding,
-                colors = ButtonDefaults.buttonColors(containerColor = customColorButton),
-                onClick = {
-                    onSpeciesDiscovered(s)
-                }
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.smile),
-                    contentDescription = "",
-                    modifier = Modifier.size(ButtonDefaults.MediumIconSize)
-                )
-                Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-                ButtonText("Ja, entdeckt.")
-            }
+            IconButton(
+                text = "Ja, entdeckt.",
+                resourceId = R.drawable.smile,
+                onClick = { onSpeciesDiscovered(s) },
+                colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+            )
             Spacer(modifier = Modifier.width(defaultPadding))
-            IconButton(text = "Nein, noch nicht.", resourceId = R.drawable.cross, onClick = back, colors = ButtonDefaults.buttonColors(containerColor = gray))
+            IconButton(
+                text = "Nein, noch nicht.",
+                resourceId = R.drawable.cross,
+                onClick = back,
+                colors = ButtonDefaults.buttonColors(containerColor = gray)
+            )
         }
     }
 }
