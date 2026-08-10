@@ -128,7 +128,6 @@ fun FieldbookPortraitScreen(
                             )
                         }
                     }
-
                 }
             }
         }

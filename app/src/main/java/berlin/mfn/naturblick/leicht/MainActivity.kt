@@ -57,8 +57,8 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
-import berlin.mfn.naturblick.leicht.ui.Fieldbook
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
+import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
@@ -165,6 +165,11 @@ class MainActivity : ComponentActivity() {
                                     ttsModel,
                                     onSpeciesDiscovered = { discoveredSpecies ->
                                         val observation = Observation(discoveredSpecies.id)
+                                        scope.launch {
+                                            FieldbookDb.db(context).fieldbook().insertObservation(
+                                                observation
+                                            )
+                                        }
                                         navController.navigate(
                                             route = NavDest.SpeciesDiscovered(
                                                 discoveredSpecies.id,
@@ -186,11 +191,6 @@ class MainActivity : ComponentActivity() {
                                     ttsModel,
                                     onReturn = {
                                         navController.popBackStack(NavDest.SpeciesList, false)
-                                        scope.launch {
-                                            FieldbookDb.db(context).fieldbook().insertObservation(
-                                                Observation(discovered.speciesId)
-                                            )
-                                        }
                                     }
                                 ) {
                                     scope.launch {
@@ -206,7 +206,7 @@ class MainActivity : ComponentActivity() {
                             Splashscreen(ttsModel)
                         }
                         composable<NavDest.FieldBook> {
-                            Fieldbook(fieldbookViewModel, species) { o ->
+                            FieldbookScreen(fieldbookViewModel, species, ttsModel) { o ->
                                 navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
                             }
                         }
@@ -279,30 +279,6 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
-        }
-    }
-
-    @Composable
-    fun BottomBarButton(
-        title: String,
-        @DrawableRes iconResource: Int,
-        checked: Boolean,
-        modifier: Modifier = Modifier,
-        onCheckedChange: (Boolean) -> Unit
-    ) {
-        ToggleButton(
-            contentPadding = ButtonDefaults.MediumContentPadding,
-            checked = checked,
-            modifier = modifier,
-            onCheckedChange = onCheckedChange
-        ) {
-            Icon(
-                painter = painterResource(iconResource),
-                contentDescription = "",
-                modifier = Modifier.size(ButtonDefaults.LargeIconSize)
-            )
-            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            Text(title, fontSize = buttonTextSize)
         }
     }
 

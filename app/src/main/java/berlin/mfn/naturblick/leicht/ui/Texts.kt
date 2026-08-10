@@ -13,6 +13,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 
 
@@ -20,7 +21,18 @@ import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 fun Headline(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.headlineMedium) {
     Text(
         text = text,
-        style = MaterialTheme.typography.headlineMedium,
+        style = style,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Start,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun HeadlineSmall(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.headlineSmall) {
+    Text(
+        text = text,
+        style = style,
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Start,
         modifier = modifier

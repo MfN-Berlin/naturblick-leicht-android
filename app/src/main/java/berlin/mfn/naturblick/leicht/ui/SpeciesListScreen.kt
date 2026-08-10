@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -42,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
@@ -53,13 +55,13 @@ import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val summerText = buildString {
-    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.\n")
+    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.")
 }
 
 val counterText = "von 8 entdeckt"
 
 @Composable
-fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
     Column(
         verticalArrangement = Arrangement.spacedBy(halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -87,7 +89,8 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
         }
         Text(
             s.name,
-            color = if(s.isObserved) signalDarkFun else white,
+            color = if (light) black else
+                if(s.isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium
         )
     }
@@ -96,18 +99,19 @@ fun SpeciesCard(s: Species, modifier: Modifier = Modifier, onClick: () -> Unit) 
 fun Counter(viewModel: SpeciesViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
-    Row {
+    Row(verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         repeat(count) {
             Icon(
-                painter = painterResource(R.drawable.circle_filled_24px),
-                contentDescription = "circle filled",
+                painter = painterResource(R.drawable.star_small),
+                contentDescription = "star filled",
                 tint = Color.Unspecified
             )
         }
         repeat(8 - count) {
             Icon(
-                painter = painterResource(R.drawable.circle_24px),
-                contentDescription = "circle",
+                painter = painterResource(R.drawable.star),
+                contentDescription = "star",
                 tint = Color.Unspecified
             )
         }
@@ -116,7 +120,6 @@ fun Counter(viewModel: SpeciesViewModel) {
             style = MaterialTheme.typography.bodyMediumEmphasized,
             fontWeight = FontWeight.Bold
         )
-        Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = counterText,
             style = MaterialTheme.typography.bodyMediumEmphasized,
@@ -129,15 +132,20 @@ fun LazyGridScope.gridContent(species: List<Species>, ttsModel: TTSViewModel, vi
     item(span = {
         GridItemSpan(maxLineSpan)
     }) {
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
             Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Bottom,
-                modifier = Modifier.fillMaxWidth()
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Headline(text = "Entdecken")
+                Icon(
+                    painter = painterResource(R.drawable.bird24),
+                    contentDescription = "",
+                    tint = Color.Unspecified
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Headline(text = "Entdecken", modifier = Modifier.weight(1f))
                 TTSButton(summerText, ttsModel)
             }
+
             BodyText(text = summerText)
             Counter(viewModel)
         }
