@@ -98,6 +98,8 @@ sealed interface NavDest {
     @Serializable
     data class FieldbookPortrait(val speciesId: Int)
 
+    @Serializable
+    object FieldBookList
 
     @Serializable
     object FieldBook
@@ -220,30 +222,32 @@ class MainActivity : ComponentActivity() {
                                 ttsModel,
                                 toEntd = { navController.navigate(NavDest.SpeciesList) })
                         }
-                        composable<NavDest.FieldBook> {
-                            FieldbookScreen(fieldbookViewModel, species, ttsModel) { o ->
-                                navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                        navigation<NavDest.FieldBook>(startDestination = NavDest.FieldBookList) {
+                            composable<NavDest.FieldBookList> {
+                                FieldbookScreen(fieldbookViewModel, species, ttsModel) { o ->
+                                    navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                }
                             }
-                        }
-                        composable<NavDest.FieldbookPortrait> { backStackEntry ->
-                            val speciesId: Int =
-                                backStackEntry.toRoute<NavDest.FieldbookPortrait>().speciesId
-                            FieldbookPortraitScreen(
-                                fieldbookViewModel,
-                                speciesViewModel,
-                                ttsModel = ttsModel,
-                                speciesId,
-                                onUndo = {
-                                    scope.launch {
-                                        FieldbookDb.db(context).fieldbook().deleteObservation(
-                                            speciesId
-                                        )
-                                    }
-                                    navController.navigateUp()
-                                },
-                                onReturn = {
-                                    navController.navigateUp()
-                                })
+                            composable<NavDest.FieldbookPortrait> { backStackEntry ->
+                                val speciesId: Int =
+                                    backStackEntry.toRoute<NavDest.FieldbookPortrait>().speciesId
+                                FieldbookPortraitScreen(
+                                    fieldbookViewModel,
+                                    speciesViewModel,
+                                    ttsModel = ttsModel,
+                                    speciesId,
+                                    onUndo = {
+                                        scope.launch {
+                                            FieldbookDb.db(context).fieldbook().deleteObservation(
+                                                speciesId
+                                            )
+                                        }
+                                        navController.navigateUp()
+                                    },
+                                    onReturn = {
+                                        navController.navigateUp()
+                                    })
+                            }
                         }
                     }
                 }

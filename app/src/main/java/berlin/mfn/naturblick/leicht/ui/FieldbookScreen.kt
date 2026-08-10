@@ -63,7 +63,7 @@ fun FieldbookScreen(
         modifier = Modifier
             .padding(horizontal = edgePadding, vertical = defaultPadding)
             .fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(defaultPadding)
+        verticalArrangement = Arrangement.spacedBy(defaultPadding),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
             Row(
