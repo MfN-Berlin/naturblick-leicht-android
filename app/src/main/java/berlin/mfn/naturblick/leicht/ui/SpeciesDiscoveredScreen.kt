@@ -92,12 +92,13 @@ fun SpeciesDiscoveredScreen(
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState())
                 .statusBarsPadding()
+                .padding(horizontal = edgePadding, vertical = defaultPadding),
+            verticalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
             Row(
                 horizontalArrangement = Arrangement.End,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = edgePadding)
             ) {
                 TTSButton(buildString {
                     append(discovered(s))
@@ -107,7 +108,7 @@ fun SpeciesDiscoveredScreen(
                     append(dateToText(date))
                 }, ttsModel)
             }
-            Card(modifier = Modifier.padding(horizontal = edgePadding, vertical = defaultPadding)) {
+            Card {
                 DefaultLayout(
                     modifier = Modifier.padding(defaultPadding),
                     leftImage = s.image,

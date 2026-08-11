@@ -83,7 +83,6 @@ fun SpeciesPortraitScreen(
     onSpeciesDiscovered: (Species) -> Unit,
     onBack: () -> Unit
 ) {
-    val orientation = LocalConfiguration.current.orientation
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     species?.let { s ->
         Column(
@@ -91,7 +90,7 @@ fun SpeciesPortraitScreen(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .padding(horizontal = defaultPadding, vertical = defaultPadding)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
             DefaultHeaderLayout(
@@ -107,8 +106,7 @@ fun SpeciesPortraitScreen(
                     append(s.tip)
                     append(didYouDiscover(s.articleAccusative, s.name))
                 },
-                title = "Entdecken",
-                subtitle = summerText
+                title = "Entdecken"
             )
             Card {
                 DefaultLayout(
