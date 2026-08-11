@@ -92,30 +92,22 @@ fun SpeciesPortraitScreen(
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
-            val rowModifier =
-                if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier
-            Row(
-                horizontalArrangement = Arrangement.End,
-                modifier = rowModifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                DefaultHeaderLayout(
-                    iconId = R.drawable.bird24,
-                    ttsModel = ttsModel,
-                    tts = buildString {
-                        append(s.name)
-                        append("\n")
-                        append(s.description)
-                        append("\n")
-                        append(tip)
-                        append("\n")
-                        append(s.tip)
-                        append(didYouDiscover(s.articleAccusative, s.name))
-                    },
-                    title = "Entdecken",
-                    subtitle = summerText
-                )
-            }
+            DefaultHeaderLayout(
+                iconId = R.drawable.bird24,
+                ttsModel = ttsModel,
+                tts = buildString {
+                    append(s.name)
+                    append("\n")
+                    append(s.description)
+                    append("\n")
+                    append(tip)
+                    append("\n")
+                    append(s.tip)
+                    append(didYouDiscover(s.articleAccusative, s.name))
+                },
+                title = "Entdecken",
+                subtitle = summerText
+            )
             Card {
                 DefaultLayout(
                     modifier = Modifier.padding(defaultPadding),
