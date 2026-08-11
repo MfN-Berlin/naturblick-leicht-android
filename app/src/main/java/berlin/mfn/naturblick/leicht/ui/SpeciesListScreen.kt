@@ -37,7 +37,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.ui.theme.miniPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -90,8 +89,7 @@ fun Counter(viewModel: SpeciesViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
     Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(miniPadding)
+        verticalAlignment = Alignment.CenterVertically
     ) {
         repeat(count) {
             Icon(
@@ -108,7 +106,7 @@ fun Counter(viewModel: SpeciesViewModel) {
             )
         }
         Text(
-            text = "$count",
+            text = " $count ",
             style = MaterialTheme.typography.bodyMediumEmphasized,
             fontWeight = FontWeight.Bold
         )

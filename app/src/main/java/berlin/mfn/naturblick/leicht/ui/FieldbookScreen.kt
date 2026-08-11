@@ -35,7 +35,6 @@ import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.miniPadding
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -78,7 +77,6 @@ fun FieldbookScreen(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(miniPadding),
                     modifier = Modifier.padding(
                         defaultPadding,
                         defaultPadding,
@@ -86,7 +84,7 @@ fun FieldbookScreen(
                         0.dp
                     )
                 ) {
-                    HeadlineSmall("Du hast bereits")
+                    HeadlineSmall("Du hast bereits ")
                     Box(
                         contentAlignment = Alignment.Center
                     ) {
@@ -105,7 +103,7 @@ fun FieldbookScreen(
                             textAlign = TextAlign.Center
                         )
                     }
-                    HeadlineSmall(if (observations.size == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt")
+                    HeadlineSmall(if (observations.size == 1) " Tier oder Pflanze entdeckt" else " Tiere und Pflanzen entdeckt")
                 }
 
                 GridLayout(
