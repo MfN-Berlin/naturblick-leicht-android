@@ -13,15 +13,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 
 @Composable
 fun DefaultLayout(
-    orientation: Int,
     modifier: Modifier = Modifier,
     left: @Composable () -> Unit,
     right: @Composable () -> Unit
 ) {
+    val orientation = LocalConfiguration.current.orientation
     if (orientation == ORIENTATION_LANDSCAPE) {
         Row(
             modifier = modifier
