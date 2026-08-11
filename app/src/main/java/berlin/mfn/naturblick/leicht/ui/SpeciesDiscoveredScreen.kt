@@ -50,7 +50,7 @@ fun dateToText(date: LocalDate): String {
 
 @Composable
 fun Content(
-    orientation: Int, s: Species, date: LocalDate, onReturn: () -> Unit, onUndo: () -> Unit
+    s: Species, date: LocalDate, onReturn: () -> Unit, onUndo: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
         Column {
@@ -87,16 +87,13 @@ fun SpeciesDiscoveredScreen(
     onUndo: () -> Unit
 ) {
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
-    val orientation = LocalConfiguration.current.orientation
     species?.let { s ->
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState())
         ) {
-            val rowModifier =
-                if (orientation == ORIENTATION_LANDSCAPE) Modifier.padding(horizontal = halfPadding) else Modifier
             Row(
                 horizontalArrangement = Arrangement.End,
-                modifier = rowModifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = edgePadding)
             ) {
@@ -114,7 +111,7 @@ fun SpeciesDiscoveredScreen(
                     leftImage = s.image,
                     leftImageDescription = s.name
                 ) {
-                    Content(orientation, s, date, onReturn, onUndo)
+                    Content(s, date, onReturn, onUndo)
                 }
             }
 
