@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,10 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.gray
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -53,7 +50,6 @@ fun didYouDiscover(article: String, name: String): String {
 
 @Composable
 fun PortraitContent(
-    orientation: Int,
     s: Species,
     onSpeciesDiscovered: (Species) -> Unit,
     back: () -> Unit
@@ -61,9 +57,11 @@ fun PortraitContent(
     Column(
         verticalArrangement = Arrangement.spacedBy(defaultPadding)
     ) {
-        Headline(text = s.name)
-        BodyText(text = s.description)
-        YellowCard(R.drawable.bulb) {
+        Column {
+            Headline(text = s.name)
+            BodyText(text = s.description)
+        }
+        Column {
             Headline(
                 text = tip,
                 style = MaterialTheme.typography.headlineSmall
@@ -74,24 +72,14 @@ fun PortraitContent(
             text = didYouDiscover(s.articleAccusative, s.name),
             fontWeight = FontWeight.Bold
         )
-        Row(
-            horizontalArrangement = if (orientation == ORIENTATION_LANDSCAPE) Arrangement.Center else Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            IconButton(
-                text = "Ja, entdeckt.",
-                resourceId = R.drawable.smile,
-                onClick = { onSpeciesDiscovered(s) },
-                colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-            )
-            Spacer(modifier = Modifier.width(defaultPadding))
-            IconButton(
-                text = "Nein, noch nicht.",
-                resourceId = R.drawable.cross,
-                onClick = back,
-                colors = ButtonDefaults.buttonColors(containerColor = gray)
-            )
-        }
+        TwoButtons(
+            "Ja, entdeckt.",
+            R.drawable.smile,
+            { onSpeciesDiscovered(s) },
+            "Nein, noch nicht.",
+            R.drawable.cross,
+            back
+        )
     }
 }
 
@@ -140,18 +128,13 @@ fun SpeciesPortraitScreen(
                 }, ttsModel)
             }
             Card {
-                DefaultLayout(orientation, modifier = Modifier.padding(defaultPadding), left = {
-                    Image(
-                        painterResource(s.image),
-                        contentDescription = s.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .clip(MaterialTheme.shapes.medium)
-                            .aspectRatio(1f)
-                    )
-                }, right = {
-                    PortraitContent(ORIENTATION_LANDSCAPE, s, onSpeciesDiscovered, onBack)
-                })
+                DefaultLayout(
+                    modifier = Modifier.padding(defaultPadding),
+                    leftImage = s.image,
+                    leftImageDescription = s.name
+                ) {
+                    PortraitContent(s, onSpeciesDiscovered, onBack)
+                }
             }
         }
     }

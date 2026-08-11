@@ -6,47 +6,58 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 
 @Composable
+private fun LeftImage(image: Int, description: String, modifier: Modifier = Modifier) {
+    Image(
+        painterResource(image),
+        contentDescription = description,
+        contentScale = ContentScale.Crop,
+        modifier = modifier
+            .clip(MaterialTheme.shapes.medium)
+            .aspectRatio(4f / 3f)
+    )
+}
+
+@Composable
 fun DefaultLayout(
-    orientation: Int,
     modifier: Modifier = Modifier,
-    left: @Composable () -> Unit,
+    leftImage: Int,
+    leftImageDescription: String,
     right: @Composable () -> Unit
 ) {
+    val orientation = LocalConfiguration.current.orientation
     if (orientation == ORIENTATION_LANDSCAPE) {
         Row(
-            modifier = modifier
-                .fillMaxWidth(),
+            modifier = modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
-            Box(
-                modifier = Modifier
-                    .weight(1f, fill = false)
-            ) {
-                left()
-            }
+            LeftImage(leftImage, leftImageDescription, modifier = Modifier.weight(1f, fill = false))
             Column(
-                modifier = Modifier
-                    .weight(1f)
+                modifier = Modifier.weight(1f)
             ) {
                 right()
             }
         }
     } else {
         Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(defaultPadding)
+            modifier = modifier, verticalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
-            left()
+            LeftImage(leftImage, leftImageDescription)
             Column {
                 right()
             }
