@@ -25,7 +25,7 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 
 @Composable
-fun DefaultHeaderLayout(iconId: Int, ttsModel: TTSViewModel, title: String, subtitle: String?) {
+fun DefaultHeaderLayout(iconId: Int, ttsModel: TTSViewModel, tts: String, title: String, subtitle: String? = null) {
     Column {
         Row(
             verticalAlignment = Alignment.CenterVertically
@@ -39,7 +39,7 @@ fun DefaultHeaderLayout(iconId: Int, ttsModel: TTSViewModel, title: String, subt
             )
             Spacer(modifier = Modifier.width(8.dp))
             Headline(text = title, modifier = Modifier.weight(1f))
-            TTSButton(title, ttsModel)
+            TTSButton(tts, ttsModel)
         }
         subtitle?.let {
             BodyText(text = it)

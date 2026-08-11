@@ -43,6 +43,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
+val speciesListTitle = "Entdecken"
 val summerText = buildString {
     append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.")
 }
@@ -78,8 +79,7 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
         }
         Text(
             s.name,
-            color = if (light) black else
-                if (s.isObserved) signalDarkFun else white,
+            color = if (light) black else if (s.isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium
         )
     }
@@ -140,17 +140,25 @@ fun SpeciesListScreen(
         DefaultHeaderLayout(
             iconId = R.drawable.bird24,
             ttsModel = ttsModel,
-            title = "Entdecken",
+            title = speciesListTitle,
+            tts = buildString {
+                append(speciesListTitle)
+                append("\n")
+                append(summerText)
+            },
             subtitle = summerText
         )
         Counter(viewModel)
-        GridLayout(orientation = orientation, modifier = Modifier, items = species.map { s ->
-            {
-                SpeciesCard(s.copy(observedAt = null), light = true, onClick = {
-                    onNavigateToSpeciesPortrait(s)
-                })
+        GridLayout(
+            orientation = orientation,
+            modifier = Modifier.padding(defaultPadding),
+            items = species.map { s ->
+                {
+                    SpeciesCard(s, onClick = {
+                        onNavigateToSpeciesPortrait(s)
+                    })
+                }
             }
-        }
         )
     }
 

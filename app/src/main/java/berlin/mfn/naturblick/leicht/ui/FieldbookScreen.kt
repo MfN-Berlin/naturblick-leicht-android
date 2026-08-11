@@ -38,6 +38,9 @@ import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
+val fieldbookTitle = "Mein Natur-Buch"
+val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
+
 @Composable
 fun FieldbookScreen(
     viewModel: FieldbookViewModel,
@@ -58,8 +61,13 @@ fun FieldbookScreen(
         DefaultHeaderLayout(
             iconId = R.drawable.fieldbook,
             ttsModel = ttsModel,
-            title = "Mein Natur-Buch",
-            subtitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
+            title = fieldbookTitle,
+            tts = buildString {
+                append(fieldbookTitle)
+                append("\n")
+                append(fieldbookSubTitle)
+            },
+            subtitle = fieldbookSubTitle
         )
 
         if (observations.isNotEmpty()) {
@@ -70,7 +78,12 @@ fun FieldbookScreen(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.padding(defaultPadding, defaultPadding, defaultPadding, 0.dp)
+                    modifier = Modifier.padding(
+                        defaultPadding,
+                        defaultPadding,
+                        defaultPadding,
+                        0.dp
+                    )
                 ) {
                     HeadlineSmall("Du hast bereits")
                     Box(
