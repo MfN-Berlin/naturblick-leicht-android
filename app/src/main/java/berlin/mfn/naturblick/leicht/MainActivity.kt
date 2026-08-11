@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
@@ -138,14 +137,10 @@ class MainActivity : ComponentActivity() {
             val species by speciesViewModel.allSpecies.collectAsState(emptyList())
             val navBackStackEntry by navController.currentBackStackEntryAsState()
             val currentDestination = navBackStackEntry?.destination
-            val isSplash =
-                currentDestination?.hasRoute<NavDest.Start>() == true
 
             NaturblickTheme {
                 Scaffold(
-                    contentWindowInsets = if (isSplash) {
-                        WindowInsets.navigationBars
-                    } else WindowInsets.systemBars,
+                    contentWindowInsets = WindowInsets.navigationBars,
                     bottomBar = {
                         MainBottomBar(navController)
                     }) { contentPadding ->
@@ -373,7 +368,13 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.size(iconSize)
                         )
                     },
-                    label = { Text("Mein Natur-Buch", textAlign = TextAlign.Center, fontSize = navTextSize) },
+                    label = {
+                        Text(
+                            "Mein Natur-Buch",
+                            textAlign = TextAlign.Center,
+                            fontSize = navTextSize
+                        )
+                    },
                     selected = currentDestination?.destination?.hierarchy?.any {
                         it.hasRoute(NavDest.FieldBook::class)
                     } ?: false,
