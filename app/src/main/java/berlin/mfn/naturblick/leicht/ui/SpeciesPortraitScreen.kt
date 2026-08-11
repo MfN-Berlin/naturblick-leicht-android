@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -89,7 +90,8 @@ fun SpeciesPortraitScreen(
             verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .statusBarsPadding()
+                .padding(horizontal = defaultPadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
             DefaultHeaderLayout(
