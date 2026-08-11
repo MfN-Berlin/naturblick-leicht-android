@@ -22,7 +22,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
@@ -68,6 +69,7 @@ import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.TTSButton
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconSize
@@ -136,16 +138,10 @@ class MainActivity : ComponentActivity() {
             val speciesViewModel: SpeciesViewModel by viewModels()
             val ttsModel: TTSViewModel by viewModels()
             val species by speciesViewModel.allSpecies.collectAsState(emptyList())
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentDestination = navBackStackEntry?.destination
-            val isSplash =
-                currentDestination?.hasRoute<NavDest.Start>() == true
 
             NaturblickTheme {
                 Scaffold(
-                    contentWindowInsets = if (isSplash) {
-                        WindowInsets.navigationBars
-                    } else WindowInsets.systemBars,
+                    contentWindowInsets = WindowInsets.navigationBars,
                     bottomBar = {
                         MainBottomBar(navController)
                     }) { contentPadding ->
@@ -271,7 +267,9 @@ class MainActivity : ComponentActivity() {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(edgePadding)
+                        .padding(horizontal = edgePadding)
+                        .statusBarsPadding()
+                        .padding(top = defaultPadding)
                         .align(Alignment.TopCenter)
                 ) {
                     Image(
@@ -373,7 +371,13 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.size(iconSize)
                         )
                     },
-                    label = { Text("Mein Natur-Buch", textAlign = TextAlign.Center, fontSize = navTextSize) },
+                    label = {
+                        Text(
+                            "Mein Natur-Buch",
+                            textAlign = TextAlign.Center,
+                            fontSize = navTextSize
+                        )
+                    },
                     selected = currentDestination?.destination?.hierarchy?.any {
                         it.hasRoute(NavDest.FieldBook::class)
                     } ?: false,

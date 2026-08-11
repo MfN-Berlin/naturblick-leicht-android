@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -90,12 +91,14 @@ fun SpeciesDiscoveredScreen(
     species?.let { s ->
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState())
+                .statusBarsPadding()
+                .padding(horizontal = edgePadding, vertical = defaultPadding),
+            verticalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
             Row(
                 horizontalArrangement = Arrangement.End,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = edgePadding)
             ) {
                 TTSButton(buildString {
                     append(discovered(s))
@@ -105,7 +108,7 @@ fun SpeciesDiscoveredScreen(
                     append(dateToText(date))
                 }, ttsModel)
             }
-            Card(modifier = Modifier.padding(horizontal = edgePadding, vertical = defaultPadding)) {
+            Card {
                 DefaultLayout(
                     modifier = Modifier.padding(defaultPadding),
                     leftImage = s.image,

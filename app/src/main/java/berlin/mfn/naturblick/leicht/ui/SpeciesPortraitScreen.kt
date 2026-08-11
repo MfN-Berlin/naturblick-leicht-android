@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -82,13 +83,13 @@ fun SpeciesPortraitScreen(
     onSpeciesDiscovered: (Species) -> Unit,
     onBack: () -> Unit
 ) {
-    val orientation = LocalConfiguration.current.orientation
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     species?.let { s ->
         Column(
             verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
                 .padding(horizontal = edgePadding, vertical = defaultPadding)
                 .fillMaxSize()
         ) {
@@ -105,8 +106,7 @@ fun SpeciesPortraitScreen(
                     append(s.tip)
                     append(didYouDiscover(s.articleAccusative, s.name))
                 },
-                title = "Entdecken",
-                subtitle = summerText
+                title = "Entdecken"
             )
             Card {
                 DefaultLayout(

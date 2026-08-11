@@ -5,14 +5,19 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -42,25 +47,31 @@ fun FieldbookPortraitScreen(
     val species by speciesViewModel.getSpecies(speciesId).collectAsState(initial = null)
 
     species?.let { species ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(defaultPadding),
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = edgePadding, vertical = defaultPadding)
+        Surface(
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            modifier = Modifier.fillMaxHeight()
         ) {
-            DefaultHeaderLayout(
-                iconId = R.drawable.star_filled,
-                ttsModel = ttsModel,
-                tts = species.name + "\n" + species.description,
-                title = species.name,
-                iconTint = signalDarkFun
-            )
-            DefaultLayout(
-                leftImage = species.image,
-                leftImageDescription = species.name
+            Column(
+                verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .statusBarsPadding()
+                    .padding(horizontal = edgePadding, vertical = defaultPadding),
             ) {
-                Content(species, observation, onReturn, onUndo)
+                DefaultHeaderLayout(
+                    iconId = R.drawable.star_filled,
+                    ttsModel = ttsModel,
+                    tts = species.name + "\n" + species.description,
+                    title = species.name,
+                    iconTint = signalDarkFun
+                )
+                DefaultLayout(
+                    leftImage = species.image,
+                    leftImageDescription = species.name
+                ) {
+                    Content(species, observation, onReturn, onUndo)
+                }
             }
         }
     }

@@ -6,6 +6,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -23,7 +24,9 @@ private val lightScheme = lightColorScheme(
     secondary = sleep50,
     onSecondary = black,
     background = sleep500,
-    onBackground = white
+    onBackground = white,
+    tertiaryContainer = white,
+    onTertiaryContainer = black,
 )
 
 private val darkScheme = darkColorScheme()
