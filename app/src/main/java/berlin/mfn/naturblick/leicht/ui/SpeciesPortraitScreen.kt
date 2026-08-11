@@ -128,18 +128,13 @@ fun SpeciesPortraitScreen(
                 }, ttsModel)
             }
             Card {
-                DefaultLayout(modifier = Modifier.padding(defaultPadding), left = {
-                    Image(
-                        painterResource(s.image),
-                        contentDescription = s.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .clip(MaterialTheme.shapes.medium)
-                            .aspectRatio(1f)
-                    )
-                }, right = {
+                DefaultLayout(
+                    modifier = Modifier.padding(defaultPadding),
+                    leftImage = s.image,
+                    leftImageDescription = s.name
+                ) {
                     PortraitContent(s, onSpeciesDiscovered, onBack)
-                })
+                }
             }
         }
     }

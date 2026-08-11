@@ -6,11 +6,9 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -21,10 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
@@ -114,19 +109,13 @@ fun SpeciesDiscoveredScreen(
                 }, ttsModel)
             }
             Card(modifier = Modifier.padding(horizontal = edgePadding, vertical = defaultPadding)) {
-                DefaultLayout(modifier = Modifier.padding(defaultPadding), left = {
-                    Image(
-                        painterResource(s.image),
-                        contentDescription = s.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .clip(MaterialTheme.shapes.medium)
-                            .aspectRatio(1f),
-
-                        )
-                }, right = {
+                DefaultLayout(
+                    modifier = Modifier.padding(defaultPadding),
+                    leftImage = s.image,
+                    leftImageDescription = s.name
+                ) {
                     Content(orientation, s, date, onReturn, onUndo)
-                })
+                }
             }
 
         }
