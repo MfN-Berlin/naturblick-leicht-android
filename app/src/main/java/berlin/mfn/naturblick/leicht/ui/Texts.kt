@@ -26,7 +26,6 @@ fun Headline(
         text = text,
         style = style,
         fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Start,
         modifier = modifier
     )
 }
@@ -41,7 +40,6 @@ fun HeadlineSmall(
         text = text,
         style = style,
         fontWeight = FontWeight.Bold,
-        textAlign = TextAlign.Start,
         modifier = modifier
     )
 }
@@ -51,7 +49,6 @@ fun BodyText(text: String, fontWeight: FontWeight = FontWeight.Normal) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyLarge,
-        textAlign = TextAlign.Start,
         fontWeight = fontWeight
     )
 }
@@ -63,7 +60,6 @@ fun BodyText(
     Text(
         text = text,
         style = MaterialTheme.typography.bodyLarge,
-        textAlign = TextAlign.Start
     )
 }
 

@@ -5,28 +5,24 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
+import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -47,25 +43,20 @@ fun FieldbookPortraitScreen(
 
     species?.let { species ->
         Column(
+            verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = defaultPadding)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.star_filled),
-                    contentDescription = "",
-                    tint = Color.Unspecified
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Headline(text = species.name, modifier = Modifier.weight(1f))
-                TTSButton(species.name + "\n" + species.description, ttsModel)
-            }
+            DefaultHeaderLayout(
+                iconId = R.drawable.star_filled,
+                ttsModel = ttsModel,
+                tts = species.name + "\n" + species.description,
+                title = species.name,
+                iconTint = signalDarkFun
+            )
             DefaultLayout(
-                modifier = Modifier.padding(defaultPadding),
                 leftImage = species.image,
                 leftImageDescription = species.name
             ) {
