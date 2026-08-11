@@ -5,6 +5,7 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +21,8 @@ import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
+import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -40,19 +43,20 @@ fun FieldbookPortraitScreen(
 
     species?.let { species ->
         Column(
+            verticalArrangement = Arrangement.spacedBy(defaultPadding),
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = defaultPadding)
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
         ) {
             DefaultHeaderLayout(
                 iconId = R.drawable.star_filled,
                 ttsModel = ttsModel,
                 tts = species.name + "\n" + species.description,
-                title = species.name
+                title = species.name,
+                iconTint = signalDarkFun
             )
             DefaultLayout(
-                modifier = Modifier.padding(defaultPadding),
                 leftImage = species.image,
                 leftImageDescription = species.name
             ) {

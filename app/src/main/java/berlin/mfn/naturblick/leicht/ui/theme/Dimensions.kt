@@ -15,6 +15,6 @@ val halfPadding = defaultPadding / 2
 val edgePadding = 48.dp
 val quadrupleEdgePadding = edgePadding * 4
 val buttonTextSize = 24.sp
-val navIconSize = 48.dp
+val iconSize = 48.dp
 val navTextSize = 24.sp
 val logoSize = 100.dp

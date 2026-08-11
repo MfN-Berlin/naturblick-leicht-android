@@ -25,14 +25,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -73,8 +70,8 @@ import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.iconSize
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
-import berlin.mfn.naturblick.leicht.ui.theme.navIconSize
 import berlin.mfn.naturblick.leicht.ui.theme.navTextSize
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -341,7 +338,7 @@ class MainActivity : ComponentActivity() {
                         Icon(
                             painterResource(R.drawable.home),
                             contentDescription = "Start",
-                            modifier = Modifier.size(navIconSize)
+                            modifier = Modifier.size(iconSize)
                         )
                     },
                     label = { Text("Start", fontSize = navTextSize) },
@@ -357,7 +354,7 @@ class MainActivity : ComponentActivity() {
                         Icon(
                             painterResource(R.drawable.discover),
                             contentDescription = "Entdecken",
-                            modifier = Modifier.size(navIconSize)
+                            modifier = Modifier.size(iconSize)
                         )
                     },
                     label = { Text("Entdecken", fontSize = navTextSize) },
@@ -373,7 +370,7 @@ class MainActivity : ComponentActivity() {
                         Icon(
                             painterResource(R.drawable.fieldbook),
                             contentDescription = "Mein Natur-Buch",
-                            modifier = Modifier.size(navIconSize)
+                            modifier = Modifier.size(iconSize)
                         )
                     },
                     label = { Text("Mein Natur-Buch", textAlign = TextAlign.Center, fontSize = navTextSize) },
