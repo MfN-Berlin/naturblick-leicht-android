@@ -5,10 +5,13 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import android.content.res.Configuration.ORIENTATION_LANDSCAPE
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,7 +29,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -50,6 +55,56 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 val fieldbookTitle = "Mein Natur-Buch"
 val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
 
+val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
+
+val emptyFieldbookBody = buildAnnotatedString {
+    append("Mach dich auf den Weg.\n")
+    append("Fülle")
+    withStyle(
+        style = SpanStyle(fontWeight = FontWeight.Black)
+    ) {
+        append(" dein Natur-Buch ")
+    }
+    append("mit Tieren und Pflanzen.\n")
+    append("Jede")
+    withStyle(
+        style = SpanStyle(fontWeight = FontWeight.Black)
+    ) {
+        append(" Entdeckung ")
+    }
+    append("zählt.")
+}
+
+@Composable
+fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList: () -> Unit) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(halfPadding)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                painter = painterResource(
+                    R.drawable.star
+                ),
+                contentDescription = "",
+                tint = Color.Unspecified,
+                modifier = Modifier.size(iconSize)
+            )
+            Headline(
+                text = " $emptyFieldbookText",
+                style = MaterialTheme.typography.headlineSmall
+            )
+        }
+        BodyText(emptyFieldbookBody)
+        IconButton(
+            "Gehe auf Entdeckungstour",
+            R.drawable.bird24,
+            onClick = onNavigateToSpeciesList,
+            colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+        )
+    }
+}
+
 @Composable
 fun FieldbookScreen(
     viewModel: FieldbookViewModel,
@@ -69,15 +124,22 @@ fun FieldbookScreen(
             .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(defaultPadding),
     ) {
+        val ttsText = if (observations.isNotEmpty()) {
+            buildString {
+                append(fieldbookTitle)
+                append("\n")
+                append(fieldbookSubTitle)
+            }
+        } else buildString {
+            append(emptyFieldbookText)
+            append("\n")
+            append(emptyFieldbookBody)
+        }
         DefaultHeaderLayout(
             iconId = R.drawable.fieldbook,
             ttsModel = ttsModel,
             title = fieldbookTitle,
-            tts = buildString {
-                append(fieldbookTitle)
-                append("\n")
-                append(fieldbookSubTitle)
-            },
+            tts = ttsText,
             subtitle = fieldbookSubTitle
         )
         Card(
@@ -129,48 +191,50 @@ fun FieldbookScreen(
                                 }
                         }
                 )
-            } else {
-                Column(
-                    modifier = Modifier.padding(defaultPadding),
-                    verticalArrangement = Arrangement.spacedBy(halfPadding)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            painter = painterResource(
-                                R.drawable.star_filled
-                            ),
-                            contentDescription = "",
-                            tint = Color.Unspecified,
-                            modifier = Modifier.size(iconSize)
+            } else { // leeeres Naturbuch
+                if (orientation == ORIENTATION_LANDSCAPE) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        EmptyFieldbookContent(
+                            modifier = Modifier
+                                .padding(defaultPadding)
+                                .weight(1f),
+                            onNavigateToSpeciesList
+
                         )
-                        Headline(text = "Dein Natur-Buch ist noch leer.", style = MaterialTheme.typography.headlineSmall)
+                        Image(
+                            painter = painterResource(R.drawable.naturblick_torben_geeck),
+                            contentDescription = "",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .padding(defaultPadding)
+                                .clip(MaterialTheme.shapes.medium)
+                                .aspectRatio(4f / 3f)
+                                .weight(1f)
+                        )
                     }
-                    BodyText(buildAnnotatedString {
-                        append("Mach dich auf den Weg.\n")
-                        append("Fülle")
-                        withStyle(
-                            style = SpanStyle(fontWeight = FontWeight.Black)
-                        ) {
-                            append(" dein Natur-Buch ")
-                        }
-                        append("mit Tieren und Pflanzen.\n")
-                        append("Jede")
-                        withStyle(
-                            style = SpanStyle(fontWeight = FontWeight.Black)
-                        ) {
-                            append(" Entdeckung ")
-                        }
-                        append("zählt.")
-                    })
-                    IconButton(
-                        "Gehe auf Entdeckungstour",
-                        R.drawable.bird24,
-                        onClick = onNavigateToSpeciesList,
-                        colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-                    )
+                } else {
+                    Column {
+                        Image(
+                            painter = painterResource(R.drawable.naturblick_torben_geeck),
+                            contentDescription = "",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .padding(defaultPadding)
+                                .clip(MaterialTheme.shapes.medium)
+                                .aspectRatio(4f / 3f)
+                                .fillMaxWidth()
+                        )
+                        EmptyFieldbookContent(
+                            modifier = Modifier
+                                .padding(defaultPadding), onNavigateToSpeciesList
+                        )
+                    }
                 }
 
             }
         }
     }
 }
+
