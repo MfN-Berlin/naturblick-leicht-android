@@ -23,11 +23,13 @@ import kotlin.time.Clock
 @Serializable
 data class Observation(
     @PrimaryKey @ColumnInfo(name = "rowid") val speciesId: Int,
-    val date: LocalDate
+    val date: LocalDate,
+    val isNew: Boolean
 ) {
     constructor(speciesId: Int) : this(
         speciesId, Clock.System.now().toLocalDateTime(
             TimeZone.currentSystemDefault()
-        ).date
+        ).date,
+        isNew = true
     )
 }

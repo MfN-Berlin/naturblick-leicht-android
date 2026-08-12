@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -27,15 +29,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.iconSize
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -47,7 +55,8 @@ fun FieldbookScreen(
     viewModel: FieldbookViewModel,
     species: List<Species>,
     ttsModel: TTSViewModel,
-    onNavigateToFieldbookPortrait: (Observation) -> Unit
+    onNavigateToFieldbookPortrait: (Observation) -> Unit,
+    onNavigateToSpeciesList: () -> Unit
 ) {
     val observations by viewModel.observations.collectAsState(emptyList())
     val orientation = LocalConfiguration.current.orientation
@@ -71,12 +80,11 @@ fun FieldbookScreen(
             },
             subtitle = fieldbookSubTitle
         )
-
-        if (observations.isNotEmpty()) {
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            if (observations.isNotEmpty()) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(
@@ -121,6 +129,47 @@ fun FieldbookScreen(
                                 }
                         }
                 )
+            } else {
+                Column(
+                    modifier = Modifier.padding(defaultPadding),
+                    verticalArrangement = Arrangement.spacedBy(halfPadding)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            painter = painterResource(
+                                R.drawable.star_filled
+                            ),
+                            contentDescription = "",
+                            tint = Color.Unspecified,
+                            modifier = Modifier.size(iconSize)
+                        )
+                        Headline(text = "Dein Natur-Buch ist noch leer.", style = MaterialTheme.typography.headlineSmall)
+                    }
+                    BodyText(buildAnnotatedString {
+                        append("Mach dich auf den Weg.\n")
+                        append("Fülle")
+                        withStyle(
+                            style = SpanStyle(fontWeight = FontWeight.Black)
+                        ) {
+                            append(" dein Natur-Buch ")
+                        }
+                        append("mit Tieren und Pflanzen.\n")
+                        append("Jede")
+                        withStyle(
+                            style = SpanStyle(fontWeight = FontWeight.Black)
+                        ) {
+                            append(" Entdeckung ")
+                        }
+                        append("zählt.")
+                    })
+                    IconButton(
+                        "Gehe auf Entdeckungstour",
+                        R.drawable.bird24,
+                        onClick = onNavigateToSpeciesList,
+                        colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+                    )
+                }
+
             }
         }
     }

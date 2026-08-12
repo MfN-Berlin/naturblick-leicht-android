@@ -22,10 +22,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,11 +35,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -47,6 +49,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -143,7 +146,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     contentWindowInsets = WindowInsets.navigationBars,
                     bottomBar = {
-                        MainBottomBar(navController)
+                        MainBottomBar(navController, fieldbookViewModel)
                     }) { contentPadding ->
 
                     val modifier = Modifier
@@ -223,9 +226,18 @@ class MainActivity : ComponentActivity() {
                         }
                         navigation<NavDest.FieldBook>(startDestination = NavDest.FieldBookList) {
                             composable<NavDest.FieldBookList> {
-                                FieldbookScreen(fieldbookViewModel, species, ttsModel) { o ->
-                                    navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                LaunchedEffect(Unit) {
+                                    FieldbookDb.db(context).fieldbook().markAllSeen()
                                 }
+                                FieldbookScreen(
+                                    fieldbookViewModel,
+                                    species,
+                                    ttsModel,
+                                    onNavigateToFieldbookPortrait = { o ->
+                                        navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                    },
+                                    onNavigateToSpeciesList = { navController.navigate(NavDest.SpeciesList) }
+                                )
                             }
                             composable<NavDest.FieldbookPortrait> { backStackEntry ->
                                 val speciesId: Int =
@@ -321,7 +333,8 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     private fun MainBottomBar(
-        navHostController: NavHostController
+        navHostController: NavHostController,
+        fieldbookViewModel: FieldbookViewModel
     ) {
         val currentDestination by navHostController.currentBackStackEntryAsState()
         Surface(
@@ -365,11 +378,23 @@ class MainActivity : ComponentActivity() {
                 )
                 NavigationBarItem(
                     icon = {
-                        Icon(
-                            painterResource(R.drawable.fieldbook),
-                            contentDescription = "Mein Natur-Buch",
-                            modifier = Modifier.size(iconSize)
-                        )
+                        BadgedBox(badge = {
+                            val newItems by fieldbookViewModel.numNewItems.collectAsState(0)
+                            if (newItems > 0) {
+                                Icon(
+                                    painter = painterResource(R.drawable.star_filled),
+                                    contentDescription = null,
+                                    tint = Color.Unspecified,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        }) {
+                            Icon(
+                                painterResource(R.drawable.fieldbook),
+                                contentDescription = "Mein Natur-Buch",
+                                modifier = Modifier.size(iconSize)
+                            )
+                        }
                     },
                     label = {
                         Text(
