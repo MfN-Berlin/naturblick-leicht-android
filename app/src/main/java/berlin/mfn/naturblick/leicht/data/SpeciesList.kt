@@ -5,6 +5,9 @@
 
 package berlin.mfn.naturblick.leicht.data
 
+import berlin.mfn.naturblick.leicht.R
+
+
 enum class Gender(val nominative: String, val accusative: String) {
     MASCULINE("der", "den"),
     FEMININE("die", "die"),
@@ -16,7 +19,9 @@ data class SpeciesEntry(
     val name: String,
     val gender: Gender,
     val description: String,
-    val tip: String
+    val tip: String,
+    val imageResourceIdSq: Int,
+    val imageResourceIdPan: Int
 )
 
 val speciesList = listOf(
@@ -31,7 +36,9 @@ val speciesList = listOf(
     }, buildString {
         appendLine("Suche auf Blumen im Garten oder am Weg-Rand.")
         append("Warte ruhig an einer Blüte.")
-    }),
+    },
+        imageResourceIdSq = R.drawable.hummel_sq,
+        imageResourceIdPan = R.drawable.hummel_pan),
     SpeciesEntry(2, "Libelle", Gender.FEMININE, buildString {
         appendLine("Libellen haben vier durchsichtige Flügel.")
         appendLine("Sie haben einen langen Körper.")
@@ -45,7 +52,9 @@ val speciesList = listOf(
         appendLine("Suche am Teich oder am Bach.")
         appendLine("Warte am Ufer.")
         append("Libellen fliegen hin und her.")
-    }),
+    },
+        imageResourceIdSq = R.drawable.libelle_sq,
+        imageResourceIdPan = R.drawable.libelle_pan),
     SpeciesEntry(3, "Schmetterling", Gender.MASCULINE, buildString {
         appendLine("Schmetterlinge haben vier Flügel.")
         appendLine("Sie trinken Nektar aus Blüten.")
@@ -58,7 +67,9 @@ val speciesList = listOf(
     }, buildString {
         appendLine("Suche Schmetterlinge auf einer Wiese oder im Garten.")
         append("Sie fliegen bei Sonne.")
-    }),
+    },
+        imageResourceIdSq = R.drawable.schmetterling_sq,
+        imageResourceIdPan = R.drawable.schmetterling_pan),
     SpeciesEntry(4, "Brennnessel", Gender.FEMININE, buildString {
         appendLine("Brennnesseln sind grüne Pflanzen.")
         appendLine("Sie haben gezackte Blätter.")
@@ -69,7 +80,9 @@ val speciesList = listOf(
         append("Menschen nutzen die Blätter für Tee.")
     }, buildString {
         append("Suche Brennnesseln am Weg-Rand oder am Zaun.")
-    }),
+    },
+        imageResourceIdSq = R.drawable.brennnessel_sq,
+        imageResourceIdPan = R.drawable.brennnessel_pan),
     SpeciesEntry(5, "Klee", Gender.MASCULINE,buildString {
         appendLine("Klee ist eine Pflanze.")
         appendLine("Er hat meist drei Blätter.")
@@ -80,7 +93,9 @@ val speciesList = listOf(
         append("Klee mit vier Blättern soll Glück bringen.")
     }, buildString {
         append("Suche Klee auf einer Wiese, im Rasen oder am Weg-Rand. ")
-    }),
+    },
+        imageResourceIdSq = R.drawable.klee_sq,
+        imageResourceIdPan = R.drawable.klee_pan),
     SpeciesEntry(6, "Distel", Gender.FEMININE, buildString {
         appendLine("Disteln sind Pflanzen.")
         appendLine("Sie haben einen runden Blüten-Kopf.")
@@ -90,7 +105,9 @@ val speciesList = listOf(
         append("Vögel fressen die Samen.")
     }, buildString {
         append("Suche Disteln auf einer sonnigen Wiese.")
-    }),
+    },
+        imageResourceIdSq = R.drawable.kratzdistel_sq,
+        imageResourceIdPan = R.drawable.kratzdistel_pan),
     SpeciesEntry(7, "Ahorn", Gender.MASCULINE, buildString {
         appendLine("Der Ahorn ist ein Baum.")
         appendLine("Seine Blätter haben fünf Spitzen.")
@@ -102,7 +119,9 @@ val speciesList = listOf(
         append("Es gibt verschiedene Ahorn Bäume.")
     }, buildString {
         append("Suche Ahorn im Park oder am Straßenrand. ")
-    }),
+    },
+        imageResourceIdSq = R.drawable.ahorn_sq,
+        imageResourceIdPan = R.drawable.ahorn_pan),
     SpeciesEntry(8, "Meise", Gender.FEMININE, buildString {
         appendLine("Meisen sind kleine Vögel.")
         appendLine("Sie hüpfen schnell durch Bäume und Sträucher.")
@@ -112,5 +131,7 @@ val speciesList = listOf(
     }, buildString {
         appendLine("Schau in Bäume und Sträucher.")
         append("Höre auf ihren Gesang.")
-    })
+    },
+        imageResourceIdSq = R.drawable.blaumeise_sq,
+        imageResourceIdPan = R.drawable.blaumeise_pan)
 )
