@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -223,8 +222,14 @@ class MainActivity : ComponentActivity() {
                         }
                         navigation<NavDest.FieldBook>(startDestination = NavDest.FieldBookList) {
                             composable<NavDest.FieldBookList> {
-                                FieldbookScreen(fieldbookViewModel, species, ttsModel) { o ->
-                                    navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                FieldbookScreen(
+                                    fieldbookViewModel,
+                                    species,
+                                    ttsModel,
+                                    onNavigateToFieldbookPortrait = { o ->
+                                        navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                    }) {
+                                    navController.navigate(NavDest.SpeciesList)
                                 }
                             }
                             composable<NavDest.FieldbookPortrait> { backStackEntry ->
