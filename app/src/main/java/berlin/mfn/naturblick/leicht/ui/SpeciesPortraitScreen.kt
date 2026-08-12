@@ -5,12 +5,9 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
-import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -18,17 +15,22 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -41,10 +43,9 @@ fun didYouDiscover(article: String, name: String): String {
 
 @Composable
 fun PortraitContent(
-    s: Species,
-    onSpeciesDiscovered: (Species) -> Unit,
-    back: () -> Unit
+    s: Species, onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit
 ) {
+    var isPlaying by remember { mutableStateOf(false) }
     Column(
         verticalArrangement = Arrangement.spacedBy(defaultPadding)
     ) {
@@ -54,14 +55,15 @@ fun PortraitContent(
         }
         Column {
             Headline(
-                text = tip,
-                style = MaterialTheme.typography.headlineSmall
+                text = tip, style = MaterialTheme.typography.headlineSmall
             )
             BodyText(text = s.tip)
         }
+        AudioButton(isPlaying, s) { playing ->
+            isPlaying = playing
+        }
         BodyText(
-            text = didYouDiscover(s.articleAccusative, s.name),
-            fontWeight = FontWeight.Bold
+            text = didYouDiscover(s.articleAccusative, s.name), fontWeight = FontWeight.Bold
         )
         TwoButtons(
             "Ja, entdeckt.",
@@ -94,9 +96,7 @@ fun SpeciesPortraitScreen(
                 .fillMaxSize()
         ) {
             DefaultHeaderLayout(
-                iconId = R.drawable.bird24,
-                ttsModel = ttsModel,
-                tts = buildString {
+                iconId = R.drawable.bird24, ttsModel = ttsModel, tts = buildString {
                     append(s.name)
                     append("\n")
                     append(s.description)
@@ -105,8 +105,7 @@ fun SpeciesPortraitScreen(
                     append("\n")
                     append(s.tip)
                     append(didYouDiscover(s.articleAccusative, s.name))
-                },
-                title = "Entdecken"
+                }, title = "Entdecken"
             )
             Card {
                 DefaultLayout(

@@ -25,7 +25,9 @@ data class Species(
     val imageAuthor: String,
     val imageUrl: String,
     val authorUrl: String?,
-    val observedAt: LocalDate?
+    val observedAt: LocalDate?,
+    val audioAssetUri: String?,
+    val audioAssetName: String?
 ) {
 
     constructor(entry: SpeciesEntry, observation: Observation?) : this(
@@ -41,7 +43,9 @@ data class Species(
         "Sputniktilt",
         "https://commons.wikimedia.org/wiki/File:Bombus_hypnorum_Zurich_2014_3.jpg",
         "https://commons.wikimedia.org/wiki/User:Sputniktilt",
-        observation?.date
+        observation?.date,
+        entry.audioAsset?.uri.toString(),
+        entry.audioAsset?.name,
     )
 
     val isObserved get() = observedAt != null

@@ -21,6 +21,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
@@ -85,21 +88,24 @@ private fun Content(
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
-    Headline(text = "Info")
-    BodyText(text = species.description)
-    Spacer(modifier = Modifier.height(defaultPadding))
-    observation?.let {
-        Headline(text = "Wann entdeckt?")
-        BodyText(text = dateToText(it.date))
+    var isPlaying by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
+        Headline(text = "Info")
+        BodyText(text = species.description)
+        AudioButton(isPlaying, species) { playing ->
+            isPlaying = playing
+        }
+        observation?.let {
+            Headline(text = "Wann entdeckt?")
+            BodyText(text = dateToText(it.date))
+        }
+        TwoButtons(
+            "Mein Naturbuch",
+            R.drawable.arrow_back_24px,
+            onReturn,
+            "Doch nicht entdeckt",
+            R.drawable.reset,
+            onUndo
+        )
     }
-    Spacer(modifier = Modifier.height(defaultPadding))
-
-    TwoButtons(
-        "Mein Naturbuch",
-        R.drawable.arrow_back_24px,
-        onReturn,
-        "Doch nicht entdeckt",
-        R.drawable.reset,
-        onUndo
-    )
 }

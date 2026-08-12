@@ -23,7 +23,7 @@ fun IconButton(
     text: String,
     resourceId: Int,
     onClick: () -> Unit,
-    colors: ButtonColors = ButtonDefaults.buttonColors(containerColor = white)
+    colors: ButtonColors = ButtonDefaults.buttonColors()
 ) {
     Button(
         contentPadding = ButtonDefaults.MediumContentPadding,
