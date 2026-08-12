@@ -55,6 +55,26 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 val fieldbookTitle = "Mein Natur-Buch"
 val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
 
+val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
+
+val emptyFieldbookBody = buildAnnotatedString {
+    append("Mach dich auf den Weg.\n")
+    append("Fülle")
+    withStyle(
+        style = SpanStyle(fontWeight = FontWeight.Black)
+    ) {
+        append(" dein Natur-Buch ")
+    }
+    append("mit Tieren und Pflanzen.\n")
+    append("Jede")
+    withStyle(
+        style = SpanStyle(fontWeight = FontWeight.Black)
+    ) {
+        append(" Entdeckung ")
+    }
+    append("zählt.")
+}
+
 @Composable
 fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList: () -> Unit) {
     Column(
@@ -71,27 +91,11 @@ fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList
                 modifier = Modifier.size(iconSize)
             )
             Headline(
-                text = " Dein Natur-Buch ist noch leer.",
+                text = " $emptyFieldbookText",
                 style = MaterialTheme.typography.headlineSmall
             )
         }
-        BodyText(buildAnnotatedString {
-            append("Mach dich auf den Weg.\n")
-            append("Fülle")
-            withStyle(
-                style = SpanStyle(fontWeight = FontWeight.Black)
-            ) {
-                append(" dein Natur-Buch ")
-            }
-            append("mit Tieren und Pflanzen.\n")
-            append("Jede")
-            withStyle(
-                style = SpanStyle(fontWeight = FontWeight.Black)
-            ) {
-                append(" Entdeckung ")
-            }
-            append("zählt.")
-        })
+        BodyText(emptyFieldbookBody)
         IconButton(
             "Gehe auf Entdeckungstour",
             R.drawable.bird24,
@@ -120,15 +124,22 @@ fun FieldbookScreen(
             .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(defaultPadding),
     ) {
+        val ttsText = if (observations.isNotEmpty()) {
+            buildString {
+                append(fieldbookTitle)
+                append("\n")
+                append(fieldbookSubTitle)
+            }
+        } else buildString {
+            append(emptyFieldbookText)
+            append("\n")
+            append(emptyFieldbookBody)
+        }
         DefaultHeaderLayout(
             iconId = R.drawable.fieldbook,
             ttsModel = ttsModel,
             title = fieldbookTitle,
-            tts = buildString {
-                append(fieldbookTitle)
-                append("\n")
-                append(fieldbookSubTitle)
-            },
+            tts = ttsText,
             subtitle = fieldbookSubTitle
         )
         Card(
