@@ -59,8 +59,8 @@ fun PortraitContent(
             )
             BodyText(text = s.tip)
         }
-        AudioButton(isPlaying, s) {
-            isPlaying = !isPlaying
+        AudioButton(isPlaying, s) { playing ->
+            isPlaying = playing
         }
         BodyText(
             text = didYouDiscover(s.articleAccusative, s.name), fontWeight = FontWeight.Bold

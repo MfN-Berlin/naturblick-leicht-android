@@ -92,8 +92,8 @@ private fun Content(
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
         Headline(text = "Info")
         BodyText(text = species.description)
-        AudioButton(isPlaying, species) {
-            isPlaying = !isPlaying
+        AudioButton(isPlaying, species) { playing ->
+            isPlaying = playing
         }
         observation?.let {
             Headline(text = "Wann entdeckt?")
