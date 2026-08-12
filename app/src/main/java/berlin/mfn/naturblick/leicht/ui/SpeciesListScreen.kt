@@ -60,7 +60,7 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
     ) {
         if (!s.isObserved) {
             Image(
-                painterResource(s.image),
+                painterResource(s.imageSq),
                 contentDescription = s.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
