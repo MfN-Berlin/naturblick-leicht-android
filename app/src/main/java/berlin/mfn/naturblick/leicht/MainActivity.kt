@@ -113,21 +113,29 @@ sealed interface NavDest {
     object FieldBook
 }
 
+
+
 class MainActivity : ComponentActivity() {
 
-    private val welcomeTitle = "Hallo Naturfreund.\nHallo Naturfreundin."
-    private val welcomeText = buildAnnotatedString {
-        append("Schön, dass du da bist.\n")
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+    val headline = "Schön, dass du da bist."
+    val body = buildAnnotatedString {
+        withStyle(
+            style = SpanStyle(fontWeight = FontWeight.Black)
+        ) {
             append("Entdecke ")
         }
-        append("Tiere und Pflanzen in deiner Umgebung.\n\n")
-        append("Wenn du ein Tier oder eine Pflanzen entdeckt hast,\n")
-        append(" wird sie in ")
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-            append("Mein Natur-Buch")
+        append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie in ")
+        withStyle(
+            style = SpanStyle(fontWeight = FontWeight.Black)
+        ) {
+            append("Mein Natur-Buch ")
         }
-        append(" gespeichert.\n\nViel Spaß.")
+        append("gespeichert.")
+    }
+    val tts = buildString {
+        appendLine(headline)
+        appendLine(body)
+        append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -290,7 +298,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .height(logoSize)
                     )
-                    TTSButton(welcomeTitle + "\n" + welcomeText, ttsModel)
+                    TTSButton(tts, ttsModel)
                 }
             }
 
@@ -305,23 +313,10 @@ class MainActivity : ComponentActivity() {
                 verticalArrangement = Arrangement.spacedBy(halfPadding)
 
             ) {
-                Headline("Schön, dass du da bist.")
-                BodyText(text = buildAnnotatedString {
-                    withStyle(
-                        style = SpanStyle(fontWeight = FontWeight.Black)
-                    ) {
-                        append("Entdecke ")
-                    }
-                    append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie in ")
-                    withStyle(
-                        style = SpanStyle(fontWeight = FontWeight.Black)
-                    ) {
-                        append("Mein Natur-Buch ")
-                    }
-                    append("gespeichert.")
-                })
+                Headline(text = headline)
+                BodyText(text = body)
                 IconButton(
-                    "Gehe auf Entdeckungstour",
+                    "Starte deine Entdeckung",
                     R.drawable.bird24,
                     onClick = toEntd,
                     colors = ButtonDefaults.buttonColors(containerColor = customColorButton)

@@ -43,12 +43,18 @@ import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-val speciesListTitle = "Entdecken"
+const val speciesListTitle = "Entdecken"
 val summerText = buildString {
     append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.")
 }
 
 val counterText = "von 8 entdeckt"
+
+val speciesListTts = buildString {
+    appendLine(speciesListTitle)
+    appendLine(summerText)
+    append("Drücke auf die Tier und Pflanzenbilder für mehr Informationen.")
+}
 
 @Composable
 fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
@@ -141,11 +147,7 @@ fun SpeciesListScreen(
             iconId = R.drawable.bird24,
             ttsModel = ttsModel,
             title = speciesListTitle,
-            tts = buildString {
-                append(speciesListTitle)
-                append("\n")
-                append(summerText)
-            },
+            tts = speciesListTts,
             subtitle = summerText
         )
         Counter(viewModel)

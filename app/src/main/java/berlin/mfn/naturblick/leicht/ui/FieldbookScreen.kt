@@ -231,6 +231,7 @@ fun FieldbookScreen(
                                 .padding(defaultPadding), onNavigateToSpeciesList
                         )
                     }
+
                 }
 
             }
