@@ -19,4 +19,6 @@ class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     val observations = fieldbook.getObservations()
+
+    val numNewItems = fieldbook.getNumNewItems()
 }

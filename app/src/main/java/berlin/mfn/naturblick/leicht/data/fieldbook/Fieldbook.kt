@@ -24,4 +24,10 @@ interface Fieldbook {
 
     @Query("DELETE FROM observation WHERE rowid = :speciesId")
     suspend fun deleteObservation(speciesId: Int)
+
+    @Query("SELECT COUNT(*) FROM observation WHERE isNew = 1")
+    fun getNumNewItems(): Flow<Int>
+
+    @Query("UPDATE observation SET isNew = 0 WHERE isNew = 1")
+    suspend fun markAllSeen()
 }

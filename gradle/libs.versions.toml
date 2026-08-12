@@ -11,6 +11,7 @@ lifecycleCompose = "2.11.0"
 datastore = "1.2.1"
 nav = "2.9.8"
 kotlinx-datetime-version = "0.8.0"
+runtime = "1.11.4"
 
 [libraries]
 androidx-compose-material-icons-core = { module = "androidx.compose.material:material-icons-core" }
@@ -30,6 +31,7 @@ androidx-lifecycle-compose = { group = "androidx.lifecycle", name = "lifecycle-v
 androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "nav" }
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime-version"}
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp"}
