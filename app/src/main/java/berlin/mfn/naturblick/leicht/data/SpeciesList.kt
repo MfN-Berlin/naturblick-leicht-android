@@ -5,8 +5,11 @@
 
 package berlin.mfn.naturblick.leicht.data
 
+import android.net.Uri
 import berlin.mfn.naturblick.leicht.R
+import androidx.core.net.toUri
 
+data class AudioAsset(val uri: Uri, val name: String)
 
 enum class Gender(val nominative: String, val accusative: String) {
     MASCULINE("der", "den"),
@@ -21,7 +24,8 @@ data class SpeciesEntry(
     val description: String,
     val tip: String,
     val imageResourceIdSq: Int,
-    val imageResourceIdPan: Int
+    val imageResourceIdPan: Int,
+    val audioAsset: AudioAsset? = null
 )
 
 val speciesList = listOf(
@@ -38,7 +42,8 @@ val speciesList = listOf(
         append("Warte ruhig an einer Blüte.")
     },
         imageResourceIdSq = R.drawable.hummel_sq,
-        imageResourceIdPan = R.drawable.hummel_pan),
+        imageResourceIdPan = R.drawable.hummel_pan,
+        audioAsset = AudioAsset(Uri.parse("asset:///Bombus_spec_DIG0070_10.mp3"), "Fluggeräusche")),
     SpeciesEntry(2, "Libelle", Gender.FEMININE, buildString {
         appendLine("Libellen haben vier durchsichtige Flügel.")
         appendLine("Sie haben einen langen Körper.")
@@ -133,5 +138,6 @@ val speciesList = listOf(
         append("Höre auf ihren Gesang.")
     },
         imageResourceIdSq = R.drawable.blaumeise_sq,
-        imageResourceIdPan = R.drawable.blaumeise_pan)
+        imageResourceIdPan = R.drawable.blaumeise_pan,
+        audioAsset = AudioAsset("asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(), "Gesang"))
 )
