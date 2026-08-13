@@ -27,7 +27,7 @@ class TTSViewModel(app: Application) : AndroidViewModel(app), TextToSpeech.OnIni
         if (status == TextToSpeech.SUCCESS) {
             val langAvailability = tts.isLanguageAvailable(Locale.GERMAN)
             if (langAvailability == LANG_AVAILABLE || langAvailability == LANG_COUNTRY_AVAILABLE || langAvailability == LANG_COUNTRY_VAR_AVAILABLE) {
-                tts.language = Locale.getDefault()
+                tts.language = Locale.GERMAN
                 tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     override fun onDone(utteranceId: String?) {
                         available.update { true }

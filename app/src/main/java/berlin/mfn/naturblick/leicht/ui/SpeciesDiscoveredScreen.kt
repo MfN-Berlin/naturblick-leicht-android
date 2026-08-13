@@ -101,11 +101,11 @@ fun SpeciesDiscoveredScreen(
                     .fillMaxWidth()
             ) {
                 TTSButton(buildString {
-                    append(discovered(s))
-                    append("\n")
-                    append(whenDiscovered)
-                    append("\n")
-                    append(dateToText(date))
+                    appendLine(discovered(s))
+                    appendLine(whenDiscovered)
+                    appendLine(dateToText(date))
+                    appendLine("Möchtest du mehr Tiere und Pflanzen entdecken? Dann drücke den grünen Knopf.")
+                    append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
                 }, ttsModel)
             }
             Card {

@@ -15,18 +15,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
@@ -40,6 +35,7 @@ const val tip = "Tipp"
 fun didYouDiscover(article: String, name: String): String {
     return "Hast du $article $name entdeckt?"
 }
+
 
 @Composable
 fun PortraitContent(
@@ -97,15 +93,18 @@ fun SpeciesPortraitScreen(
         ) {
             DefaultHeaderLayout(
                 iconId = R.drawable.bird24, ttsModel = ttsModel, tts = buildString {
-                    append(s.name)
-                    append("\n")
-                    append(s.description)
-                    append("\n")
-                    append(tip)
-                    append("\n")
-                    append(s.tip)
-                    append(didYouDiscover(s.articleAccusative, s.name))
-                }, title = "Entdecken"
+                    appendLine(s.name)
+                    appendLine(s.description)
+                    appendLine(tip)
+                    appendLine(s.tip)
+                    if (s.audioAssetName != null) {
+                        appendLine("Drücke auf den blauen Knopf und höre dir ${s.articleAccusative} ${s.name} an")
+                    }
+                    appendLine(didYouDiscover(s.articleAccusative, s.name))
+                    append("Dann drücke den grünen Knopf.\n")
+                    append("Möchtest du andere Tiere oder Pflanzen entdecken? Dann drücke den grauen Knopf.")
+                },
+                title = "Entdecken"
             )
             Card {
                 DefaultLayout(

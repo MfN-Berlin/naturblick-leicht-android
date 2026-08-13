@@ -5,7 +5,6 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -65,7 +64,19 @@ fun FieldbookPortraitScreen(
                 DefaultHeaderLayout(
                     iconId = R.drawable.star_filled,
                     ttsModel = ttsModel,
-                    tts = species.name + "\n" + species.description,
+                    tts = buildString {
+                        appendLine(species.name)
+                        appendLine(species.description)
+                        if (species.audioAssetName != null) {
+                            appendLine("Drücke auf den blauen Knopf und höre dir ${species.articleAccusative} ${species.name} an")
+                        }
+                        observation?.let {
+                            append(whenDiscovered)
+                            appendLine(dateToText(it.date))
+                        }
+                        appendLine("Möchtest du zurück zu deinem Natur-Buch? Dann drücke den grünen Knopf.")
+                        append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
+                    },
                     title = species.name,
                     iconTint = signalDarkFun
                 )
