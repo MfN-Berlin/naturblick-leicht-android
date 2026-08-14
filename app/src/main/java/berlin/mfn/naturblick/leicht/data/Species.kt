@@ -6,9 +6,8 @@
 package berlin.mfn.naturblick.leicht.data
 
 import androidx.annotation.DrawableRes
-import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
-import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -19,6 +18,7 @@ data class Species(
     val tip: String,
     val article: String,
     val articleAccusative: String,
+    val indefiniteArticle: String,
     val indefiniteArticleAccusative: String,
     @DrawableRes val imageSq: Int,
     @DrawableRes val imagePan: Int,
@@ -26,7 +26,7 @@ data class Species(
     val imageAuthor: String,
     val imageUrl: String,
     val authorUrl: String?,
-    val observedAt: LocalDate?,
+    val observedAt: LocalDateTime?,
     val audioAssetUri: String?,
     val audioAssetName: String?
 ) {
@@ -38,6 +38,7 @@ data class Species(
         entry.tip,
         entry.gender.nominative,
         entry.gender.accusative,
+        entry.gender.indefiniteNominative,
         entry.gender.indefiniteAccusative,
         entry.imageResourceIdSq,
         entry.imageResourceIdPan,

@@ -11,6 +11,7 @@ import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
 import berlin.mfn.naturblick.leicht.data.Converters
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
@@ -23,13 +24,13 @@ import kotlin.time.Clock
 @Serializable
 data class Observation(
     @PrimaryKey @ColumnInfo(name = "rowid") val speciesId: Int,
-    val date: LocalDate,
+    val date: LocalDateTime,
     val isNew: Boolean
 ) {
     constructor(speciesId: Int) : this(
         speciesId, Clock.System.now().toLocalDateTime(
             TimeZone.currentSystemDefault()
-        ).date,
+        ),
         isNew = true
     )
 }

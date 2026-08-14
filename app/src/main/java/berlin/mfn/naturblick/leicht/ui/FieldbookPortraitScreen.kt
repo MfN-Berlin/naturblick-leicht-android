@@ -85,7 +85,7 @@ fun FieldbookPortraitScreen(
                         }
                         observation?.let {
                             append(whenDiscovered)
-                            appendLine(dateToText(it.date))
+                            appendLine(dateToText(it.date.date))
                         }
                         appendLine("Möchtest du zurück zu deinem Natur-Buch? Dann drücke den grünen Knopf.")
                         append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
@@ -121,7 +121,7 @@ private fun Content(
         }
         observation?.let {
             Headline(text = "Wann entdeckt?")
-            BodyText(text = dateToText(it.date))
+            BodyText(text = dateToText(it.date.date))
         }
         TwoButtons(
             "Mein Naturbuch",

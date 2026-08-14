@@ -7,6 +7,7 @@ package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -47,10 +50,13 @@ import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.fieldbookAvatar
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconSize
+import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import java.util.Locale
 
 val fieldbookTitle = "Mein Natur-Buch"
 val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
@@ -73,6 +79,23 @@ val emptyFieldbookBody = buildAnnotatedString {
         append(" Entdeckung ")
     }
     append("zählt.")
+}
+
+const val youAlready = "Du hast bereits "
+fun animalsAndPlants(count: Int) : String {
+    return if (count == 1) " Tier oder Pflanze entdeckt" else " Tiere und Pflanzen entdeckt"
+}
+fun observation(species: Species, count: Int): String {
+    return buildString {
+        appendLine("Deine ${germanCount(count)} Entdeckung.")
+        append(
+            species.indefiniteArticle.replaceFirstChar {
+                if (it.isLowerCase()) it.titlecase(
+                    Locale.GERMAN
+                ) else it.toString()
+            })
+        append(" ${species.name}.")
+    }
 }
 
 @Composable
@@ -113,127 +136,155 @@ fun FieldbookScreen(
     onNavigateToFieldbookPortrait: (Observation) -> Unit,
     onNavigateToSpeciesList: () -> Unit
 ) {
-    val observations by viewModel.observations.collectAsState(emptyList())
+    val observationsOpt by viewModel.observations.collectAsState(null)
     val orientation = LocalConfiguration.current.orientation
-
-    Column(
-        modifier = Modifier
-            .verticalScroll(rememberScrollState())
-            .statusBarsPadding()
-            .padding(horizontal = edgePadding, vertical = defaultPadding)
-            .fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(defaultPadding),
-    ) {
-        val ttsText = if (observations.isNotEmpty()) {
-            buildString {
-                append(fieldbookTitle)
-                append("\n")
-                append(fieldbookSubTitle)
-            }
-        } else buildString {
-            append(emptyFieldbookText)
-            append("\n")
-            append(emptyFieldbookBody)
-        }
-        DefaultHeaderLayout(
-            iconId = R.drawable.fieldbook,
-            ttsModel = ttsModel,
-            title = fieldbookTitle,
-            tts = ttsText,
-            subtitle = fieldbookSubTitle
-        )
-        Card(
+    observationsOpt?.let { observations ->
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
+                .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(defaultPadding),
         ) {
-            if (observations.isNotEmpty()) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(
-                        defaultPadding,
-                        defaultPadding,
-                        defaultPadding,
-                        0.dp
-                    )
-                ) {
-                    HeadlineSmall("Du hast bereits ")
-                    Box(
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.star_filled),
-                            contentDescription = null,
-                            tint = Color.Unspecified,
-                            modifier = Modifier.size(48.dp)
-                        )
-
-                        Text(
-                            text = "" + observations.size,
-                            color = Color.Black,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center
-                        )
+            val ttsText = if (observations.isNotEmpty()) {
+                buildString {
+                    appendLine(fieldbookTitle)
+                    appendLine(fieldbookSubTitle)
+                    append(youAlready)
+                    append(observations.size)
+                    appendLine(animalsAndPlants(observations.size))
+                    observations.forEachIndexed { count, obs ->
+                        species.find { species -> species.id == obs.speciesId }
+                            ?.let { species ->
+                                appendLine(observation(species,  observations.size - count))
+                            }
                     }
-                    HeadlineSmall(if (observations.size == 1) " Tier oder Pflanze entdeckt" else " Tiere und Pflanzen entdeckt")
                 }
+            } else buildString {
+                appendLine(fieldbookTitle)
+                appendLine(fieldbookSubTitle)
+                appendLine(emptyFieldbookText)
+                append(emptyFieldbookBody)
+            }
+            DefaultHeaderLayout(
+                iconId = R.drawable.fieldbook,
+                ttsModel = ttsModel,
+                title = fieldbookTitle,
+                tts = ttsText,
+                subtitle = fieldbookSubTitle
+            )
+            Column(
+                verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                if (observations.isNotEmpty()) {
+                    Card {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .padding(defaultPadding)
+                        ) {
+                            HeadlineSmall(youAlready)
+                            Box(
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.star_filled),
+                                    contentDescription = null,
+                                    tint = signalDarkFun,
+                                    modifier = Modifier.size(48.dp)
+                                )
 
-                GridLayout(
-                    orientation, Modifier.padding(defaultPadding), items =
-                        observations.mapNotNull { obs ->
+                                Text(
+                                    text = "" + observations.size,
+                                    color = Color.Black,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                            HeadlineSmall(animalsAndPlants(observations.size))
+                        }
+                    }
+                observations.forEachIndexed { count, obs ->
+                    Row(
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Card(modifier = Modifier.clickable(onClick = {
+                            onNavigateToFieldbookPortrait(obs)
+                        })) {
                             species.find { species -> species.id == obs.speciesId }
                                 ?.let { species ->
-                                    {
-                                        SpeciesCard(species.copy(observedAt = null), light = true) {
-                                            onNavigateToFieldbookPortrait(obs)
-                                        }
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(defaultPadding),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier
+                                            .padding(defaultPadding)
+                                    ) {
+                                        Image(
+                                            painterResource(species.imageSq),
+                                            contentDescription = "",
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier
+                                                .size(fieldbookAvatar)
+                                                .clip(CircleShape)
+                                        )
+                                            Text(
+                                                observation(species, observations.size - count),
+                                                style = MaterialTheme.typography.titleLarge
+                                            )
                                     }
                                 }
                         }
-                )
-            } else { // leeeres Naturbuch
-                if (orientation == ORIENTATION_LANDSCAPE) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        EmptyFieldbookContent(
-                            modifier = Modifier
-                                .padding(defaultPadding)
-                                .weight(1f),
-                            onNavigateToSpeciesList
-
-                        )
-                        Image(
-                            painter = painterResource(R.drawable.naturblick_torben_geeck),
-                            contentDescription = "",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .padding(defaultPadding)
-                                .clip(MaterialTheme.shapes.medium)
-                                .aspectRatio(4f / 3f)
-                                .weight(1f)
-                        )
                     }
-                } else {
-                    Column {
-                        Image(
-                            painter = painterResource(R.drawable.naturblick_torben_geeck),
-                            contentDescription = "",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .padding(defaultPadding)
-                                .clip(MaterialTheme.shapes.medium)
-                                .aspectRatio(4f / 3f)
-                                .fillMaxWidth()
-                        )
-                        EmptyFieldbookContent(
-                            modifier = Modifier
-                                .padding(defaultPadding), onNavigateToSpeciesList
-                        )
-                    }
-
                 }
+                } else {
+                    Card {
+                        if (orientation == ORIENTATION_LANDSCAPE) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                EmptyFieldbookContent(
+                                    modifier = Modifier
+                                        .padding(defaultPadding)
+                                        .weight(1f),
+                                    onNavigateToSpeciesList
 
+                                )
+                                Image(
+                                    painter = painterResource(R.drawable.naturblick_torben_geeck),
+                                    contentDescription = "",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .padding(defaultPadding)
+                                        .clip(MaterialTheme.shapes.medium)
+                                        .aspectRatio(4f / 3f)
+                                        .weight(1f)
+                                )
+                            }
+                        } else {
+                            Column {
+                                Image(
+                                    painter = painterResource(R.drawable.naturblick_torben_geeck),
+                                    contentDescription = "",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .padding(defaultPadding)
+                                        .clip(MaterialTheme.shapes.medium)
+                                        .aspectRatio(4f / 3f)
+                                        .fillMaxWidth()
+                                )
+                                EmptyFieldbookContent(
+                                    modifier = Modifier
+                                        .padding(defaultPadding), onNavigateToSpeciesList
+                                )
+                            }
+
+                        }
+                    }
+                }
             }
         }
     }
