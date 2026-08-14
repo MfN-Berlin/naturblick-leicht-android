@@ -5,12 +5,11 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +32,21 @@ import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atTime
+import kotlinx.datetime.toInstant
+import java.time.ZoneId
+
+
+const val whenDiscovered = "Wann entdeckt?"
+fun dateToText(date: LocalDate): String {
+    return DateUtils.getRelativeTimeSpanString(
+        date.atTime(0, 0).toInstant(TimeZone.of(ZoneId.systemDefault().id)).toEpochMilliseconds(),
+        System.currentTimeMillis(),
+        DateUtils.DAY_IN_MILLIS
+    ).toString()
+}
 
 @Composable
 fun FieldbookPortraitScreen(
