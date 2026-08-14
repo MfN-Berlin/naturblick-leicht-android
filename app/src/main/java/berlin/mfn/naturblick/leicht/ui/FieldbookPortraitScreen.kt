@@ -47,7 +47,6 @@ fun dateToText(date: LocalDate): String {
         DateUtils.DAY_IN_MILLIS
     ).toString()
 }
-
 @Composable
 fun FieldbookPortraitScreen(
     fieldbookViewModel: FieldbookViewModel,

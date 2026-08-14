@@ -30,6 +30,6 @@ class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-        val obsCount: Flow<Int> = observations.map { it.size }
+    val obsCount: Flow<Int> = observations.map { it.size }
 
 }

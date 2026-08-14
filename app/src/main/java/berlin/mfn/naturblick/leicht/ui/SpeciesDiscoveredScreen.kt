@@ -27,30 +27,54 @@ import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toJavaLocalDate
+import pl.allegro.finance.tradukisto.ValueConverters
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
-
-fun discovered(s: Species): AnnotatedString {
-    return buildAnnotatedString {
-        append("Super, du hast ${s.articleAccusative} ${s.name} entdeckt.\n")
-        append("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in\n")
-        append("deinem Natur-Buch gespeichert.\n")
+fun germanCount(count: Int): String {
+    return if(count < 10) {
+        if(count == 1) {
+            "erste"
+        } else if(count == 3) {
+            "dritte"
+        } else if(count == 7) {
+            "siebte"
+        } else if(count == 8) {
+            "achte"
+        } else {
+            "${ValueConverters.GERMAN_INTEGER.asWords(count)}te"
+        }
+    } else {
+        "${ValueConverters.GERMAN_INTEGER.asWords(count)}ste"
     }
 }
 
+fun discovered(s: Species): String {
+    return "Du hast ${s.indefiniteArticleAccusative} ${s.name} entdeckt."
+}
+
+fun fieldbook(s: Species, count: Int): AnnotatedString {
+    return buildAnnotatedString {
+        appendLine("Das ist deine ${germanCount(count)} Entdeckung.")
+        appendLine("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in")
+        append("deinem Natur-Buch gespeichert.")
+    }
+}
 
 @Composable
 fun Content(
-    s: Species, date: LocalDate, onReturn: () -> Unit, onUndo: () -> Unit
+    s: Species, count: Int, onReturn: () -> Unit, onUndo: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
         Column {
             Headline(
-                text = "Neue Entdeckung"
+                text = discovered(s)
             )
-            BodyText(text = discovered(s))
+            BodyText(text = fieldbook(s, count))
         }
         TwoButtons(
-            "Mehr entdecken",
+            "Weiter machen",
             R.drawable.eye,
             onReturn,
             "Doch nicht entdeckt",
@@ -63,13 +87,13 @@ fun Content(
 @Composable
 fun SpeciesDiscoveredScreen(
     speciesId: Int,
-    date: LocalDate,
     viewModel: SpeciesViewModel,
     ttsModel: TTSViewModel,
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
+    val count by viewModel.obsCount.collectAsState(initial = null)
     species?.let { s ->
         Column(
             modifier = Modifier
@@ -85,7 +109,8 @@ fun SpeciesDiscoveredScreen(
             ) {
                 TTSButton(buildString {
                     appendLine(discovered(s))
-                    appendLine("Möchtest du mehr Tiere und Pflanzen entdecken? Dann drücke den grünen Knopf.")
+                    appendLine(fieldbook(s, count ?: 0))
+                    appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
                     append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
                 }, ttsModel)
             }
@@ -95,7 +120,7 @@ fun SpeciesDiscoveredScreen(
                     leftImage = s.imagePan,
                     leftImageDescription = s.name
                 ) {
-                    Content(s, date, onReturn, onUndo)
+                    Content(s, count ?: 0, onReturn, onUndo)
                 }
             }
 

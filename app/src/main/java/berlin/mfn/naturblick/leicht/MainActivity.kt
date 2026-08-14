@@ -211,7 +211,6 @@ class MainActivity : ComponentActivity() {
                                     backStackEntry.toRoute()
                                 SpeciesDiscoveredScreen(
                                     speciesId = discovered.speciesId,
-                                    date = LocalDate.fromEpochDays(discovered.date),
                                     speciesViewModel,
                                     ttsModel,
                                     onReturn = {
