@@ -54,7 +54,7 @@ fun DefaultHeaderLayout(
                     painter = painterResource(
                         iconId
                     ),
-                    contentDescription = "",
+                    contentDescription = null,
                     tint = iconTint,
                     modifier = Modifier.size(iconSize)
                 )

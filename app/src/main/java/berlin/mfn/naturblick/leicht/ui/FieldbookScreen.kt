@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +38,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -56,6 +60,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.iconSize
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import kotlinx.coroutines.flow.merge
 import java.util.Locale
 
 val fieldbookTitle = "Natur-Buch"
@@ -110,7 +115,7 @@ fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList
                 painter = painterResource(
                     R.drawable.star
                 ),
-                contentDescription = "",
+                contentDescription = null,
                 tint = Color.Unspecified,
                 modifier = Modifier.size(iconSize)
             )
@@ -185,6 +190,7 @@ fun FieldbookScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.semantics(mergeDescendants = true) {}
                         ) {
                             HeadlineSmall(youAlready)
                             Box(
@@ -196,7 +202,6 @@ fun FieldbookScreen(
                                     tint = signalDarkFun,
                                     modifier = Modifier.size(48.dp)
                                 )
-
                                 Text(
                                     text = "" + observations.size,
                                     color = Color.Black,
@@ -229,7 +234,7 @@ fun FieldbookScreen(
                                             ) {
                                                 Image(
                                                     painterResource(species.imageSq),
-                                                    contentDescription = "",
+                                                    contentDescription = null,
                                                     contentScale = ContentScale.Crop,
                                                     modifier = Modifier
                                                         .size(fieldbookAvatar)
@@ -259,7 +264,7 @@ fun FieldbookScreen(
                             )
                             Image(
                                 painter = painterResource(R.drawable.naturblick_torben_geeck),
-                                contentDescription = "",
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .padding(defaultPadding)
@@ -272,7 +277,7 @@ fun FieldbookScreen(
                         Column {
                             Image(
                                 painter = painterResource(R.drawable.naturblick_torben_geeck),
-                                contentDescription = "",
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .padding(defaultPadding)

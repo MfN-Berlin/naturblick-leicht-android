@@ -16,6 +16,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -28,14 +30,18 @@ fun TTSButton(text: String, ttsModel: TTSViewModel, modifier: Modifier = Modifie
         onClick = {
             ttsModel.speak(text)
         },
-        modifier = modifier
+        modifier = modifier.semantics {
+            hideFromAccessibility()
+        }
     ) {
         Icon(
             painter = painterResource(R.drawable.speaker),
-            contentDescription = "",
+            contentDescription = null,
             modifier = Modifier.size(ButtonDefaults.MediumIconSize)
         )
         Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-        ButtonText("Vorlesen")
+        ButtonText("Vorlesen", modifier = Modifier.semantics {
+            hideFromAccessibility()
+        })
     }
 }

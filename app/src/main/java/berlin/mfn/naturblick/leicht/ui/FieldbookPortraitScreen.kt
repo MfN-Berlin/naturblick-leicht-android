@@ -95,7 +95,6 @@ fun FieldbookPortraitScreen(
                 )
                 DefaultLayout(
                     leftImage = species.imagePan,
-                    leftImageDescription = species.name
                 ) {
                     Content(species, observation, onReturn, onUndo)
                 }

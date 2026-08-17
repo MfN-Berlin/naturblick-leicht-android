@@ -278,7 +278,7 @@ class MainActivity : ComponentActivity() {
             Box {
                 Image(
                     painter = painterResource(id = R.drawable.splash_img),
-                    contentDescription = "splash image",
+                    contentDescription = null,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(
