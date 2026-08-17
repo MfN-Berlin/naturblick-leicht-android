@@ -118,8 +118,7 @@ fun SpeciesDiscoveredScreen(
             Card {
                 DefaultLayout(
                     modifier = Modifier.padding(defaultPadding),
-                    leftImage = s.imagePan,
-                    leftImageDescription = s.name
+                    leftImage = s.imagePan
                 ) {
                     Content(s, count ?: 0, onReturn, onUndo)
                 }

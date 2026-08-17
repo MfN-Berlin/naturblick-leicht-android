@@ -109,8 +109,7 @@ fun SpeciesPortraitScreen(
             Card {
                 DefaultLayout(
                     modifier = Modifier.padding(defaultPadding),
-                    leftImage = s.imagePan,
-                    leftImageDescription = s.name
+                    leftImage = s.imagePan
                 ) {
                     PortraitContent(s, onSpeciesDiscovered, onBack)
                 }

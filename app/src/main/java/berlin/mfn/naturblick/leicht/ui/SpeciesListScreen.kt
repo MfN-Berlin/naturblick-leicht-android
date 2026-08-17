@@ -10,7 +10,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,8 +31,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.speciesList
@@ -46,7 +46,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
-import kotlinx.coroutines.flow.map
 
 const val speciesListTitle = "Entdecken"
 val summerText = buildString {
@@ -65,12 +64,11 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .clickable(!s.isObserved, onClick = onClick)
-    ) {
+            .clickable(!s.isObserved, onClick = onClick)) {
         if (!s.isObserved) {
             Image(
                 painterResource(s.imageSq),
-                contentDescription = s.name,
+                contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .aspectRatio(1f)
@@ -80,7 +78,7 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
         } else {
             Image(
                 painterResource(R.drawable.star_filled),
-                contentDescription = s.name,
+                contentDescription = null,
                 modifier = Modifier
                     .aspectRatio(1f)
                     .fillMaxWidth()
@@ -89,7 +87,10 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
         Text(
             s.name,
             color = if (light) black else if (s.isObserved) signalDarkFun else white,
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics {
+            contentDescription = if(s.isObserved) "${s.name}, entdeckt" else s.name
+        }
         )
     }
 }
@@ -104,7 +105,7 @@ fun Counter(viewModel: SpeciesViewModel) {
         repeat(count) {
             Icon(
                 painter = painterResource(R.drawable.star_small),
-                contentDescription = "star filled",
+                contentDescription = null,
                 tint = Color.Unspecified,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
@@ -112,18 +113,13 @@ fun Counter(viewModel: SpeciesViewModel) {
         repeat(8 - count) {
             Icon(
                 painter = painterResource(R.drawable.star),
-                contentDescription = "star",
+                contentDescription = null,
                 tint = Color.Unspecified,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
         Text(
-            text = " $count ",
-            style = MaterialTheme.typography.bodyMediumEmphasized,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "von ${speciesList.size} entdeckt",
+            text = "$count von ${speciesList.size} entdeckt",
             style = MaterialTheme.typography.bodyMediumEmphasized,
             fontWeight = FontWeight.Bold
         )

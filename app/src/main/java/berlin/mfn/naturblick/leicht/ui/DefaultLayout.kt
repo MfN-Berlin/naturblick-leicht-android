@@ -22,10 +22,10 @@ import androidx.compose.ui.res.painterResource
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 
 @Composable
-private fun LeftImage(image: Int, description: String, modifier: Modifier = Modifier) {
+private fun LeftImage(image: Int, modifier: Modifier = Modifier) {
     Image(
         painterResource(image),
-        contentDescription = description,
+        contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = modifier
             .clip(MaterialTheme.shapes.medium)
@@ -37,7 +37,6 @@ private fun LeftImage(image: Int, description: String, modifier: Modifier = Modi
 fun DefaultLayout(
     modifier: Modifier = Modifier,
     leftImage: Int,
-    leftImageDescription: String,
     right: @Composable () -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
@@ -46,7 +45,7 @@ fun DefaultLayout(
             modifier = modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
-            LeftImage(leftImage, leftImageDescription, modifier = Modifier.weight(1f, fill = false))
+            LeftImage(leftImage, modifier = Modifier.weight(1f, fill = false))
             Column(
                 modifier = Modifier.weight(1f)
             ) {
@@ -57,7 +56,7 @@ fun DefaultLayout(
         Column(
             modifier = modifier, verticalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
-            LeftImage(leftImage, leftImageDescription)
+            LeftImage(leftImage)
             Column {
                 right()
             }
