@@ -24,6 +24,7 @@ class SpeciesViewModel(app: Application) : AndroidViewModel(app) {
             Species(species, observations.find { it.speciesId == species.id })
         }
     }
+
     fun getSpecies(id: Int): Flow<Species?> {
         return allSpecies.map { list ->
             list.find { it.id == id }
