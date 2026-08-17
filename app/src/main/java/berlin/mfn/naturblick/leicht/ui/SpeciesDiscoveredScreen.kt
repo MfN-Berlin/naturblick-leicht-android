@@ -34,7 +34,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 fun germanCount(count: Int): String {
-    return if(count < 10) {
+    return if(count < 20) {
         if(count == 1) {
             "erste"
         } else if(count == 3) {
