@@ -221,7 +221,7 @@ class MainActivity : ComponentActivity() {
                                             discovered.speciesId
                                         )
                                     }
-                                    navController.navigateUp()
+                                    navController.navigate(NavDest.SpeciesList)
                                 }
                             }
                         }
