@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -38,9 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.hideFromAccessibility
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -56,15 +53,15 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.fieldbookAvatar
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconSize
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
-import kotlinx.coroutines.flow.merge
 import java.util.Locale
 
 val fieldbookTitle = "Natur-Buch"
-val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
+val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast."
 
 val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
 
@@ -86,9 +83,9 @@ val emptyFieldbookBody = buildAnnotatedString {
     append("zählt.")
 }
 
-const val youAlready = "Du hast bereits "
+const val youAlready = "Du hast bereits"
 fun animalsAndPlants(count: Int): String {
-    return if (count == 1) " Tier oder Pflanze entdeckt" else " Tiere und Pflanzen entdeckt"
+    return if (count == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt"
 }
 
 fun observation(species: Species, count: Int): String {
@@ -130,6 +127,27 @@ fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList
             R.drawable.bird24,
             onClick = onNavigateToSpeciesList,
             colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+        )
+    }
+}
+
+@Composable
+fun StarWithCount(count: Int) {
+    Box(
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.star_filled),
+            contentDescription = null,
+            tint = signalDarkFun,
+            modifier = Modifier.size(48.dp)
+        )
+        Text(
+            text = "$count",
+            color = Color.Black,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -188,28 +206,13 @@ fun FieldbookScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.padding(defaultPadding)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.semantics(mergeDescendants = true) {}
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
+                            itemVerticalAlignment = Alignment.CenterVertically
                         ) {
                             HeadlineSmall(youAlready)
-                            Box(
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.star_filled),
-                                    contentDescription = null,
-                                    tint = signalDarkFun,
-                                    modifier = Modifier.size(48.dp)
-                                )
-                                Text(
-                                    text = "" + observations.size,
-                                    color = Color.Black,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    textAlign = TextAlign.Center
-                                )
-                            }
+                            StarWithCount(observations.size)
                             HeadlineSmall(animalsAndPlants(observations.size))
                         }
                         observations.forEachIndexed { count, obs ->
@@ -220,8 +223,9 @@ fun FieldbookScreen(
                                 Card(
                                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
                                     modifier = Modifier.clickable(onClick = {
-                                    onNavigateToFieldbookPortrait(obs)
-                                })) {
+                                        onNavigateToFieldbookPortrait(obs)
+                                    })
+                                ) {
                                     species.find { species -> species.id == obs.speciesId }
                                         ?.let { species ->
                                             Row(
