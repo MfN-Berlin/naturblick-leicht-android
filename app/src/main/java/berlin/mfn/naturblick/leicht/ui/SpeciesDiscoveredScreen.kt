@@ -7,8 +7,6 @@ package berlin.mfn.naturblick.leicht.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -18,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
@@ -26,22 +25,17 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.toJavaLocalDate
 import pl.allegro.finance.tradukisto.ValueConverters
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 fun germanCount(count: Int): String {
-    return if(count < 20) {
-        if(count == 1) {
+    return if (count < 20) {
+        if (count == 1) {
             "erste"
-        } else if(count == 3) {
+        } else if (count == 3) {
             "dritte"
-        } else if(count == 7) {
+        } else if (count == 7) {
             "siebte"
-        } else if(count == 8) {
+        } else if (count == 8) {
             "achte"
         } else {
             "${ValueConverters.GERMAN_INTEGER.asWords(count)}te"
@@ -103,18 +97,18 @@ fun SpeciesDiscoveredScreen(
                 .padding(horizontal = edgePadding, vertical = defaultPadding),
             verticalArrangement = Arrangement.spacedBy(defaultPadding)
         ) {
-            Row(
-                horizontalArrangement = Arrangement.End,
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
-                TTSButton(buildString {
+            DefaultHeaderLayout(
+                iconId = R.drawable.star_filled,
+                ttsModel = ttsModel,
+                title = "Neue Entdeckung",
+                tts = buildString {
                     appendLine(discovered(s))
                     appendLine(fieldbook(s, count ?: 0))
                     appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
                     append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
-                }, ttsModel)
-            }
+                },
+                iconTint = Color.Unspecified
+            )
             Card {
                 DefaultLayout(
                     modifier = Modifier.padding(defaultPadding),
