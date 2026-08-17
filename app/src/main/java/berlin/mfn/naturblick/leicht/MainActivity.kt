@@ -128,7 +128,7 @@ class MainActivity : ComponentActivity() {
         withStyle(
             style = SpanStyle(fontWeight = FontWeight.Black)
         ) {
-            append("Mein Natur-Buch ")
+            append("Natur-Buch ")
         }
         append("gespeichert.")
     }
@@ -221,7 +221,7 @@ class MainActivity : ComponentActivity() {
                                             discovered.speciesId
                                         )
                                     }
-                                    navController.navigateUp()
+                                    navController.navigate(NavDest.SpeciesList)
                                 }
                             }
                         }
@@ -384,16 +384,17 @@ class MainActivity : ComponentActivity() {
                         }) {
                             Icon(
                                 painterResource(R.drawable.fieldbook),
-                                contentDescription = "Mein Natur-Buch",
+                                contentDescription = "Natur-Buch",
                                 modifier = Modifier.size(iconSize)
                             )
                         }
                     },
                     label = {
                         Text(
-                            "Mein Natur-Buch",
+                            "Natur-Buch",
                             textAlign = TextAlign.Center,
-                            fontSize = navTextSize
+                            fontSize = navTextSize,
+                            lineHeight = navTextSize
                         )
                     },
                     selected = currentDestination?.destination?.hierarchy?.any {

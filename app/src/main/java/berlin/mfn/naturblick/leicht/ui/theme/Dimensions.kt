@@ -13,6 +13,8 @@ val doublePadding = defaultPadding * 2
 val halfPadding = defaultPadding / 2
 val edgePadding = 48.dp
 
+val iconRowPadding = 4.dp
+
 val buttonTextSize = 24.sp
 val iconSize = 48.dp
 

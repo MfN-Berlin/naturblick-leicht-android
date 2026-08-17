@@ -124,7 +124,7 @@ private fun Content(
             BodyText(text = dateToText(it.date.date))
         }
         TwoButtons(
-            "Mein Naturbuch",
+            "Natur-Buch",
             R.drawable.arrow_back_24px,
             onReturn,
             "Doch nicht entdeckt",

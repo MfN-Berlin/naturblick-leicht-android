@@ -40,7 +40,7 @@ fun DefaultHeaderLayout(
     subtitle: String? = null,
     iconTint: Color = white
 ) {
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Bottom,

@@ -58,7 +58,7 @@ import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import java.util.Locale
 
-val fieldbookTitle = "Mein Natur-Buch"
+val fieldbookTitle = "Natur-Buch"
 val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast"
 
 val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
