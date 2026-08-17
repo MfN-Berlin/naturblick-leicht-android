@@ -10,6 +10,7 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,9 +42,9 @@ fun DefaultHeaderLayout(
     iconTint: Color = white
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
-        Row(
+        FlowRow(
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Bottom,
+            itemVerticalAlignment = Alignment.Bottom,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(

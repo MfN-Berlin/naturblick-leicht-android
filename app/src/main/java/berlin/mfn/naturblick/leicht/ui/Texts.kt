@@ -65,5 +65,5 @@ fun BodyText(
 
 @Composable
 fun ButtonText(text: String, modifier: Modifier = Modifier) {
-    Text(text = text, fontSize = buttonTextSize, modifier = modifier)
+    Text(text = text, fontSize = buttonTextSize, lineHeight = buttonTextSize, modifier = modifier)
 }

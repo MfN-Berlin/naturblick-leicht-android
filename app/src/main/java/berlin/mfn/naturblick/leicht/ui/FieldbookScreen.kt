@@ -91,7 +91,7 @@ fun animalsAndPlants(count: Int): String {
 
 fun observation(species: Species, count: Int): String {
     return buildString {
-        appendLine("Deine ${germanCount(count)} Entdeckung.")
+        appendLine("Deine $count. Entdeckung.")
         append(
             species.indefiniteArticle.replaceFirstChar {
                 if (it.isLowerCase()) it.titlecase(

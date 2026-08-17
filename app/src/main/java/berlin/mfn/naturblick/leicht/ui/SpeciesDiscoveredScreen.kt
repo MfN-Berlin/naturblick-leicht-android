@@ -25,25 +25,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
-import pl.allegro.finance.tradukisto.ValueConverters
 
-fun germanCount(count: Int): String {
-    return if (count < 20) {
-        if (count == 1) {
-            "erste"
-        } else if (count == 3) {
-            "dritte"
-        } else if (count == 7) {
-            "siebte"
-        } else if (count == 8) {
-            "achte"
-        } else {
-            "${ValueConverters.GERMAN_INTEGER.asWords(count)}te"
-        }
-    } else {
-        "${ValueConverters.GERMAN_INTEGER.asWords(count)}ste"
-    }
-}
 
 fun discovered(s: Species): String {
     return "Du hast ${s.indefiniteArticleAccusative} ${s.name} entdeckt."
@@ -51,7 +33,6 @@ fun discovered(s: Species): String {
 
 fun fieldbook(s: Species, count: Int): AnnotatedString {
     return buildAnnotatedString {
-        appendLine("Das ist deine ${germanCount(count)} Entdeckung.")
         appendLine("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in")
         append("deinem Natur-Buch gespeichert.")
     }
@@ -100,7 +81,7 @@ fun SpeciesDiscoveredScreen(
             DefaultHeaderLayout(
                 iconId = R.drawable.star_filled,
                 ttsModel = ttsModel,
-                title = "Neue Entdeckung",
+                title = "Das ist deine $count. Entdeckung.",
                 tts = buildString {
                     appendLine(discovered(s))
                     appendLine(fieldbook(s, count ?: 0))
