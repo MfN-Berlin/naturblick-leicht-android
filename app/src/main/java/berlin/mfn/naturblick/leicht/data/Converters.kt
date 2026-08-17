@@ -6,17 +6,17 @@
 package berlin.mfn.naturblick.leicht.data
 
 import androidx.room.TypeConverter
-import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 
 class Converters {
   @TypeConverter
-  fun fromTimestamp(value: Long?): LocalDate? {
-    return value?.let { LocalDate.fromEpochDays(value) }
+  fun fromTimestamp(value: String?): LocalDateTime? {
+    return value?.let { LocalDateTime.parse(value) }
   }
 
   @TypeConverter
-  fun dateToTimestamp(date: LocalDate?): Long? {
-    return date?.toEpochDays()
+  fun dateToTimestamp(date: LocalDateTime?): String? {
+    return date?.toString()
   }
 
 }

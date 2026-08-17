@@ -11,10 +11,10 @@ import androidx.core.net.toUri
 
 data class AudioAsset(val uri: Uri, val name: String)
 
-enum class Gender(val nominative: String, val accusative: String) {
-    MASCULINE("der", "den"),
-    FEMININE("die", "die"),
-    NEUTER("das", "das")
+enum class Gender(val nominative: String, val accusative: String, val indefiniteNominative: String, val indefiniteAccusative: String) {
+    MASCULINE("der", "den", "ein", "einen"),
+    FEMININE("die", "die", "eine", "eine"),
+    NEUTER("das", "das", "ein", "ein")
 }
 
 data class SpeciesEntry(

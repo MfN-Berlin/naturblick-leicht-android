@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface Fieldbook {
-    @Query("SELECT * FROM observation")
+    @Query("SELECT * FROM observation ORDER BY date DESC")
     fun getObservations(): Flow<List<Observation>>
 
     @Query("SELECT * FROM observation WHERE rowid = :speciesId LIMIT 1")

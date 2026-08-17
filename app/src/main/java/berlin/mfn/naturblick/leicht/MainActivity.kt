@@ -89,7 +89,7 @@ import kotlinx.serialization.Serializable
 sealed interface NavDest {
 
     @Serializable
-    data class SpeciesDiscovered(val speciesId: Int, val date: Long)
+    data class SpeciesDiscovered(val speciesId: Int)
 
     @Serializable
     data class SpeciesPortrait(val speciesId: Int)
@@ -197,8 +197,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                         navController.navigate(
                                             route = NavDest.SpeciesDiscovered(
-                                                discoveredSpecies.id,
-                                                observation.date.toEpochDays()
+                                                discoveredSpecies.id
                                             )
                                         )
                                     }
@@ -211,7 +210,6 @@ class MainActivity : ComponentActivity() {
                                     backStackEntry.toRoute()
                                 SpeciesDiscoveredScreen(
                                     speciesId = discovered.speciesId,
-                                    date = LocalDate.fromEpochDays(discovered.date),
                                     speciesViewModel,
                                     ttsModel,
                                     onReturn = {
