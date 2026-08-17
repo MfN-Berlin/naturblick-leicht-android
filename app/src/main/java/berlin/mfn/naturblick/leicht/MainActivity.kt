@@ -393,7 +393,8 @@ class MainActivity : ComponentActivity() {
                         Text(
                             "Natur-Buch",
                             textAlign = TextAlign.Center,
-                            fontSize = navTextSize
+                            fontSize = navTextSize,
+                            lineHeight = navTextSize
                         )
                     },
                     selected = currentDestination?.destination?.hierarchy?.any {
