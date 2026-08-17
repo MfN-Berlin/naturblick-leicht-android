@@ -31,12 +31,12 @@ data class SpeciesEntry(
 val speciesList = listOf(
     SpeciesEntry(1, "Hummel", Gender.FEMININE, buildString {
         appendLine("Hummeln sind rund und dicht behaart.")
-        appendLine("Sie haben zwei durchsichtige Flügel.")
+        appendLine("Sie haben 2 durchsichtige Flügel.")
         appendLine("Sie besuchen viele Blüten.")
         appendLine("Sie fliegen auch an kühlen Tagen.")
         appendLine("Es gibt viele verschiedene Hummeln.")
         appendLine("Hummeln sind Insekten.")
-        append("Insekten haben sechs Beine.")
+        append("Insekten haben 6 Beine.")
     }, buildString {
         appendLine("Suche auf Blumen im Garten oder am Weg-Rand.")
         append("Warte ruhig an einer Blüte.")
@@ -45,14 +45,14 @@ val speciesList = listOf(
         imageResourceIdPan = R.drawable.hummel_pan,
         audioAsset = AudioAsset(Uri.parse("asset:///Bombus_spec_DIG0070_10.mp3"), "Fluggeräusche")),
     SpeciesEntry(2, "Libelle", Gender.FEMININE, buildString {
-        appendLine("Libellen haben vier durchsichtige Flügel.")
+        appendLine("Libellen haben 4 durchsichtige Flügel.")
         appendLine("Sie haben einen langen Körper.")
         appendLine("Sie haben große Augen.")
         appendLine("Sie fliegen sehr schnell.")
         appendLine("Die Jungen leben im Wasser.")
         appendLine("Es gibt viele verschiedene Libellen.")
         appendLine("Libellen sind Insekten.")
-        append("Insekten haben sechs Beine.")
+        append("Insekten haben 6 Beine.")
     }, buildString {
         appendLine("Suche am Teich oder am Bach.")
         appendLine("Warte am Ufer.")
@@ -61,14 +61,14 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.libelle_sq,
         imageResourceIdPan = R.drawable.libelle_pan),
     SpeciesEntry(3, "Schmetterling", Gender.MASCULINE, buildString {
-        appendLine("Schmetterlinge haben vier Flügel.")
+        appendLine("Schmetterlinge haben 4 Flügel.")
         appendLine("Sie trinken Nektar aus Blüten.")
         appendLine("Sie leben zuerst als Raupen.")
         appendLine("Später wird aus der Raupe der Schmetterling.")
         appendLine("Es gibt viele verschiedene Schmetterlinge.")
         appendLine("Sie können viele verschiedene Farben und Muster haben.")
         appendLine("Schmetterlinge sind Insekten.")
-        append("Insekten haben sechs Beine.")
+        append("Insekten haben 6 Beine.")
     }, buildString {
         appendLine("Suche Schmetterlinge auf einer Wiese oder im Garten.")
         append("Sie fliegen bei Sonne.")
@@ -90,12 +90,12 @@ val speciesList = listOf(
         imageResourceIdPan = R.drawable.brennnessel_pan),
     SpeciesEntry(5, "Klee", Gender.MASCULINE,buildString {
         appendLine("Klee ist eine Pflanze.")
-        appendLine("Er hat meist drei Blätter.")
+        appendLine("Er hat meist 3 Blätter.")
         appendLine("Die Blüten sind weiß oder rosa.")
         appendLine("Es gibt meistens sehr viel Klee an einem Ort.")
         appendLine("Er gibt Nahrung für viele Hummeln.")
         appendLine("Viele Tiere fressen Klee.")
-        append("Klee mit vier Blättern soll Glück bringen.")
+        append("Klee mit 4 Blättern soll Glück bringen.")
     }, buildString {
         append("Suche Klee auf einer Wiese, im Rasen oder am Weg-Rand. ")
     },
@@ -115,7 +115,7 @@ val speciesList = listOf(
         imageResourceIdPan = R.drawable.kratzdistel_pan),
     SpeciesEntry(7, "Ahorn", Gender.MASCULINE, buildString {
         appendLine("Der Ahorn ist ein Baum.")
-        appendLine("Seine Blätter haben fünf Spitzen.")
+        appendLine("Seine Blätter haben 5 Spitzen.")
         appendLine("Sie sehen fast wie eine Hand aus.")
         appendLine("Die Früchte haben zwei Flügel.")
         appendLine("Sie drehen sich beim Fallen durch die Luft.")
