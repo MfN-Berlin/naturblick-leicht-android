@@ -85,7 +85,7 @@ val emptyFieldbookBody = buildAnnotatedString {
 
 const val youAlready = "Du hast bereits"
 fun animalsAndPlants(count: Int): String {
-    return if (count == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt"
+    return if (count == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt."
 }
 
 fun observation(species: Species, count: Int): String {
