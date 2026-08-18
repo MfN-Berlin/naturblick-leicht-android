@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconSize
 import berlin.mfn.naturblick.leicht.ui.theme.white
@@ -49,7 +51,9 @@ fun DefaultHeaderLayout(
                     tint = iconTint,
                     modifier = Modifier.size(iconSize)
                 )
-                Headline(text = title)
+                Headline(text = title, modifier = Modifier.semantics {
+                    hideFromAccessibility()
+                })
             }
             TTSButton(tts, ttsModel)
         }
