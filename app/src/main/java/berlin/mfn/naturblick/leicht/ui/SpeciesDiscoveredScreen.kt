@@ -38,7 +38,6 @@ fun nThDiscovery(n: Int): String {
 
 fun fieldbook(s: Species, count: Int): AnnotatedString {
     return buildAnnotatedString {
-        appendLine(nThDiscovery(count))
         appendLine("${s.article.capitalized()} ${s.name} ist jetzt in")
         append("deinem Natur-Buch gespeichert.")
     }
@@ -51,7 +50,7 @@ fun Content(
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
         Column {
             Headline(
-                text = discovered(s)
+                text = nThDiscovery(count)
             )
             BodyText(text = fieldbook(s, count))
         }
@@ -90,6 +89,7 @@ fun SpeciesDiscoveredScreen(
                 title = "Entdecken",
                 tts = buildString {
                     appendLine(discovered(s))
+                    appendLine(nThDiscovery(count ?: 0))
                     appendLine(fieldbook(s, count ?: 0))
                     appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
                     append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
