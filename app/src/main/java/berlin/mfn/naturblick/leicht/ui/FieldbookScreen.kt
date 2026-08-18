@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
+import android.text.BoringLayout
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -89,9 +90,13 @@ fun animalsAndPlants(count: Int): String {
     return if (count == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt."
 }
 
-fun observation(species: Species, count: Int): String {
+fun observation(species: Species, count: Int, isTts: Boolean = false): String {
     return buildString {
-        appendLine("Deine $count. Entdeckung.")
+        appendLine(if (isTts) {
+            "Deine ${germanCount(count)} Entdeckung"
+        } else {
+            "Deine $count. Entdeckung."
+        })
         append(
             species.indefiniteArticle.replaceFirstChar {
                 if (it.isLowerCase()) it.titlecase(
@@ -182,7 +187,7 @@ fun FieldbookScreen(
                     observations.forEachIndexed { count, obs ->
                         species.find { species -> species.id == obs.speciesId }
                             ?.let { species ->
-                                appendLine(observation(species, observations.size - count))
+                                appendLine(observation(species, observations.size - count, true))
                             }
                     }
                     appendLine("Drücke auf eine Entdeckung für mehr Informationen")

@@ -126,7 +126,7 @@ class MainActivity : ComponentActivity() {
         ) {
             append("Entdecke ")
         }
-        append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie in ")
+        append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie im ")
         withStyle(
             style = SpanStyle(fontWeight = FontWeight.Black)
         ) {
