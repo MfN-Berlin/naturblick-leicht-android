@@ -5,25 +5,51 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.ui.theme.gray
 
 @Composable
 fun AudioButton(isPlaying: Boolean, s: Species, setIsPlaying: (Boolean) -> Unit) {
     val context = LocalContext.current
     s.audioAssetName?.let { name ->
-        IconButton(
-            text = "$name anhören",
-            resourceId = if (isPlaying) R.drawable.outline_stop_circle_24 else R.drawable.outline_play_circle_24,
-            onClick = {
-                setIsPlaying(!isPlaying)
-            })
+        ToggleButton(
+            checked = isPlaying,
+            contentPadding = ButtonDefaults.MediumContentPadding,
+            onCheckedChange = { checked ->
+                setIsPlaying(checked)
+            },
+            colors = ToggleButtonDefaults.toggleButtonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                checkedContainerColor = gray,
+                checkedContentColor = MaterialTheme.colorScheme.onPrimary
+            )
+        ) {
+            Icon(
+                painter = painterResource(if (isPlaying) R.drawable.outline_stop_circle_24 else R.drawable.outline_play_circle_24),
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+            )
+            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+            ButtonText(if (isPlaying) "Stoppen" else "$name anhören" )
+        }
         s.audioAssetUri?.let { uri ->
             DisposableEffect(isPlaying, s.id) {
                 var player: Player? = null
