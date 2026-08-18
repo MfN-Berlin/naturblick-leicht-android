@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.data.capitalized
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -32,8 +33,8 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 const val tip = "Tipp"
 
-fun didYouDiscover(article: String, name: String): String {
-    return "Hast du $article $name entdeckt?"
+fun didYouDiscover(articleAccusative: String, name: String): String {
+    return "Hast du $articleAccusative $name entdeckt?"
 }
 
 
@@ -46,7 +47,9 @@ fun PortraitContent(
         verticalArrangement = Arrangement.spacedBy(defaultPadding)
     ) {
         Column {
-            Headline(text = s.name)
+            Headline(
+                text = "${s.article.capitalized()} ${s.name}"
+            )
             BodyText(text = s.description)
         }
         Column {
@@ -93,7 +96,7 @@ fun SpeciesPortraitScreen(
         ) {
             DefaultHeaderLayout(
                 iconId = R.drawable.bird24, ttsModel = ttsModel, tts = buildString {
-                    appendLine(s.name)
+                    appendLine("${s.article} ${s.name}" )
                     appendLine(s.description)
                     appendLine(tip)
                     appendLine(s.tip)

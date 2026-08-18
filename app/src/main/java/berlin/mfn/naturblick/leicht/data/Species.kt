@@ -9,6 +9,7 @@ import androidx.annotation.DrawableRes
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
+import java.util.Locale
 
 @Serializable
 data class Species(
@@ -30,7 +31,6 @@ data class Species(
     val audioAssetUri: String?,
     val audioAssetName: String?
 ) {
-
     constructor(entry: SpeciesEntry, observation: Observation?) : this(
         entry.id,
         entry.name,
@@ -53,3 +53,9 @@ data class Species(
 
     val isObserved get() = observedAt != null
 }
+
+fun String.capitalized(): String =
+    replaceFirstChar {
+        if (it.isLowerCase()) it.titlecase(Locale.GERMAN)
+        else it.toString()
+    }

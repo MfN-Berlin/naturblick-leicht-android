@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
@@ -61,7 +62,6 @@ import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import java.util.Locale
 
-val fieldbookTitle = "Natur-Buch"
 val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast."
 
 val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
@@ -174,7 +174,7 @@ fun FieldbookScreen(
         ) {
             val ttsText = if (observations.isNotEmpty()) {
                 buildString {
-                    appendLine(fieldbookTitle)
+                    appendLine(fieldbookNavTitle)
                     appendLine(fieldbookSubTitle)
                     append(youAlready)
                     append(observations.size)
@@ -188,7 +188,7 @@ fun FieldbookScreen(
                     appendLine("Drücke auf eine Entdeckung für mehr Informationen")
                 }
             } else buildString {
-                appendLine(fieldbookTitle)
+                appendLine(fieldbookNavTitle)
                 appendLine(fieldbookSubTitle)
                 appendLine(emptyFieldbookText)
                 append(emptyFieldbookBody)
@@ -196,7 +196,7 @@ fun FieldbookScreen(
             DefaultHeaderLayout(
                 iconId = R.drawable.fieldbook,
                 ttsModel = ttsModel,
-                title = fieldbookTitle,
+                title = fieldbookNavTitle,
                 tts = ttsText,
                 subtitle = fieldbookSubTitle
             )
