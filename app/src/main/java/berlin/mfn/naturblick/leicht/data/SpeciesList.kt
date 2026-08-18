@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht.data
 
 import android.net.Uri
+import androidx.compose.ui.text.LinkAnnotation
 import berlin.mfn.naturblick.leicht.R
 import androidx.core.net.toUri
 
@@ -25,6 +26,10 @@ data class SpeciesEntry(
     val tip: String,
     val imageResourceIdSq: Int,
     val imageResourceIdPan: Int,
+    val imageLicense: String,
+    val imageAuthor: String,
+    val imageUrl: Uri,
+    val imageAuthorUrl: Uri?,
     val audioAsset: AudioAsset? = null
 )
 
@@ -43,6 +48,10 @@ val speciesList = listOf(
     },
         imageResourceIdSq = R.drawable.hummel_sq,
         imageResourceIdPan = R.drawable.hummel_pan,
+        imageAuthor = "",
+        imageUrl = "".toUri(),
+        imageLicense = "",
+        imageAuthorUrl = null,
         audioAsset = AudioAsset(Uri.parse("asset:///0594_Hummel_Fluggeraeusche.mp3"), "Fluggeräusche")),
     SpeciesEntry(2, "Libelle", Gender.FEMININE, buildString {
         appendLine("Libellen haben 4 durchsichtige Flügel.")
@@ -59,7 +68,11 @@ val speciesList = listOf(
         append("Libellen fliegen hin und her.")
     },
         imageResourceIdSq = R.drawable.libelle_sq,
-        imageResourceIdPan = R.drawable.libelle_pan),
+        imageResourceIdPan = R.drawable.libelle_pan,
+        imageAuthor = "Loz (L. B. Tettenborn)",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
+        imageLicense = "CC BY-SA 3.0",
+        imageAuthorUrl = null),
     SpeciesEntry(3, "Schmetterling", Gender.MASCULINE, buildString {
         appendLine("Schmetterlinge haben 4 Flügel.")
         appendLine("Sie trinken Nektar aus Blüten.")
@@ -74,7 +87,11 @@ val speciesList = listOf(
         append("Sie fliegen bei Sonne.")
     },
         imageResourceIdSq = R.drawable.schmetterling_sq,
-        imageResourceIdPan = R.drawable.schmetterling_pan),
+        imageResourceIdPan = R.drawable.schmetterling_pan,
+        imageAuthor = "",
+        imageUrl = "".toUri(),
+        imageLicense = "",
+        imageAuthorUrl = null),
     SpeciesEntry(4, "Brennnessel", Gender.FEMININE, buildString {
         appendLine("Brennnesseln sind grüne Pflanzen.")
         appendLine("Sie haben gezackte Blätter.")
@@ -87,7 +104,11 @@ val speciesList = listOf(
         append("Suche Brennnesseln am Weg-Rand oder am Zaun.")
     },
         imageResourceIdSq = R.drawable.brennnessel_sq,
-        imageResourceIdPan = R.drawable.brennnessel_pan),
+        imageResourceIdPan = R.drawable.brennnessel_pan,
+        imageAuthor = "Krzysztof Ziarnek Kenraiz",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
+        imageLicense = "CC BY-SA 4.0",
+        imageAuthorUrl = null),
     SpeciesEntry(5, "Klee", Gender.MASCULINE,buildString {
         appendLine("Klee ist eine Pflanze.")
         appendLine("Er hat meist 3 Blätter.")
@@ -100,7 +121,11 @@ val speciesList = listOf(
         append("Suche Klee auf einer Wiese, im Rasen oder am Weg-Rand. ")
     },
         imageResourceIdSq = R.drawable.klee_sq,
-        imageResourceIdPan = R.drawable.klee_pan),
+        imageResourceIdPan = R.drawable.klee_pan,
+        imageAuthor = "",
+        imageUrl = "".toUri(),
+        imageLicense = "",
+        imageAuthorUrl = null),
     SpeciesEntry(6, "Distel", Gender.FEMININE, buildString {
         appendLine("Disteln sind Pflanzen.")
         appendLine("Sie haben einen runden Blüten-Kopf.")
@@ -112,7 +137,11 @@ val speciesList = listOf(
         append("Suche Disteln auf einer sonnigen Wiese.")
     },
         imageResourceIdSq = R.drawable.kratzdistel_sq,
-        imageResourceIdPan = R.drawable.kratzdistel_pan),
+        imageResourceIdPan = R.drawable.kratzdistel_pan,
+        imageAuthor = "Ivar Leidus",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
+        imageLicense = "CC BY-SA 3.0",
+        imageAuthorUrl = null),
     SpeciesEntry(7, "Ahorn", Gender.MASCULINE, buildString {
         appendLine("Der Ahorn ist ein Baum.")
         appendLine("Seine Blätter haben 5 Spitzen.")
@@ -123,10 +152,14 @@ val speciesList = listOf(
         appendLine("Er gibt im Frühling vielen Insekten Nahrung.")
         append("Es gibt verschiedene Ahorn Bäume.")
     }, buildString {
-        append("Suche Ahorn im Park oder am Straßenrand. ")
+        append("Suche Ahorn im Park oder am Straßenrand.")
     },
         imageResourceIdSq = R.drawable.ahorn_sq,
-        imageResourceIdPan = R.drawable.ahorn_pan),
+        imageResourceIdPan = R.drawable.ahorn_pan,
+        imageAuthor = "",
+        imageUrl = "".toUri(),
+        imageLicense = "",
+        imageAuthorUrl = null),
     SpeciesEntry(8, "Meise", Gender.FEMININE, buildString {
         appendLine("Meisen sind kleine Vögel.")
         appendLine("Sie hüpfen schnell durch Bäume und Sträucher.")
@@ -139,5 +172,9 @@ val speciesList = listOf(
     },
         imageResourceIdSq = R.drawable.blaumeise_sq,
         imageResourceIdPan = R.drawable.blaumeise_pan,
+        imageAuthor = "Francis Franklin",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg".toUri(),
+        imageLicense = "CC BY-SA 3.0",
+        imageAuthorUrl = null,
         audioAsset = AudioAsset("asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(), "Gesang"))
 )

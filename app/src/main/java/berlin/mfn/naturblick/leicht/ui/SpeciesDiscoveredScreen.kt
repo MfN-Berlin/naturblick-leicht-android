@@ -100,7 +100,6 @@ fun SpeciesDiscoveredScreen(
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     val count by viewModel.obsCount.collectAsState(initial = null)
     species?.let { s ->
-
         Box(contentAlignment = Alignment.Center) {
             Column(
                 modifier = Modifier
@@ -126,7 +125,7 @@ fun SpeciesDiscoveredScreen(
                 Card {
                     DefaultLayout(
                         modifier = Modifier.padding(defaultPadding),
-                        leftImage = s.imagePan
+                        leftImage = s.imagePan, leftImageCopyright = s.imageCopyright
                     ) {
                         Content(s, count ?: 0, onReturn, onUndo)
                     }

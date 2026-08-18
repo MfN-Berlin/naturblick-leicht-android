@@ -98,7 +98,7 @@ fun FieldbookPortraitScreen(
                     iconTint = signalDarkFun
                 )
                 DefaultLayout(
-                    leftImage = species.imagePan,
+                    leftImage = species.imagePan, leftImageCopyright = species.imageCopyright
                 ) {
                     Content(species, observation, onReturn, onUndo)
                 }

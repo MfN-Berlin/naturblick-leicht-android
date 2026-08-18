@@ -12,6 +12,13 @@ import kotlinx.serialization.Serializable
 import java.util.Locale
 
 @Serializable
+data class Copyright(
+    val license: String,
+    val author: String,
+    val url: String,
+    val authorUrl: String?
+)
+@Serializable
 data class Species(
     val id: Int,
     val name: String,
@@ -31,6 +38,10 @@ data class Species(
     val audioAssetUri: String?,
     val audioAssetName: String?
 ) {
+
+    val imageCopyright: Copyright
+        get() = Copyright(imageLicense, imageAuthor, imageUrl, authorUrl)
+
     constructor(entry: SpeciesEntry, observation: Observation?) : this(
         entry.id,
         entry.name,
@@ -42,10 +53,10 @@ data class Species(
         entry.gender.indefiniteAccusative,
         entry.imageResourceIdSq,
         entry.imageResourceIdPan,
-        "CC BY-SA 3.0",
-        "Sputniktilt",
-        "https://commons.wikimedia.org/wiki/File:Bombus_hypnorum_Zurich_2014_3.jpg",
-        "https://commons.wikimedia.org/wiki/User:Sputniktilt",
+        entry.imageLicense,
+        entry.imageAuthor,
+        entry.imageUrl.toString(),
+        entry.imageAuthorUrl?.toString(),
         observation?.date,
         entry.audioAsset?.uri.toString(),
         entry.audioAsset?.name,
