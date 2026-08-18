@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.speciesList
+import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
@@ -47,13 +48,12 @@ import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-const val speciesListTitle = "Entdecken"
 val summerText = buildString {
     append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.")
 }
 
 val speciesListTts = buildString {
-    appendLine(speciesListTitle)
+    appendLine(speciesListNavTitle)
     appendLine(summerText)
     append("Drücke auf die Tier und Pflanzenbilder für mehr Informationen.")
 }
@@ -147,7 +147,7 @@ fun SpeciesListScreen(
         DefaultHeaderLayout(
             iconId = R.drawable.bird24,
             ttsModel = ttsModel,
-            title = speciesListTitle,
+            title = speciesListNavTitle,
             tts = speciesListTts,
             subtitle = summerText
         )

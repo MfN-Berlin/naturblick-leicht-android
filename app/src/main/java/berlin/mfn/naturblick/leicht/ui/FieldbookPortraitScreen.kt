@@ -25,7 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.data.capitalized
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
@@ -47,6 +49,7 @@ fun dateToText(date: LocalDate): String {
         DateUtils.DAY_IN_MILLIS
     ).toString()
 }
+
 @Composable
 fun FieldbookPortraitScreen(
     fieldbookViewModel: FieldbookViewModel,
@@ -90,7 +93,7 @@ fun FieldbookPortraitScreen(
                         appendLine("Möchtest du zurück zu deinem Natur-Buch? Dann drücke den grünen Knopf.")
                         append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
                     },
-                    title = species.name,
+                    title = fieldbookNavTitle,
                     iconTint = signalDarkFun
                 )
                 DefaultLayout(
@@ -113,7 +116,9 @@ private fun Content(
 ) {
     var isPlaying by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-        Headline(text = "Info")
+        Headline(
+            text = "${species.article.capitalized()} ${species.name}"
+        )
         BodyText(text = species.description)
         AudioButton(isPlaying, species) { playing ->
             isPlaying = playing
@@ -123,7 +128,7 @@ private fun Content(
             BodyText(text = dateToText(it.date.date))
         }
         TwoButtons(
-            "Natur-Buch",
+            fieldbookNavTitle,
             R.drawable.arrow_back_24px,
             onReturn,
             "Doch nicht entdeckt",

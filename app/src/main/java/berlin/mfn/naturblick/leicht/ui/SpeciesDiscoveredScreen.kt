@@ -21,6 +21,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.data.capitalized
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -31,9 +32,14 @@ fun discovered(s: Species): String {
     return "Du hast ${s.indefiniteArticleAccusative} ${s.name} entdeckt."
 }
 
+fun nThDiscovery(n: Int): String {
+    return "Das ist deine $n. Entdeckung."
+}
+
 fun fieldbook(s: Species, count: Int): AnnotatedString {
     return buildAnnotatedString {
-        appendLine("${s.article.replaceFirstChar { it.uppercase() }} ${s.name} ist jetzt in")
+        appendLine(nThDiscovery(count))
+        appendLine("${s.article.capitalized()} ${s.name} ist jetzt in")
         append("deinem Natur-Buch gespeichert.")
     }
 }
@@ -81,10 +87,9 @@ fun SpeciesDiscoveredScreen(
             DefaultHeaderLayout(
                 iconId = R.drawable.star_filled,
                 ttsModel = ttsModel,
-                title = "Das ist deine $count. Entdeckung.",
+                title = "Entdecken",
                 tts = buildString {
                     appendLine(discovered(s))
-                    appendLine("Das ist deine $count. Entdeckung.")
                     appendLine(fieldbook(s, count ?: 0))
                     appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
                     append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")

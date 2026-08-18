@@ -82,8 +82,11 @@ import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
+
+const val fieldbookNavTitle = "Natur-Buch"
+const val speciesListNavTitle = "Entdecken"
+const val startNavTitle = "Start"
 
 @Serializable
 sealed interface NavDest {
@@ -112,7 +115,6 @@ sealed interface NavDest {
     @Serializable
     object FieldBook
 }
-
 
 
 class MainActivity : ComponentActivity() {
@@ -341,11 +343,11 @@ class MainActivity : ComponentActivity() {
                     icon = {
                         Icon(
                             painterResource(R.drawable.home),
-                            contentDescription = "Start",
+                            contentDescription = startNavTitle,
                             modifier = Modifier.size(iconSize)
                         )
                     },
-                    label = { Text("Start", fontSize = navTextSize) },
+                    label = { Text(startNavTitle, fontSize = navTextSize) },
                     selected = currentDestination?.destination?.hierarchy?.any {
                         it.hasRoute(NavDest.Start::class)
                     } ?: false,
@@ -357,11 +359,11 @@ class MainActivity : ComponentActivity() {
                     icon = {
                         Icon(
                             painterResource(R.drawable.discover),
-                            contentDescription = "Entdecken",
+                            contentDescription = speciesListNavTitle,
                             modifier = Modifier.size(iconSize)
                         )
                     },
-                    label = { Text("Entdecken", fontSize = navTextSize) },
+                    label = { Text(speciesListNavTitle, fontSize = navTextSize) },
                     selected = currentDestination?.destination?.hierarchy?.any {
                         it.hasRoute(NavDest.Discover::class)
                     } ?: false,
@@ -384,14 +386,14 @@ class MainActivity : ComponentActivity() {
                         }) {
                             Icon(
                                 painterResource(R.drawable.fieldbook),
-                                contentDescription = "Natur-Buch",
+                                contentDescription = fieldbookNavTitle,
                                 modifier = Modifier.size(iconSize)
                             )
                         }
                     },
                     label = {
                         Text(
-                            "Natur-Buch",
+                            fieldbookNavTitle,
                             textAlign = TextAlign.Center,
                             fontSize = navTextSize,
                             lineHeight = navTextSize
