@@ -9,6 +9,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -99,8 +100,8 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
 fun Counter(viewModel: SpeciesViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically
+    FlowRow(
+        itemVerticalAlignment = Alignment.CenterVertically
     ) {
         repeat(count) {
             Icon(

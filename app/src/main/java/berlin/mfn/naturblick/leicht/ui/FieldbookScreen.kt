@@ -69,11 +69,11 @@ val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
 
 val emptyFieldbookBody = buildAnnotatedString {
     append("Mach dich auf den Weg.\n")
-    append("Fülle")
+    append("Fülle dein")
     withStyle(
         style = SpanStyle(fontWeight = FontWeight.Black)
     ) {
-        append(" dein Natur-Buch ")
+        append(" Natur-Buch ")
     }
     append("mit Tieren und Pflanzen.\n")
     append("Jede")
