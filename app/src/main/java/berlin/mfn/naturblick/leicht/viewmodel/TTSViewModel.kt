@@ -41,6 +41,10 @@ class TTSViewModel(app: Application) : AndroidViewModel(app), TextToSpeech.OnIni
                         available.update { false }
                     }
 
+                    override fun onStop(utteranceId: String?, interrupted: Boolean) {
+                        available.update { true }
+                    }
+
                     override fun onStart(utteranceId: String?) {
                         available.update { false }
                     }
