@@ -82,7 +82,6 @@ dependencies {
     implementation(libs.androidx.datastore)
     implementation(libs.androidx.navigation)
     implementation(libs.kotlinx.datetime)
-    implementation(libs.allegro.tradukisto)
 
 
     ksp(libs.room.compiler)
