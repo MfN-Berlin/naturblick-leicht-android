@@ -82,7 +82,6 @@ import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -112,7 +111,6 @@ sealed interface NavDest {
     @Serializable
     object FieldBook
 }
-
 
 
 class MainActivity : ComponentActivity() {
@@ -161,6 +159,9 @@ class MainActivity : ComponentActivity() {
                         .background(MaterialTheme.colorScheme.background)
                         .padding(contentPadding)
 
+                    navController.addOnDestinationChangedListener { _, _, _ ->
+                        ttsModel.stop()
+                    }
 
                     NavHost(
                         navController = navController,

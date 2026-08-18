@@ -51,6 +51,10 @@ class TTSViewModel(app: Application) : AndroidViewModel(app), TextToSpeech.OnIni
         }
     }
 
+    fun stop() {
+        tts.stop()
+    }
+
     fun speak(text: String) {
         tts.speak(text, QUEUE_ADD, Bundle.EMPTY, "id")
     }
