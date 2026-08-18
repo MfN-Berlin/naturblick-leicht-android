@@ -84,6 +84,7 @@ fun SpeciesDiscoveredScreen(
                 title = "Das ist deine $count. Entdeckung.",
                 tts = buildString {
                     appendLine(discovered(s))
+                    appendLine("Das ist deine $count. Entdeckung.")
                     appendLine(fieldbook(s, count ?: 0))
                     appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
                     append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")

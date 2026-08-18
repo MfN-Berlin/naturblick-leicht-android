@@ -46,7 +46,7 @@ fun PortraitContent(
         verticalArrangement = Arrangement.spacedBy(defaultPadding)
     ) {
         Column {
-            Headline(text = s.name)
+            Headline(text = "Info")
             BodyText(text = s.description)
         }
         Column {
@@ -104,7 +104,7 @@ fun SpeciesPortraitScreen(
                     append("Dann drücke den grünen Knopf.\n")
                     append("Möchtest du andere Tiere oder Pflanzen entdecken? Dann drücke den grauen Knopf.")
                 },
-                title = "Entdecken"
+                title = s.name
             )
             Card {
                 DefaultLayout(
