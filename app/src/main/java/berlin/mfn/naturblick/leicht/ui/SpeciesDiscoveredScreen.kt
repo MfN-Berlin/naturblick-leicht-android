@@ -6,7 +6,9 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -15,6 +17,7 @@ import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
@@ -94,35 +97,39 @@ fun SpeciesDiscoveredScreen(
     val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
     val count by viewModel.obsCount.collectAsState(initial = null)
     species?.let { s ->
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .statusBarsPadding()
-                .padding(horizontal = edgePadding, vertical = defaultPadding),
-            verticalArrangement = Arrangement.spacedBy(defaultPadding)
-        ) {
-            DefaultHeaderLayout(
-                iconId = R.drawable.star_filled,
-                ttsModel = ttsModel,
-                title = "Entdecken",
-                tts = buildString {
-                    appendLine(discovered(s))
-                    appendLine("Das ist deine ${germanCount(count ?: 0)} Entdeckung.")
-                    appendLine(fieldbook(s, count ?: 0))
-                    appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
-                    append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
-                },
-                iconTint = Color.Unspecified
-            )
-            Card {
-                DefaultLayout(
-                    modifier = Modifier.padding(defaultPadding),
-                    leftImage = s.imagePan
-                ) {
-                    Content(s, count ?: 0, onReturn, onUndo)
+
+        Box(contentAlignment = Alignment.Center) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .statusBarsPadding()
+                    .padding(horizontal = edgePadding, vertical = defaultPadding),
+                verticalArrangement = Arrangement.spacedBy(defaultPadding)
+            ) {
+                DefaultHeaderLayout(
+                    iconId = R.drawable.star_filled,
+                    ttsModel = ttsModel,
+                    title = "Entdecken",
+                    tts = buildString {
+                        appendLine(discovered(s))
+                        appendLine("Das ist deine ${germanCount(count ?: 0)} Entdeckung.")
+                        appendLine(fieldbook(s, count ?: 0))
+                        appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
+                        append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
+                    },
+                    iconTint = Color.Unspecified
+                )
+                Card {
+                    DefaultLayout(
+                        modifier = Modifier.padding(defaultPadding),
+                        leftImage = s.imagePan
+                    ) {
+                        Content(s, count ?: 0, onReturn, onUndo)
+                    }
                 }
             }
-
+            Confetti()
         }
     }
 }
