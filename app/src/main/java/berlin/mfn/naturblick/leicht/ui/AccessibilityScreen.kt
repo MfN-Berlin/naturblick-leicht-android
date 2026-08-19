@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withLink
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
@@ -27,11 +26,6 @@ private val accessibilityText = buildAnnotatedString {
     appendLine("Stand: August 2026; Version 1.0.0")
     appendLine("Die App soll möglichst vielen Menschen zugänglich sein – unabhängig von körperlichen oder kognitiven Einschränkungen. Wir sind bemüht, die App barrierefrei zugänglich zu machen. Rechtsgrundlage sind das Behindertengleichstellungsgesetz (BGG) und die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0).\n")
     appendLine("Wenn Sie Barrieren feststellen oder Hinweise geben möchten, freuen wir uns über Ihre Nachricht.\n")
-    append("Die vollständigen Erklärung zur Barrierefreiheit finden Sie ")
-            withLink(LinkAnnotation.Url("https://www.museumfuernaturkunde.berlin/de/erklaerung-zur-barrierefreiheit")) {
-        append("hier")
-    }
-    appendLine(".\n")
 }
 
 @Composable
