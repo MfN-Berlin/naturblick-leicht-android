@@ -68,6 +68,7 @@ import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
 import berlin.mfn.naturblick.leicht.ui.Headline
 import berlin.mfn.naturblick.leicht.ui.IconButton
+import berlin.mfn.naturblick.leicht.ui.PrivacyScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
@@ -196,7 +197,7 @@ class MainActivity : ComponentActivity() {
                                     toAccessibility = { navController.navigate(NavDest.Accessibility) })
                             }
                             composable<NavDest.Privacy> {
-                                Text("todo")
+                                PrivacyScreen(ttsModel, { navController.navigate(NavDest.Start) })
                             }
                             composable<NavDest.Copyright> {
                                 Text("todo")
