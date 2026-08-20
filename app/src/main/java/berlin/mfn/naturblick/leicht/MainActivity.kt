@@ -34,6 +34,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -104,6 +105,9 @@ sealed interface NavDest {
     object Start
 
     @Serializable
+    object Splash
+
+    @Serializable
     object Discover
 
     @Serializable
@@ -114,6 +118,15 @@ sealed interface NavDest {
 
     @Serializable
     object FieldBook
+
+    @Serializable
+    object Privacy
+
+    @Serializable
+    object Copyright
+
+    @Serializable
+    object Accessibility
 }
 
 
@@ -172,6 +185,25 @@ class MainActivity : ComponentActivity() {
                         startDestination = NavDest.Start,
                         modifier = modifier
                     ) {
+                        navigation<NavDest.Start>(startDestination = NavDest.Splash) {
+                            composable<NavDest.Splash> {
+                                Splashscreen(
+                                    ttsModel,
+                                    toEntd = { navController.navigate(NavDest.SpeciesList) },
+                                    toPrivacy = { navController.navigate(NavDest.Privacy) },
+                                    toCopyright = { navController.navigate(NavDest.Copyright) },
+                                    toAccessibility = { navController.navigate(NavDest.Accessibility) })
+                            }
+                            composable<NavDest.Privacy> {
+                                Text("todo")
+                            }
+                            composable<NavDest.Copyright> {
+                                Text("todo")
+                            }
+                            composable<NavDest.Accessibility> {
+                                Text("todo")
+                            }
+                        }
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
                             composable<NavDest.SpeciesList> {
                                 SpeciesListScreen(
@@ -230,11 +262,6 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         }
-                        composable<NavDest.Start> {
-                            Splashscreen(
-                                ttsModel,
-                                toEntd = { navController.navigate(NavDest.SpeciesList) })
-                        }
                         navigation<NavDest.FieldBook>(startDestination = NavDest.FieldBookList) {
                             composable<NavDest.FieldBookList> {
                                 LaunchedEffect(Unit) {
@@ -278,7 +305,13 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Splashscreen(ttsModel: TTSViewModel, toEntd: () -> Unit) {
+    private fun Splashscreen(
+        ttsModel: TTSViewModel,
+        toEntd: () -> Unit,
+        toPrivacy: () -> Unit,
+        toCopyright: () -> Unit,
+        toAccessibility: () -> Unit
+    ) {
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
             Box {
                 Image(
@@ -324,6 +357,29 @@ class MainActivity : ComponentActivity() {
                     onClick = toEntd,
                     colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
                 )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    TextButton(
+                        (toCopyright),
+                        modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+                    ) {
+                        Text("Impressum")
+                    }
+                    TextButton(
+                        toPrivacy,
+                        modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+                    ) {
+                        Text("Datenschutzerklärung")
+                    }
+                    TextButton(
+                        toAccessibility,
+                        modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+                    ) {
+                        Text("Barrierefreiheit")
+                    }
+                }
             }
 
         }
