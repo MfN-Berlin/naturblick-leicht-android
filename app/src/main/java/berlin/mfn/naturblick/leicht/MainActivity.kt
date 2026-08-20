@@ -68,6 +68,7 @@ import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
 import berlin.mfn.naturblick.leicht.ui.Headline
 import berlin.mfn.naturblick.leicht.ui.IconButton
+import berlin.mfn.naturblick.leicht.ui.ImprintScreen
 import berlin.mfn.naturblick.leicht.ui.PrivacyScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
@@ -125,7 +126,7 @@ sealed interface NavDest {
     object Privacy
 
     @Serializable
-    object Copyright
+    object Imprint
 
     @Serializable
     object Accessibility
@@ -193,17 +194,19 @@ class MainActivity : ComponentActivity() {
                                     ttsModel,
                                     toEntd = { navController.navigate(NavDest.SpeciesList) },
                                     toPrivacy = { navController.navigate(NavDest.Privacy) },
-                                    toCopyright = { navController.navigate(NavDest.Copyright) },
+                                    toCopyright = { navController.navigate(NavDest.Imprint) },
                                     toAccessibility = { navController.navigate(NavDest.Accessibility) })
                             }
                             composable<NavDest.Privacy> {
-                                PrivacyScreen(ttsModel, { navController.navigate(NavDest.Start) })
+                                PrivacyScreen(ttsModel) { navController.navigate(NavDest.Start) }
                             }
-                            composable<NavDest.Copyright> {
-                                Text("todo")
+                            composable<NavDest.Imprint> {
+                                ImprintScreen(ttsModel) { navController.navigate(NavDest.Start) }
                             }
                             composable<NavDest.Accessibility> {
-                                AccessibilityScreen(ttsModel, { navController.navigate(NavDest.Start) })
+                                AccessibilityScreen(
+                                    ttsModel
+                                ) { navController.navigate(NavDest.Start) }
                             }
                         }
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
