@@ -62,6 +62,7 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
 import berlin.mfn.naturblick.leicht.ui.BodyText
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
@@ -201,7 +202,7 @@ class MainActivity : ComponentActivity() {
                                 Text("todo")
                             }
                             composable<NavDest.Accessibility> {
-                                Text("todo")
+                                AccessibilityScreen(ttsModel, { navController.navigate(NavDest.Start) })
                             }
                         }
                         navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
