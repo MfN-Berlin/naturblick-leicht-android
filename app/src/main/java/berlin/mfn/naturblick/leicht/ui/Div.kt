@@ -21,5 +21,5 @@ fun Div(headline: String, body: AnnotatedString) {
 
 @Composable
 fun Div(headline: String, body: String) {
-    Div(headline, body)
+    Div(headline, AnnotatedString(body))
 }
