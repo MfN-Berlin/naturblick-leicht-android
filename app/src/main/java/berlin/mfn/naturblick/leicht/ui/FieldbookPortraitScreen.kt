@@ -30,6 +30,7 @@ import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -116,16 +117,15 @@ private fun Content(
 ) {
     var isPlaying by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-        Headline(
-            text = "${species.article.capitalized()} ${species.name}"
-        )
-        BodyText(text = species.description)
+        Div("${species.article.capitalized()} ${species.name}", species.description)
         AudioButton(isPlaying, species) { playing ->
             isPlaying = playing
         }
         observation?.let {
-            Headline(text = "Wann entdeckt?")
-            BodyText(text = dateToText(it.date.date))
+            Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
+                Headline(text = "Wann entdeckt?")
+                BodyText(text = dateToText(it.date.date))
+            }
         }
         TwoButtons(
             fieldbookNavTitle,

@@ -15,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.startNavTitle
@@ -50,8 +49,7 @@ fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(accessibilityText)
             }
         )
-        Headline(accessibility)
-        BodyText(accessibilityText)
+        Div(accessibility, accessibilityText)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,

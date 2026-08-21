@@ -71,8 +71,7 @@ fun PrivacyScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(privacyText)
             }
         )
-        Headline(privacy)
-        BodyText(privacyText)
+        Div(privacy, privacyText)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,

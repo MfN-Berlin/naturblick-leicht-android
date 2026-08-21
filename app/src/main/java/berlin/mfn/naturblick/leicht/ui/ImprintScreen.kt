@@ -23,6 +23,7 @@ import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val impressum = "Impressum"
@@ -91,10 +92,8 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(impressumAdditionalText)
             }
         )
-        Headline(impressum)
-        BodyText(impressumText)
-        Headline(impressumAdditional)
-        BodyText(impressumAdditionalText)
+        Div(impressum, impressumText)
+        Div(impressumAdditional, impressumAdditionalText)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,

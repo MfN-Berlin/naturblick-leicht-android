@@ -27,6 +27,7 @@ import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.capitalized
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import pl.allegro.finance.tradukisto.ValueConverters
@@ -69,7 +70,9 @@ fun Content(
     s: Species, count: Int, onReturn: () -> Unit, onUndo: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-        Column {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(halfPadding)
+        ) {
             Headline(
                 text = nThDiscovery(count)
             )
