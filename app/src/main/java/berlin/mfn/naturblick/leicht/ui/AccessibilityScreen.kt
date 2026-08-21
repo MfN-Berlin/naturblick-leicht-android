@@ -44,7 +44,7 @@ fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         DefaultHeaderLayout(
             iconId = R.drawable.outline_info_24,
             ttsModel = ttsModel,
-            title = accessibility,
+            title = startNavTitle,
             tts = buildString {
                 appendLine(accessibility)
                 appendLine(accessibilityText)

@@ -28,8 +28,24 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 private val privacy = "Datenschutz"
 val privacyText = buildAnnotatedString {
     appendLine("1. Einleitung\n")
-    appendLine("Bei der Nutzung der App werden ausschließlich Daten, die für die Funktion der App notwendig sind, erhoben. Sämtliche Daten werden lokal auf dem Gerät gespeichert.\n")
-    appendLine("2. Kontaktdaten des Datenschutzbeauftragten\n")
+    appendLine("Die App speichert nur wenige Daten.")
+    appendLine("Die Daten werden nur auf Ihrem Gerät gespeichert.")
+    appendLine("\nDie App speichert:\n")
+    appendLine("Welche Entdeckungen du gemacht hast.")
+    appendLine("Wann du die Entdeckungen gemacht hast.")
+    appendLine("\nDie App speichert keine persönlichen Daten von dir.\n");
+
+    appendLine("Die Daten werden nicht an uns geschickt.")
+    appendLine("Die Daten werden nicht an andere Personen oder Firmen weitergegeben.")
+    appendLine("Die App benutzt kein Tracking.");
+
+    appendLine("\nLösche die App und es werden auch alle gespeicherten Daten gelöscht.");
+
+    appendLine("\n2. Wer ist für den Datenschutz verantwortlich\n")
+    appendLine("Museum für Naturkunde Berlin")
+    appendLine("Invalidenstr. 43")
+    appendLine("10115 Berlin\n")
+
     append("Datenschutzbeauftragter des Museums für Naturkunde:\nTel.: +49 30 889140 - 8440\nE-Mail: ")
     withLink(LinkAnnotation.Url("mailto:datenschutz@mfn.berlin")) {
         append("datenschutz@mfn.berlin")
@@ -49,7 +65,7 @@ fun PrivacyScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         DefaultHeaderLayout(
             iconId = R.drawable.outline_info_24,
             ttsModel = ttsModel,
-            title = privacy,
+            title = startNavTitle,
             tts = buildString {
                 appendLine(privacy)
                 appendLine(privacyText)
