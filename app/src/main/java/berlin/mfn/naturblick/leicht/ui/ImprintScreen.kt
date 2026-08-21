@@ -83,7 +83,7 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         DefaultHeaderLayout(
             iconId = R.drawable.outline_info_24,
             ttsModel = ttsModel,
-            title = "Impressum",
+            title = startNavTitle,
             tts = buildString {
                 appendLine(impressum)
                 appendLine(impressumText)
