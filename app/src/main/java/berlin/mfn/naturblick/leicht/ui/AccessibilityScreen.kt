@@ -15,9 +15,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.startNavTitle
@@ -43,19 +45,18 @@ private val accessibilityText = buildAnnotatedString {
     appendLine(
         "Haben Sie Probleme mit der Barrierefreiheit?\n" +
                 "Haben Sie Fragen zur Barrierefreiheit?\n" +
-                "Dann können Sie uns gerne kontaktieren.\n" +
+                "Dann können Sie uns gerne kontaktieren.\n\n" +
                 "Museum für Naturkunde\n" +
                 "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
                 "Invalidenstraße 43\n" +
-                "10115 Berlin, Germany\n" +
-                "+49 (0)30 889140-8591\n" +
-                "naturblick@mfn.berlin\n" +
-                " \n"
+                "10115 Berlin, Germany\n\n" +
+                "+49 (0)30 889140-8591\n"
     )
+    withLink(LinkAnnotation.Url("mailto:naturblick@mfn.berlin")) {
+        appendLine("naturblick@mfn.berlin\n")
+    }
 
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
         appendLine("Schlichtung\n")
     }
     appendLine(
@@ -66,50 +67,49 @@ private val accessibilityText = buildAnnotatedString {
                 "Dann können Sie sich an die Schlichtungsstelle wenden.\n" +
                 "Die Schlichtungsstelle hilft Menschen mit Behinderungen.\n" +
                 "Sie schaut sich Ihren Fall an.\n" +
-                "Sie versucht, gemeinsam mit allen Beteiligten eine gute Lösung zu finden.\n" +
-                " \n"
+                "Sie versucht, gemeinsam mit allen Beteiligten eine gute Lösung zu finden.\n"
     )
 
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
         appendLine("So erreichen Sie die Schlichtungsstelle\n")
     }
-    appendLine(
+    append(
         "Schlichtungsstelle zum Behindertengleichstellungsgesetz\n" +
                 "Beim Beauftragten der Bundesregierung für die Belange von Menschen mit Behinderungen\n" +
                 "Mauerstraße 53\n" +
                 "10117 Berlin\n" +
                 "Telefon: 030 18 527-2805\n" +
                 "Telefax: 030 18 527-2901\n" +
-                "E-Mail: info@schlichtungsstelle-bgg.de\n" +
-                "Internet: www.schlichtungsstelle-bgg.de\n" +
-                " \n"
+                "E-Mail: "
     )
+    withLink(LinkAnnotation.Url("mailto:info@schlichtungsstelle-bgg.de")) {
+        appendLine("info@schlichtungsstelle-bgg.de")
+    }
+
+    append("Internet: ")
+
+    withLink(LinkAnnotation.Url("https://www.schlichtungsstelle-bgg.de")) {
+        appendLine("www.schlichtungsstelle-bgg.de")
+    }
+    appendLine()
 
 
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
         appendLine("Sie möchten Hilfe von der Schlichtungsstelle\n")
     }
     appendLine(
         "Dann können Sie einen Antrag stellen.\n" +
-                "Das geht auf verschiedene Arten:\n" +
-                "Sie füllen ein Formular im Internet aus.\n" +
-                "Sie schicken einen Brief.\n" +
-                "Sie schreiben eine E-Mail.\n" +
-                "Sie gehen persönlich zur Schlichtungsstelle.\n" +
-                "Die Schlichtungsstelle erklärt Ihnen, wie das geht.\n" +
-                " \n"
+                "Das geht auf verschiedene Arten:\n\n" +
+                "• Sie füllen ein Formular im Internet aus.\n" +
+                "• Sie schicken einen Brief.\n" +
+                "• Sie schreiben eine E-Mail.\n" +
+                "• Sie gehen persönlich zur Schlichtungsstelle.\n\n" +
+                "Die Schlichtungsstelle erklärt Ihnen, wie das geht.\n\n"
     )
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
         appendLine("Datum der Erklärung\n")
     }
     appendLine("Die Erklärung wurde am 21.08.2026 erstellt.")
-
 }
 
 
