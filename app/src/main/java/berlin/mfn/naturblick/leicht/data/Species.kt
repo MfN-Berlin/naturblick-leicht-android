@@ -36,11 +36,24 @@ data class Species(
     val authorUrl: String?,
     val observedAt: LocalDateTime?,
     val audioAssetUri: String?,
-    val audioAssetName: String?
+    val audioAssetName: String?,
+    val audioLicense: String?,
+    val audioAuthor: String?,
+    val audioUrl: String?,
+    val audioAuthorUrl: String?
 ) {
 
     val imageCopyright: Copyright
         get() = Copyright(imageLicense, imageAuthor, imageUrl, authorUrl)
+    val audioCopyright: Copyright?
+        get() =
+            audioLicense?.let { license ->
+                audioAuthor?.let { author ->
+                    audioUrl?.let { url ->
+                        Copyright(license, author, url, audioAuthorUrl)
+                    }
+                }
+            }
 
     constructor(entry: SpeciesEntry, observation: Observation?) : this(
         entry.id,
@@ -60,6 +73,10 @@ data class Species(
         observation?.date,
         entry.audioAsset?.uri.toString(),
         entry.audioAsset?.name,
+        entry.audioAsset?.license,
+        entry.audioAsset?.author,
+        entry.audioAsset?.url?.toString(),
+        entry.audioAsset?.authorUrl?.toString(),
     )
 
     val isObserved get() = observedAt != null

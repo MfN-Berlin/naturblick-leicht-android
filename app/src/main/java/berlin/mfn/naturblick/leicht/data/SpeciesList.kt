@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht.data
 
 import android.net.Uri
-import androidx.compose.ui.text.LinkAnnotation
 import berlin.mfn.naturblick.leicht.R
 import androidx.core.net.toUri
 
@@ -17,7 +16,10 @@ data class AudioAsset(
     val author: String,
     val url: Uri,
     val authorUrl: Uri?
-)
+) {
+    val copyright: Copyright get() =
+        Copyright(license, author, url.toString(), authorUrl?.toString())
+}
 enum class Gender(val nominative: String, val accusative: String, val indefiniteNominative: String, val indefiniteAccusative: String) {
     MASCULINE("der", "den", "ein", "einen"),
     FEMININE("die", "die", "eine", "eine"),
