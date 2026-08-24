@@ -13,17 +13,18 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val impressum = "Impressum"
@@ -60,16 +61,19 @@ val impressumAdditionalText = buildAnnotatedString {
     appendLine("Als Diensteanbieter sind wir gemäß § 6 Abs.1 MDStV und § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Diensteanbieter sind jedoch nicht verpflichtet, die von ihnen übermittelten oder gespeicherten fremden Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.\n")
     appendLine("Urheberrecht\n")
     appendLine("Die Betreiber der Seiten sind bemüht, stets die Urheberrechte Anderer zu beachten bzw. auf selbst erstellte sowie lizenzfreie Werke zurückzugreifen.\n")
-    appendLine("Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.\n")
+    append("Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.")
+}
+
+val copyrightAudio = "Urheberrecht Audioaufnahmen"
+val liability = buildAnnotatedString {
     appendLine("Allgemeiner Haftungsausschluss\n")
-    appendLine("Über die weiter oben dargelegten Punkte hinaus gilt für alle Seiten dieses Webauftritts der allgemeine ")
+    append("Über die weiter oben dargelegten Punkte hinaus gilt für alle Seiten dieses Webauftritts der allgemeine ")
     withLink(LinkAnnotation.Url("https://www.disclaimer.de/disclaimer.htm")) {
         append("Haftungsausschluss")
     }
     appendLine(".\n")
-    appendLine("© Museum für Naturkunde Berlin")
+    append("© Museum für Naturkunde Berlin")
 }
-
 
 @Composable
 fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
@@ -90,10 +94,28 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(impressumText)
                 appendLine(impressumAdditional)
                 appendLine(impressumAdditionalText)
+                appendLine(copyrightAudio)
+                for (species in speciesList) {
+                    species.audioAsset?.let {
+                        appendLine("${species.name}: Aufnahme von ${it.author} ${it.license}")
+                    }
+                }
+                appendLine()
+                appendLine(liability)
             }
         )
         Div(impressum, impressumText)
         Div(impressumAdditional, impressumAdditionalText)
+        Column {
+            Text(copyrightAudio)
+            for (species in speciesList) {
+                species.audioAsset?.let {
+                    Text("${species.name}:")
+                    CopyrightText(it.copyright, true, OnBlueLinkStyle)
+                }
+            }
+        }
+        Text(liability)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,

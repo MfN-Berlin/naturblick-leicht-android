@@ -6,12 +6,20 @@
 package berlin.mfn.naturblick.leicht.data
 
 import android.net.Uri
-import androidx.compose.ui.text.LinkAnnotation
 import berlin.mfn.naturblick.leicht.R
 import androidx.core.net.toUri
 
-data class AudioAsset(val uri: Uri, val name: String)
-
+data class AudioAsset(
+    val uri: Uri,
+    val name: String,
+    val license: String,
+    val author: String,
+    val url: Uri,
+    val authorUrl: Uri?
+) {
+    val copyright: Copyright get() =
+        Copyright(license, author, url.toString(), authorUrl?.toString())
+}
 enum class Gender(val nominative: String, val accusative: String, val indefiniteNominative: String, val indefiniteAccusative: String) {
     MASCULINE("der", "den", "ein", "einen"),
     FEMININE("die", "die", "eine", "eine"),
@@ -52,7 +60,13 @@ val speciesList = listOf(
         imageUrl = "".toUri(),
         imageLicense = "",
         imageAuthorUrl = null,
-        audioAsset = AudioAsset(Uri.parse("asset:///0594_Hummel_Fluggeraeusche.mp3"), "Fluggeräusche")),
+        audioAsset = AudioAsset(
+            "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
+            "Fluggeräusche",
+            "CC BY-SA 3.0",
+            "Günter Tembrock",
+            "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
+            null)),
     SpeciesEntry(2, "Libelle", Gender.FEMININE, buildString {
         appendLine("Libellen haben 4 durchsichtige Flügel.")
         appendLine("Sie haben einen langen Körper.")
@@ -176,5 +190,11 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        audioAsset = AudioAsset("asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(), "Gesang"))
+        audioAsset = AudioAsset(
+            "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Frommolt",
+            "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
+            null))
 )
