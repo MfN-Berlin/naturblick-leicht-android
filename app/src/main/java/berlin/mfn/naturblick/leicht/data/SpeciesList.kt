@@ -86,11 +86,11 @@ val speciesList = listOf(
         appendLine("Suche Schmetterlinge auf einer Wiese oder im Garten.")
         append("Sie fliegen bei Sonne.")
     },
-        imageResourceIdSq = R.drawable.schmetterling_sq,
-        imageResourceIdPan = R.drawable.schmetterling_pan,
-        imageAuthor = "",
-        imageUrl = "".toUri(),
-        imageLicense = "",
+        imageResourceIdSq = R.drawable.kl_kohlweissling_sq,
+        imageResourceIdPan = R.drawable.kl_kohlweissling_pan,
+        imageAuthor = "Darkone",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
+        imageLicense = "CC BY-SA 2.5",
         imageAuthorUrl = null),
     SpeciesEntry(4, "Brennnessel", Gender.FEMININE, buildString {
         appendLine("Brennnesseln sind grüne Pflanzen.")
@@ -122,9 +122,9 @@ val speciesList = listOf(
     },
         imageResourceIdSq = R.drawable.klee_sq,
         imageResourceIdPan = R.drawable.klee_pan,
-        imageAuthor = "",
-        imageUrl = "".toUri(),
-        imageLicense = "",
+        imageAuthor = "Algirdas",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
+        imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null),
     SpeciesEntry(6, "Distel", Gender.FEMININE, buildString {
         appendLine("Disteln sind Pflanzen.")
