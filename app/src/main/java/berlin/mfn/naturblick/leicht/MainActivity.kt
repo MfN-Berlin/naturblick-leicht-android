@@ -10,25 +10,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -36,23 +23,16 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -66,24 +46,17 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
-import berlin.mfn.naturblick.leicht.ui.BodyText
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
-import berlin.mfn.naturblick.leicht.ui.Headline
-import berlin.mfn.naturblick.leicht.ui.IconButton
 import berlin.mfn.naturblick.leicht.ui.ImprintScreen
 import berlin.mfn.naturblick.leicht.ui.PrivacyScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
-import berlin.mfn.naturblick.leicht.ui.TTSButton
+import berlin.mfn.naturblick.leicht.ui.SplashScreen
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
-import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconSize
-import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.ui.theme.navTextSize
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
@@ -138,27 +111,6 @@ sealed interface NavDest {
 
 class MainActivity : ComponentActivity() {
 
-    val headline = "Schön, dass du da bist."
-    val body = buildAnnotatedString {
-        withStyle(
-            style = SpanStyle(fontWeight = FontWeight.Black)
-        ) {
-            append("Entdecke ")
-        }
-        append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie im ")
-        withStyle(
-            style = SpanStyle(fontWeight = FontWeight.Black)
-        ) {
-            append("Natur-Buch ")
-        }
-        append("gespeichert.")
-    }
-    val tts = buildString {
-        appendLine(headline)
-        appendLine(body)
-        append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -193,7 +145,7 @@ class MainActivity : ComponentActivity() {
                     ) {
                         navigation<NavDest.Start>(startDestination = NavDest.Splash) {
                             composable<NavDest.Splash> {
-                                Splashscreen(
+                                SplashScreen(
                                     ttsModel,
                                     toEntd = { navController.navigate(NavDest.SpeciesList) },
                                     toPrivacy = { navController.navigate(NavDest.Privacy) },
@@ -309,87 +261,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-        }
-    }
-
-    @Composable
-    private fun Splashscreen(
-        ttsModel: TTSViewModel,
-        toEntd: () -> Unit,
-        toPrivacy: () -> Unit,
-        toCopyright: () -> Unit,
-        toAccessibility: () -> Unit
-    ) {
-        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-            Box {
-                Image(
-                    painter = painterResource(id = R.drawable.splash_img),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Row(
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = edgePadding)
-                        .statusBarsPadding()
-                        .padding(top = defaultPadding)
-                        .align(Alignment.TopCenter)
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_museum_logo),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .height(logoSize)
-                    )
-                    TTSButton(tts, ttsModel)
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .padding(
-                        start = edgePadding,
-                        top = edgePadding,
-                        end = edgePadding,
-                        bottom = halfPadding
-                    ),
-                verticalArrangement = Arrangement.spacedBy(halfPadding)
-
-            ) {
-                Headline(text = headline)
-                BodyText(text = body)
-                IconButton(
-                    "Starte deine Entdeckung",
-                    R.drawable.bird24,
-                    onClick = toEntd,
-                    colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
-                ) {
-                    TextButton(
-                        (toCopyright),
-                        modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-                    ) {
-                        Text("Impressum")
-                    }
-                    TextButton(
-                        toPrivacy,
-                        modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-                    ) {
-                        Text("Datenschutzerklärung")
-                    }
-                    TextButton(
-                        toAccessibility,
-                        modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-                    ) {
-                        Text("Barrierefreiheit")
-                    }
-                }
-            }
-
         }
     }
 
