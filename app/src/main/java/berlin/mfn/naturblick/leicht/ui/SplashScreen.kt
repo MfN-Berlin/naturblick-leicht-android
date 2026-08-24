@@ -5,6 +5,7 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -67,6 +70,7 @@ fun SplashScreen(
     toCopyright: () -> Unit,
     toAccessibility: () -> Unit
 ) {
+    val orientation = LocalConfiguration.current.orientation
     Column(
         modifier = Modifier
             .fillMaxHeight()
@@ -74,9 +78,10 @@ fun SplashScreen(
     ) {
         Box {
             Image(
-                painter = painterResource(id = R.drawable.splash_img),
+                painter = painterResource(id = if (orientation == ORIENTATION_LANDSCAPE) R.drawable.libelle_4_1 else R.drawable.libelle_pan),
                 contentDescription = null,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                contentScale = ContentScale.FillWidth
             )
             Row(
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -113,7 +118,9 @@ fun SplashScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
             )
         }
-        Spacer(modifier = Modifier.height(defaultPadding).weight(1f))
+        Spacer(modifier = Modifier
+            .height(defaultPadding)
+            .weight(1f))
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
