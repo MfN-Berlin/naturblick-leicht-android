@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -64,7 +66,11 @@ fun SplashScreen(
     toCopyright: () -> Unit,
     toAccessibility: () -> Unit
 ) {
-    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+    Column(
+        modifier = Modifier
+            .fillMaxHeight()
+            .verticalScroll(rememberScrollState())
+    ) {
         Box {
             Image(
                 painter = painterResource(id = R.drawable.splash_img),
@@ -89,17 +95,13 @@ fun SplashScreen(
                 TTSButton(tts, ttsModel)
             }
         }
-
+        Spacer(modifier = Modifier.height(defaultPadding))
         Column(
             modifier = Modifier
                 .padding(
-                    start = edgePadding,
-                    top = edgePadding,
-                    end = edgePadding,
-                    bottom = halfPadding
+                    horizontal = edgePadding,
                 ),
             verticalArrangement = Arrangement.spacedBy(halfPadding)
-
         ) {
             Headline(text = headline)
             BodyText(text = body)
@@ -109,30 +111,34 @@ fun SplashScreen(
                 onClick = toEntd,
                 colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
+        }
+        Spacer(modifier = Modifier.height(defaultPadding).weight(1f))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = edgePadding,
+                ),
+            horizontalArrangement = Arrangement.Center
+        ) {
+            TextButton(
+                onClick = (toCopyright),
+                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                TextButton(
-                    onClick = (toCopyright),
-                    modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-                ) {
-                    Text("Impressum")
-                }
-                TextButton(
-                    toPrivacy,
-                    modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-                ) {
-                    Text("Datenschutzerklärung")
-                }
-                TextButton(
-                    toAccessibility,
-                    modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-                ) {
-                    Text("Barrierefreiheit")
-                }
+                Text("Impressum")
+            }
+            TextButton(
+                toPrivacy,
+                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+            ) {
+                Text("Datenschutzerklärung")
+            }
+            TextButton(
+                toAccessibility,
+                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+            ) {
+                Text("Barrierefreiheit")
             }
         }
-
     }
 }
