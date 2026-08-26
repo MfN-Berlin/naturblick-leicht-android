@@ -23,12 +23,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.data.capitalized
+import berlin.mfn.naturblick.leicht.data.SpeciesEntry
+import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import berlin.mfn.naturblick.leicht.util.capitalized
+import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import pl.allegro.finance.tradukisto.ValueConverters
 
@@ -50,7 +51,7 @@ fun germanCount(count: Int): String {
     }
 }
 
-fun discovered(s: Species): String {
+fun discovered(s: SpeciesEntry): String {
     return "Du hast ${s.indefiniteArticleAccusative} ${s.name} entdeckt."
 }
 
@@ -58,7 +59,7 @@ fun nThDiscovery(n: Int): String {
     return "Das ist deine $n. Entdeckung."
 }
 
-fun fieldbook(s: Species, count: Int): AnnotatedString {
+fun fieldbook(s: SpeciesEntry, count: Int): AnnotatedString {
     return buildAnnotatedString {
         appendLine("${s.article.capitalized()} ${s.name} ist jetzt in")
         append("deinem Natur-Buch gespeichert.")
@@ -67,7 +68,7 @@ fun fieldbook(s: Species, count: Int): AnnotatedString {
 
 @Composable
 fun Content(
-    s: Species, count: Int, onReturn: () -> Unit, onUndo: () -> Unit
+    s: SpeciesEntry, count: Int, onReturn: () -> Unit, onUndo: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
         Column(
@@ -92,46 +93,45 @@ fun Content(
 @Composable
 fun SpeciesDiscoveredScreen(
     speciesId: Int,
-    viewModel: SpeciesViewModel,
+    viewModel: FieldbookViewModel,
     ttsModel: TTSViewModel,
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
-    val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
+    val species = speciesList.find { it.id == speciesId }!!
     val count by viewModel.obsCount.collectAsState(initial = null)
-    species?.let { s ->
-        Box(contentAlignment = Alignment.Center) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .statusBarsPadding()
-                    .padding(horizontal = edgePadding, vertical = defaultPadding),
-                verticalArrangement = Arrangement.spacedBy(defaultPadding)
-            ) {
-                DefaultHeaderLayout(
-                    iconId = R.drawable.star_filled,
-                    ttsModel = ttsModel,
-                    title = "Entdecken",
-                    tts = buildString {
-                        appendLine(discovered(s))
-                        appendLine("Das ist deine ${germanCount(count ?: 0)} Entdeckung.")
-                        appendLine(fieldbook(s, count ?: 0))
-                        appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
-                        append("Hast du ${s.articleAccusative} ${s.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
-                    },
-                    iconTint = Color.Unspecified
-                )
-                Card {
-                    DefaultLayout(
-                        modifier = Modifier.padding(defaultPadding),
-                        leftImage = s.imagePan, leftImageCopyright = s.imageCopyright
-                    ) {
-                        Content(s, count ?: 0, onReturn, onUndo)
-                    }
+    Box(contentAlignment = Alignment.Center) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
+                .padding(horizontal = edgePadding, vertical = defaultPadding),
+            verticalArrangement = Arrangement.spacedBy(defaultPadding)
+        ) {
+            DefaultHeaderLayout(
+                iconId = R.drawable.star_filled,
+                ttsModel = ttsModel,
+                title = "Entdecken",
+                tts = buildString {
+                    appendLine(discovered(species))
+                    appendLine("Das ist deine ${germanCount(count ?: 0)} Entdeckung.")
+                    appendLine(fieldbook(species, count ?: 0))
+                    appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
+                    append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
+                },
+                iconTint = Color.Unspecified
+            )
+            Card {
+                DefaultLayout(
+                    modifier = Modifier.padding(defaultPadding),
+                    leftImage = species.imageResourceIdPan,
+                    leftImageCopyright = species.imageCopyright
+                ) {
+                    Content(species, count ?: 0, onReturn, onUndo)
                 }
             }
-            Confetti()
         }
+        Confetti()
     }
 }

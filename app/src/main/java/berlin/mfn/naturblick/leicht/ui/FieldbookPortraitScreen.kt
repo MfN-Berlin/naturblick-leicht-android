@@ -24,16 +24,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.data.capitalized
+import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
+import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
-import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -54,7 +54,6 @@ fun dateToText(date: LocalDate): String {
 @Composable
 fun FieldbookPortraitScreen(
     fieldbookViewModel: FieldbookViewModel,
-    speciesViewModel: SpeciesViewModel,
     ttsModel: TTSViewModel,
     speciesId: Int,
     onReturn: () -> Unit,
@@ -63,45 +62,43 @@ fun FieldbookPortraitScreen(
     val observation by fieldbookViewModel
         .getObservation(speciesId)
         .collectAsState(initial = null)
-    val species by speciesViewModel.getSpecies(speciesId).collectAsState(initial = null)
+    val species = speciesList.find { it.id == speciesId }!!
 
-    species?.let { species ->
-        Surface(
-            color = MaterialTheme.colorScheme.tertiaryContainer,
-            modifier = Modifier.fillMaxHeight()
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        modifier = Modifier.fillMaxHeight()
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
+                .padding(horizontal = edgePadding, vertical = defaultPadding),
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(defaultPadding),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .statusBarsPadding()
-                    .padding(horizontal = edgePadding, vertical = defaultPadding),
+            DefaultHeaderLayout(
+                iconId = R.drawable.star_filled,
+                ttsModel = ttsModel,
+                tts = buildString {
+                    appendLine(species.name)
+                    appendLine(species.description)
+                    if (species.audioAsset != null) {
+                        appendLine("Drücke auf den blauen Knopf und höre dir ${species.articleAccusative} ${species.name} an")
+                    }
+                    observation?.let {
+                        append(whenDiscovered)
+                        appendLine(dateToText(it.date.date))
+                    }
+                    appendLine("Möchtest du zurück zu deinem Natur-Buch? Dann drücke den grünen Knopf.")
+                    append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
+                },
+                title = fieldbookNavTitle,
+                iconTint = signalDarkFun
+            )
+            DefaultLayout(
+                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright
             ) {
-                DefaultHeaderLayout(
-                    iconId = R.drawable.star_filled,
-                    ttsModel = ttsModel,
-                    tts = buildString {
-                        appendLine(species.name)
-                        appendLine(species.description)
-                        if (species.audioAssetName != null) {
-                            appendLine("Drücke auf den blauen Knopf und höre dir ${species.articleAccusative} ${species.name} an")
-                        }
-                        observation?.let {
-                            append(whenDiscovered)
-                            appendLine(dateToText(it.date.date))
-                        }
-                        appendLine("Möchtest du zurück zu deinem Natur-Buch? Dann drücke den grünen Knopf.")
-                        append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
-                    },
-                    title = fieldbookNavTitle,
-                    iconTint = signalDarkFun
-                )
-                DefaultLayout(
-                    leftImage = species.imagePan, leftImageCopyright = species.imageCopyright
-                ) {
-                    Content(species, observation, onReturn, onUndo)
-                }
+                Content(species, observation, onReturn, onUndo)
             }
         }
     }
@@ -110,7 +107,7 @@ fun FieldbookPortraitScreen(
 
 @Composable
 private fun Content(
-    species: Species,
+    species: SpeciesEntry,
     observation: Observation?,
     onReturn: () -> Unit,
     onUndo: () -> Unit

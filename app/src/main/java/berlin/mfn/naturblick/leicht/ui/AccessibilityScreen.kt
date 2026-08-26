@@ -26,12 +26,13 @@ import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 private val accessibility = "Barrierefreiheit"
 private val accessibilityText = buildAnnotatedString {
     appendLine(
-        "Wir wollen die App barrierefrei zugänglich zu machen. \n" +
+        "Wir wollen die App barrierefrei zugänglich machen.\n" +
                 "Rechtsgrundlage sind das Behindertengleichstellungsgesetz (BGG) und die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0).\n" +
                 " \n"
     )
@@ -43,9 +44,9 @@ private val accessibilityText = buildAnnotatedString {
     }
 
     appendLine(
-        "Haben Sie Probleme mit der Barrierefreiheit?\n" +
-                "Haben Sie Fragen zur Barrierefreiheit?\n" +
-                "Dann können Sie uns gerne kontaktieren.\n\n" +
+        "Hast du Probleme mit der Barrierefreiheit?\n" +
+                "Hast du Fragen zur Barrierefreiheit?\n" +
+                "Dann kannst du uns gerne kontaktieren.\n\n" +
                 "Museum für Naturkunde\n" +
                 "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
                 "Invalidenstraße 43\n" +
@@ -60,18 +61,22 @@ private val accessibilityText = buildAnnotatedString {
         appendLine("Schlichtung\n")
     }
     appendLine(
-        "Wir möchten Ihre Fragen gut beantworten.\n" +
-                "Wir antworten normalerweise innerhalb von 3 Wochen.\n" +
-                "Sie haben keine Antwort bekommen?\n" +
-                "Oder Sie sind mit unserer Antwort nicht zufrieden?\n" +
-                "Dann können Sie sich an die Schlichtungsstelle wenden.\n" +
+        "Wir möchten deine Fragen gut beantworten.\n" +
+                "Wir antworten normalerweise innerhalb von 3 Wochen."
+    )
+    appendLineWithBold("Du hast", "keine", "Antwort bekommen?")
+    appendLineWithBold(
+        "Oder du bist mit unserer Antwort", "nicht", "zufrieden?"
+    )
+    appendLine(
+        "Dann kannst du dich an die Schlichtungsstelle wenden.\n" +
                 "Die Schlichtungsstelle hilft Menschen mit Behinderungen.\n" +
-                "Sie schaut sich Ihren Fall an.\n" +
+                "Sie schaut sich deinen Fall an.\n" +
                 "Sie versucht, gemeinsam mit allen Beteiligten eine gute Lösung zu finden.\n"
     )
 
     withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
-        appendLine("So erreichen Sie die Schlichtungsstelle\n")
+        appendLine("So erreichst du die Schlichtungsstelle\n")
     }
     append(
         "Schlichtungsstelle zum Behindertengleichstellungsgesetz\n" +
@@ -95,16 +100,16 @@ private val accessibilityText = buildAnnotatedString {
 
 
     withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
-        appendLine("Sie möchten Hilfe von der Schlichtungsstelle\n")
+        appendLine("Du möchtest Hilfe von der Schlichtungsstelle\n")
     }
     appendLine(
-        "Dann können Sie einen Antrag stellen.\n" +
+        "Dann kannst du einen Antrag stellen.\n" +
                 "Das geht auf verschiedene Arten:\n\n" +
-                "• Sie füllen ein Formular im Internet aus.\n" +
-                "• Sie schicken einen Brief.\n" +
-                "• Sie schreiben eine E-Mail.\n" +
-                "• Sie gehen persönlich zur Schlichtungsstelle.\n\n" +
-                "Die Schlichtungsstelle erklärt Ihnen, wie das geht.\n\n"
+                "• Du füllst ein Formular im Internet aus.\n" +
+                "• Du schickst einen Brief.\n" +
+                "• Du schreibst eine E-Mail.\n" +
+                "• Du gehst persönlich zur Schlichtungsstelle.\n\n" +
+                "Die Schlichtungsstelle erklärt dir, wie das geht.\n\n"
     )
     withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
         appendLine("Datum der Erklärung\n")

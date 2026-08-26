@@ -22,13 +22,13 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.ui.theme.gray
 
 @Composable
-fun AudioButton(isPlaying: Boolean, s: Species, setIsPlaying: (Boolean) -> Unit) {
+fun AudioButton(isPlaying: Boolean, s: SpeciesEntry, setIsPlaying: (Boolean) -> Unit) {
     val context = LocalContext.current
-    s.audioAssetName?.let { name ->
+    s.audioAsset?.let { asset ->
         ToggleButton(
             checked = isPlaying,
             contentPadding = ButtonDefaults.MediumContentPadding,
@@ -48,28 +48,26 @@ fun AudioButton(isPlaying: Boolean, s: Species, setIsPlaying: (Boolean) -> Unit)
                 modifier = Modifier.size(ButtonDefaults.MediumIconSize)
             )
             Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-            ButtonText(if (isPlaying) "Stoppen" else "$name anhören" )
+            ButtonText(if (isPlaying) "Stoppen" else "${asset.name} anhören")
         }
-        s.audioAssetUri?.let { uri ->
-            DisposableEffect(isPlaying, s.id) {
-                var player: Player? = null
-                if (isPlaying) {
-                    player = ExoPlayer.Builder(context).build()
-                    player.setMediaItem(MediaItem.Builder().setUri(uri).build())
-                    player.prepare()
-                    player.addListener(object : Player.Listener {
-                        override fun onIsPlayingChanged(isPlaying: Boolean) {
-                            if(!isPlaying)
-                                setIsPlaying(false)
-                        }
-                    })
-                    player.playWhenReady = true
-                }
-                onDispose {
-                    if (player != null) {
-                        player.stop()
-                        player.release()
+        DisposableEffect(isPlaying, s.id) {
+            var player: Player? = null
+            if (isPlaying) {
+                player = ExoPlayer.Builder(context).build()
+                player.setMediaItem(MediaItem.Builder().setUri(asset.uri).build())
+                player.prepare()
+                player.addListener(object : Player.Listener {
+                    override fun onIsPlayingChanged(isPlaying: Boolean) {
+                        if (!isPlaying)
+                            setIsPlaying(false)
                     }
+                })
+                player.playWhenReady = true
+            }
+            onDispose {
+                if (player != null) {
+                    player.stop()
+                    player.release()
                 }
             }
         }
