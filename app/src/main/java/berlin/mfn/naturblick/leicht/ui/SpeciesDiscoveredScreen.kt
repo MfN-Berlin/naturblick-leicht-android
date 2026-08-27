@@ -22,11 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
-import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.speciesList
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -133,7 +133,8 @@ fun SpeciesDiscoveredScreen(
                 DefaultLayout(
                     modifier = Modifier.padding(layoutConfig.defaultPadding),
                     leftImage = species.imageResourceIdPan,
-                    leftImageCopyright = species.imageCopyright
+                    leftImageCopyright = species.imageCopyright,
+                    ttsModel = ttsModel
                 ) {
                     Content(species, count ?: 0, layoutConfig, onReturn, onUndo)
                 }

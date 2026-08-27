@@ -99,7 +99,7 @@ fun FieldbookPortraitScreen(
                 iconTint = signalDarkFun
             )
             DefaultLayout(
-                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright
+                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright, ttsModel = ttsModel
             ) {
                 Content(species, observation, layoutConfig, onReturn, onUndo)
             }

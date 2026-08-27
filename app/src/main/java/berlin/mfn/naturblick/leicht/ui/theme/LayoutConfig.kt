@@ -14,19 +14,19 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePadding: Dp, val iconSize: Dp, val navTextSize: TextUnit) {
+data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePadding: Dp, val iconSize: Dp, val navTextSize: TextUnit, val moveSensitivity: Float) {
     val doublePadding = defaultPadding * 2
     val halfPadding = defaultPadding / 2
     val fieldbookAvatar = defaultPadding * 4
 
     companion object {
-        val smallDevicesLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp)
-        val mediumDevicesLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp)
-        val bigDevicesLayoutConfig = LayoutConfig(4, 32.dp, 48.dp, 48.dp, 24.sp)
+        val smallDevicesLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp, 2f)
+        val mediumDevicesLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp, 3f)
+        val bigDevicesLayoutConfig = LayoutConfig(4, 32.dp, 48.dp, 48.dp, 24.sp, 3f)
 
-        val smallDevicesPortraitLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp)
-        val mediumDevicesPortraitLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp)
-        val bigDevicesPortraitLayoutConfig = LayoutConfig(3, 32.dp, 48.dp, 48.dp, 24.sp)
+        val smallDevicesPortraitLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp, 2f)
+        val mediumDevicesPortraitLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp, 3f)
+        val bigDevicesPortraitLayoutConfig = LayoutConfig(3, 32.dp, 48.dp, 48.dp, 24.sp, 3f)
 
 
         fun create(windowSizeClass: WindowSizeClass, orientation: Int): LayoutConfig {

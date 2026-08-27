@@ -23,12 +23,14 @@ fun IconButton(
     text: String,
     resourceId: Int,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     colors: ButtonColors = ButtonDefaults.buttonColors()
 ) {
     Button(
         contentPadding = ButtonDefaults.MediumContentPadding,
         colors = colors,
-        onClick = onClick
+        onClick = onClick,
+        modifier = modifier
     ) {
         Icon(
             painter = painterResource(resourceId),
