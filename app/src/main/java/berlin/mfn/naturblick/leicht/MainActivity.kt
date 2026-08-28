@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -119,7 +120,7 @@ data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePaddin
 }
 
 val smallDevicesLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp)
-val mediumDevicesLayoutConfig = LayoutConfig(3, 16.dp, 24.dp, 36.dp, 18.sp)
+val mediumDevicesLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp)
 val bigDevicesLayoutConfig = LayoutConfig(4, 32.dp, 48.dp, 48.dp, 24.sp)
 val LocalLayoutConfig = compositionLocalOf { bigDevicesLayoutConfig }
 
@@ -143,6 +144,7 @@ class MainActivity : ComponentActivity() {
                 WindowWidthSizeClass.Expanded -> bigDevicesLayoutConfig
                 else -> smallDevicesLayoutConfig
             }
+            Log.e("foo", "using columns     ${layoutConfig.columns}")
 
             CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
                 NaturblickTheme {
