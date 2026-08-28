@@ -11,16 +11,25 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import berlin.mfn.naturblick.leicht.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.gray
 
 @Composable
-fun TwoButtons(text1: String, icon1: Int, onClick1: () -> Unit, text2: String, icon2: Int, onClick2: () -> Unit) {
+fun TwoButtons(
+    text1: String,
+    icon1: Int,
+    onClick1: () -> Unit,
+    text2: String,
+    icon2: Int,
+    onClick2: () -> Unit
+) {
+    val layoutConfig = LocalLayoutConfig.current
     FlowRow(
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(defaultPadding),
-        modifier = Modifier.fillMaxWidth()) {
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
+        modifier = Modifier.fillMaxWidth()
+    ) {
         IconButton(
             text = text1,
             resourceId = icon1,

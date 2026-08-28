@@ -21,11 +21,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import berlin.mfn.naturblick.leicht.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -120,13 +119,14 @@ private val accessibilityText = buildAnnotatedString {
 
 @Composable
 fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
+    val layoutConfig = LocalLayoutConfig.current
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
-            .padding(horizontal = edgePadding, vertical = defaultPadding),
-        verticalArrangement = Arrangement.spacedBy(defaultPadding)
+            .padding(horizontal = layoutConfig.edgePadding, vertical = layoutConfig.defaultPadding),
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
             iconId = R.drawable.outline_info_24,
@@ -137,7 +137,7 @@ fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(accessibilityText)
             }
         )
-        Div(accessibility, accessibilityText)
+        Div(accessibility, accessibilityText, layoutConfig)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,

@@ -19,8 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.ui.theme.iconSize
+import berlin.mfn.naturblick.leicht.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -33,14 +32,15 @@ fun DefaultHeaderLayout(
     subtitle: String? = null,
     iconTint: Color = white
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
+    val layoutConfig = LocalLayoutConfig.current
+    Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
         FlowRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.Bottom,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(halfPadding),
+                horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -49,7 +49,7 @@ fun DefaultHeaderLayout(
                     ),
                     contentDescription = null,
                     tint = iconTint,
-                    modifier = Modifier.size(iconSize)
+                    modifier = Modifier.size(layoutConfig.iconSize)
                 )
                 Headline(text = title, modifier = Modifier.semantics {
                     hideFromAccessibility()
