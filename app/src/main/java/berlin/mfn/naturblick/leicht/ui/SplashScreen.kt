@@ -139,13 +139,13 @@ fun SplashScreen(
                 toPrivacy,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Datenschutzerklärung")
+                Text("Datenschutz-Erklärung")
             }
             TextButton(
                 toAccessibility,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Barrierefreiheit")
+                Text("Barriere-Freiheit")
             }
         }
     }

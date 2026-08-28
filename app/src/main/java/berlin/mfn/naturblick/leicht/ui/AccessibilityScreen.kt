@@ -29,7 +29,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private val accessibility = "Barrierefreiheit"
+private val accessibility = "Barriere-Freiheit"
 private val accessibilityText = buildAnnotatedString {
     appendLine(
         "Wir wollen die App barrierefrei zugänglich machen.\n" +
@@ -44,8 +44,8 @@ private val accessibilityText = buildAnnotatedString {
     }
 
     appendLine(
-        "Hast du Probleme mit der Barrierefreiheit?\n" +
-                "Hast du Fragen zur Barrierefreiheit?\n" +
+        "Hast du Probleme mit der Barriere-Freiheit?\n" +
+                "Hast du Fragen zur Barriere-Freiheit?\n" +
                 "Dann kannst du uns gerne kontaktieren.\n\n" +
                 "Museum für Naturkunde\n" +
                 "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
