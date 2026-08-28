@@ -41,6 +41,7 @@ import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.black
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.white
@@ -108,7 +109,8 @@ fun Counter(viewModel: FieldbookViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
     FlowRow(
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
     ) {
         repeat(count) {
             Icon(

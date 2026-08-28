@@ -10,8 +10,7 @@ import androidx.compose.ui.unit.sp
 
 val iconRowPadding = 4.dp
 
+val flowRowVerticalPadding = 8.dp
+
 val buttonTextSize = 24.sp
-//val iconSize = 48.dp
-//
-//val navTextSize = 24.sp
 val logoSize = 100.dp

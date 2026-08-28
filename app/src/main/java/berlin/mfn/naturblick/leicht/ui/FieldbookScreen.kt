@@ -54,6 +54,7 @@ import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
@@ -223,7 +224,8 @@ fun FieldbookScreen(
                                 .fillMaxWidth()
                                 .semantics(mergeDescendants = true) {},
                             horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
-                            itemVerticalAlignment = Alignment.CenterVertically
+                            itemVerticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
                         ) {
                             HeadlineSmall(youAlready)
                             StarWithCount(observations.size)

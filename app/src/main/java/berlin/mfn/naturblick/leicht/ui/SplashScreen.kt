@@ -36,6 +36,7 @@ import androidx.compose.ui.text.withStyle
 import berlin.mfn.naturblick.leicht.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -82,7 +83,7 @@ fun SplashScreen(
                 modifier = Modifier.fillMaxWidth(),
                 contentScale = ContentScale.FillWidth
             )
-            Row(
+            FlowRow(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -111,7 +112,7 @@ fun SplashScreen(
             Headline(text = headline)
             BodyText(text = body)
             IconButton(
-                "Starte deine Entdeckung",
+                "Starte deine Ent\u200Bdeckung",
                 R.drawable.bird24,
                 onClick = toEntd,
                 colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
@@ -140,13 +141,13 @@ fun SplashScreen(
                 toPrivacy,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Datenschutz-Erklärung")
+                Text("Datenschutz-\u200BErklärung")
             }
             TextButton(
                 toAccessibility,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Barriere-Freiheit")
+                Text("Barriere-\u200BFreiheit")
             }
         }
     }
