@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -123,7 +124,8 @@ class MainActivity : ComponentActivity() {
             val ttsModel: TTSViewModel by viewModels()
 
             val windowSizeClass = calculateWindowSizeClass(this)
-            val layoutConfig = LayoutConfig.fromWindowSizeClass(windowSizeClass)
+            val orientation = LocalConfiguration.current.orientation
+            val layoutConfig = LayoutConfig.create(windowSizeClass, orientation)
 
             CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
                 NaturblickTheme {

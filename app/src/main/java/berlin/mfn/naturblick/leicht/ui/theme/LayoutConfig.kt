@@ -5,6 +5,7 @@
 
 package berlin.mfn.naturblick.leicht.ui.theme
 
+import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.material3.windowsizeclass.WindowSizeClass
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.compositionLocalOf
@@ -23,12 +24,22 @@ data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePaddin
         val mediumDevicesLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp)
         val bigDevicesLayoutConfig = LayoutConfig(4, 32.dp, 48.dp, 48.dp, 24.sp)
 
-        fun fromWindowSizeClass(windowSizeClass: WindowSizeClass): LayoutConfig {
-            return when (windowSizeClass.widthSizeClass) {
+        val smallDevicesPortraitLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp)
+        val mediumDevicesPortraitLayoutConfig = LayoutConfig(2, 24.dp, 30.dp, 40.dp, 20.sp)
+        val bigDevicesPortraitLayoutConfig = LayoutConfig(3, 32.dp, 48.dp, 48.dp, 24.sp)
+
+
+        fun create(windowSizeClass: WindowSizeClass, orientation: Int): LayoutConfig {
+            return if(orientation == ORIENTATION_LANDSCAPE) when (windowSizeClass.widthSizeClass) {
                 WindowWidthSizeClass.Compact -> smallDevicesLayoutConfig
                 WindowWidthSizeClass.Medium -> mediumDevicesLayoutConfig
                 WindowWidthSizeClass.Expanded -> bigDevicesLayoutConfig
                 else -> smallDevicesLayoutConfig
+            } else when (windowSizeClass.widthSizeClass) {
+                WindowWidthSizeClass.Compact -> smallDevicesPortraitLayoutConfig
+                WindowWidthSizeClass.Medium -> mediumDevicesPortraitLayoutConfig
+                WindowWidthSizeClass.Expanded -> bigDevicesPortraitLayoutConfig
+                else -> smallDevicesPortraitLayoutConfig
             }
         }
     }
