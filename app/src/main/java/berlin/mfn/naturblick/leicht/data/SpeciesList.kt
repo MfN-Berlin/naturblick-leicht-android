@@ -94,7 +94,7 @@ val speciesList = listOf(
         imageAuthorUrl = null,
         audioAsset = AudioAsset(
             "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
-            "Flug-\u200BGeräusche",
+            "Flug-Geräusche",
             "CC BY-SA 3.0",
             "Günter Tembrock",
             "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),

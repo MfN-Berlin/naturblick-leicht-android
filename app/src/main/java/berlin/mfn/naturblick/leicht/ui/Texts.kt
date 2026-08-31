@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 
@@ -65,5 +67,6 @@ fun BodyText(
 
 @Composable
 fun ButtonText(text: String, modifier: Modifier = Modifier) {
-    Text(text = text, fontSize = buttonTextSize, lineHeight = buttonTextSize, modifier = modifier)
+    Text(text = text, fontSize = buttonTextSize, lineHeight = buttonTextSize, style = MaterialTheme.typography.bodyMedium.copy(
+        lineBreak = LineBreak.Heading), modifier = modifier)
 }
