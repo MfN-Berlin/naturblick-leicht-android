@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
-import android.text.BoringLayout
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,8 +47,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Species
+import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
@@ -90,13 +90,15 @@ fun animalsAndPlants(count: Int): String {
     return if (count == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt."
 }
 
-fun observation(species: Species, count: Int, isTts: Boolean = false): String {
+fun observation(species: SpeciesEntry, count: Int, isTts: Boolean = false): String {
     return buildString {
-        appendLine(if (isTts) {
-            "Deine ${germanCount(count)} Entdeckung"
-        } else {
-            "Deine $count. Entdeckung."
-        })
+        appendLine(
+            if (isTts) {
+                "Deine ${germanCount(count)} Entdeckung"
+            } else {
+                "Deine $count. Entdeckung."
+            }
+        )
         append(
             species.indefiniteArticle.replaceFirstChar {
                 if (it.isLowerCase()) it.titlecase(
@@ -161,7 +163,6 @@ fun StarWithCount(count: Int) {
 @Composable
 fun FieldbookScreen(
     viewModel: FieldbookViewModel,
-    species: List<Species>,
     ttsModel: TTSViewModel,
     onNavigateToFieldbookPortrait: (Observation) -> Unit,
     onNavigateToSpeciesList: () -> Unit
@@ -185,7 +186,7 @@ fun FieldbookScreen(
                     append(observations.size)
                     appendLine(animalsAndPlants(observations.size))
                     observations.forEachIndexed { count, obs ->
-                        species.find { species -> species.id == obs.speciesId }
+                        speciesList.find { species -> species.id == obs.speciesId }
                             ?.let { species ->
                                 appendLine(observation(species, observations.size - count, true))
                             }
@@ -213,7 +214,9 @@ fun FieldbookScreen(
                         modifier = Modifier.padding(defaultPadding)
                     ) {
                         FlowRow(
-                            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .semantics(mergeDescendants = true) {},
                             horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
                             itemVerticalAlignment = Alignment.CenterVertically
                         ) {
@@ -232,7 +235,7 @@ fun FieldbookScreen(
                                         onNavigateToFieldbookPortrait(obs)
                                     })
                                 ) {
-                                    species.find { species -> species.id == obs.speciesId }
+                                    speciesList.find { species -> species.id == obs.speciesId }
                                         ?.let { species ->
                                             Row(
                                                 horizontalArrangement = Arrangement.spacedBy(
@@ -243,7 +246,7 @@ fun FieldbookScreen(
                                                     .padding(defaultPadding)
                                             ) {
                                                 Image(
-                                                    painterResource(species.imageSq),
+                                                    painterResource(species.imageResourceIdSq),
                                                     contentDescription = null,
                                                     contentScale = ContentScale.Crop,
                                                     modifier = Modifier

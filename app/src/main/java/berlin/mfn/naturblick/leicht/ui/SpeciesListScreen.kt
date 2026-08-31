@@ -37,7 +37,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Species
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.black
@@ -47,7 +46,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.white
-import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val summerText = buildString {
@@ -61,15 +60,22 @@ val speciesListTts = buildString {
 }
 
 @Composable
-fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
+fun SpeciesCard(
+    speciesId: Int,
+    light: Boolean = false,
+    isObserved: Boolean,
+    onClick: (Int) -> Unit
+) {
+    val species = speciesList.find { it.id == speciesId }!!
     Column(
         verticalArrangement = Arrangement.spacedBy(halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .clickable(!s.isObserved, onClick = onClick)) {
-        if (!s.isObserved) {
+            .clickable(!isObserved, onClick = { onClick(speciesId) })
+    ) {
+        if (!isObserved) {
             Image(
-                painterResource(s.imageSq),
+                painterResource(species.imageResourceIdSq),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -87,18 +93,19 @@ fun SpeciesCard(s: Species, light: Boolean = false, onClick: () -> Unit) {
             )
         }
         Text(
-            s.name,
-            color = if (light) black else if (s.isObserved) signalDarkFun else white,
+            species.name,
+            color = if (light) black else if (isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
-            contentDescription = if(s.isObserved) "${s.name}, entdeckt" else s.name
-        }
+                contentDescription =
+                    if (isObserved) "${species.name}, entdeckt" else species.name
+            }
         )
     }
 }
 
 @Composable
-fun Counter(viewModel: SpeciesViewModel) {
+fun Counter(viewModel: FieldbookViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
     FlowRow(
@@ -132,12 +139,12 @@ fun Counter(viewModel: SpeciesViewModel) {
 
 @Composable
 fun SpeciesListScreen(
-    species: List<Species>,
     ttsModel: TTSViewModel,
-    viewModel: SpeciesViewModel,
-    onNavigateToSpeciesPortrait: (Species) -> Unit
+    viewModel: FieldbookViewModel,
+    onNavigateToSpeciesPortrait: (Int) -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
+    val observations by viewModel.observations.collectAsState(emptyList())
 
     Column(
         modifier = Modifier
@@ -158,15 +165,14 @@ fun SpeciesListScreen(
         GridLayout(
             orientation = orientation,
             modifier = Modifier.padding(defaultPadding),
-            items = species.map { s ->
+            items = speciesList.map { s ->
                 {
-                    SpeciesCard(s, onClick = {
-                        onNavigateToSpeciesPortrait(s)
-                    })
+                    SpeciesCard(
+                        s.id,
+                        isObserved = observations.find { it.speciesId == s.id } != null,
+                        onClick = onNavigateToSpeciesPortrait)
                 }
             }
         )
     }
-
-
 }

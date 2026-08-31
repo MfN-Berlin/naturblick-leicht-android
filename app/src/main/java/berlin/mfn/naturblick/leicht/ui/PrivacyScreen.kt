@@ -23,21 +23,25 @@ import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
+import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 private val privacy = "Datenschutz"
+
+
+
 val privacyText = buildAnnotatedString {
     appendLine("1. Einleitung\n")
     appendLine("Die App speichert nur wenige Daten.")
-    appendLine("Die Daten werden nur auf Ihrem Gerät gespeichert.")
+    appendLine("Die Daten werden nur auf deinem Gerät gespeichert.")
     appendLine("\nDie App speichert:\n")
-    appendLine("Welche Entdeckungen sie gemacht haben.")
-    appendLine("Wann sie die Entdeckungen gemacht haben.")
-    appendLine("\nDie App speichert keine persönlichen Daten von ihnen.\n");
+    appendLine("Welche Entdeckungen du gemacht hast.")
+    appendLine("Wann du die Entdeckungen gemacht haben.")
+    appendLineWithBold("\nDie App speichert", "keine", "persönlichen Daten von dir.\n");
 
-    appendLine("Die Daten werden nicht an uns geschickt.")
-    appendLine("Die Daten werden nicht an andere Personen oder Firmen weitergegeben.")
-    appendLine("Die App benutzt kein Tracking.");
+    appendLineWithBold("Die Daten werden", "nicht", "an uns geschickt.")
+    appendLineWithBold("Die Daten werden", "nicht", "an andere Personen oder Firmen weitergegeben.")
+    appendLineWithBold("Die App benutzt","kein", "Tracking.");
 
     appendLine("\nLösche die App und es werden auch alle gespeicherten Daten gelöscht.");
 

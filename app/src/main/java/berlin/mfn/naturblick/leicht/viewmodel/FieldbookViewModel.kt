@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -21,4 +22,6 @@ class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
     val observations = fieldbook.getObservations()
 
     val numNewItems = fieldbook.getNumNewItems()
+
+    val obsCount: Flow<Int> = observations.map { it.size }
 }

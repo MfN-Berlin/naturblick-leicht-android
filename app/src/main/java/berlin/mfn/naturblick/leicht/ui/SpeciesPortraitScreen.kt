@@ -15,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,12 +22,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Species
-import berlin.mfn.naturblick.leicht.data.capitalized
+import berlin.mfn.naturblick.leicht.data.SpeciesEntry
+import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
-import berlin.mfn.naturblick.leicht.viewmodel.SpeciesViewModel
+import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 
@@ -41,7 +40,7 @@ fun didYouDiscover(articleAccusative: String, name: String): String {
 
 @Composable
 fun PortraitContent(
-    s: Species, onSpeciesDiscovered: (Species) -> Unit, back: () -> Unit
+    s: SpeciesEntry, onSpeciesDiscovered: (Int) -> Unit, back: () -> Unit
 ) {
     var isPlaying by remember { mutableStateOf(false) }
     Column(
@@ -72,7 +71,7 @@ fun PortraitContent(
         TwoButtons(
             "Ja, entdeckt.",
             R.drawable.smile,
-            { onSpeciesDiscovered(s) },
+            { onSpeciesDiscovered(s.id) },
             "Nein, noch nicht.",
             R.drawable.cross,
             back
@@ -84,43 +83,40 @@ fun PortraitContent(
 @Composable
 fun SpeciesPortraitScreen(
     speciesId: Int,
-    viewModel: SpeciesViewModel,
     ttsModel: TTSViewModel,
-    onSpeciesDiscovered: (Species) -> Unit,
+    onSpeciesDiscovered: (Int) -> Unit,
     onBack: () -> Unit
 ) {
-    val species by viewModel.getSpecies(speciesId).collectAsState(initial = null)
-    species?.let { s ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(defaultPadding),
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .statusBarsPadding()
-                .padding(horizontal = edgePadding, vertical = defaultPadding)
-                .fillMaxSize()
-        ) {
-            DefaultHeaderLayout(
-                iconId = R.drawable.bird24, ttsModel = ttsModel, tts = buildString {
-                    appendLine("${s.article} ${s.name}" )
-                    appendLine(s.description)
-                    appendLine(tip)
-                    appendLine(s.tip)
-                    if (s.audioAssetName != null) {
-                        appendLine("Drücke auf den blauen Knopf und höre dir ${s.articleAccusative} ${s.name} an")
-                    }
-                    appendLine(didYouDiscover(s.articleAccusative, s.name))
-                    append("Dann drücke den grünen Knopf.\n")
-                    append("Möchtest du andere Tiere oder Pflanzen entdecken? Dann drücke den grauen Knopf.")
-                },
-                title = "Entdecken"
-            )
-            Card {
-                DefaultLayout(
-                    modifier = Modifier.padding(defaultPadding),
-                    leftImage = s.imagePan, leftImageCopyright = s.imageCopyright
-                ) {
-                    PortraitContent(s, onSpeciesDiscovered, onBack)
+    val species = speciesList.find { it.id == speciesId }!!
+    Column(
+        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .statusBarsPadding()
+            .padding(horizontal = edgePadding, vertical = defaultPadding)
+            .fillMaxSize()
+    ) {
+        DefaultHeaderLayout(
+            iconId = R.drawable.bird24, ttsModel = ttsModel, tts = buildString {
+                appendLine("${species.article} ${species.name}")
+                appendLine(species.description)
+                appendLine(tip)
+                appendLine(species.tip)
+                if (species.audioAsset != null) {
+                    appendLine("Drücke auf den blauen Knopf und höre dir ${species.articleAccusative} ${species.name} an")
                 }
+                appendLine(didYouDiscover(species.articleAccusative, species.name))
+                append("Dann drücke den grünen Knopf.\n")
+                append("Möchtest du andere Tiere oder Pflanzen entdecken? Dann drücke den grauen Knopf.")
+            },
+            title = "Entdecken"
+        )
+        Card {
+            DefaultLayout(
+                modifier = Modifier.padding(defaultPadding),
+                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright
+            ) {
+                PortraitContent(species, onSpeciesDiscovered, onBack)
             }
         }
     }
