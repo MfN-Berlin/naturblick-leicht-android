@@ -36,7 +36,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import berlin.mfn.naturblick.leicht.LocalLayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle

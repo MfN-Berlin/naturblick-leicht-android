@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -25,13 +24,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
-import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -39,10 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -63,6 +57,8 @@ import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.SplashScreen
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -113,17 +109,6 @@ sealed interface NavDest {
     object Accessibility
 }
 
-data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePadding: Dp, val iconSize: Dp, val navTextSize: TextUnit) {
-    val doublePadding = defaultPadding * 2
-    val halfPadding = defaultPadding / 2
-    val fieldbookAvatar = defaultPadding * 4
-}
-
-val smallDevicesLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp)
-val mediumDevicesLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp)
-val bigDevicesLayoutConfig = LayoutConfig(4, 32.dp, 48.dp, 48.dp, 24.sp)
-val LocalLayoutConfig = compositionLocalOf { bigDevicesLayoutConfig }
-
 class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -138,13 +123,7 @@ class MainActivity : ComponentActivity() {
             val ttsModel: TTSViewModel by viewModels()
 
             val windowSizeClass = calculateWindowSizeClass(this)
-            val layoutConfig = when (windowSizeClass.widthSizeClass) {
-                WindowWidthSizeClass.Compact -> smallDevicesLayoutConfig
-                WindowWidthSizeClass.Medium -> mediumDevicesLayoutConfig
-                WindowWidthSizeClass.Expanded -> bigDevicesLayoutConfig
-                else -> smallDevicesLayoutConfig
-            }
-            Log.e("foo", "using columns     ${layoutConfig.columns}")
+            val layoutConfig = LayoutConfig.fromWindowSizeClass(windowSizeClass)
 
             CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
                 NaturblickTheme {

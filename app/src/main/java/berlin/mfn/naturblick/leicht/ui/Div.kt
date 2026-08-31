@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.AnnotatedString
-import berlin.mfn.naturblick.leicht.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 
 @Composable
 fun Div(headline: String, body: AnnotatedString, layoutConfig: LayoutConfig) {
