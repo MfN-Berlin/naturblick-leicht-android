@@ -5,6 +5,7 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -166,7 +167,10 @@ fun SpeciesListScreen(
         Counter(viewModel)
         GridLayout(
             orientation = orientation,
-            modifier = Modifier.padding(layoutConfig.defaultPadding),
+            modifier = if (orientation == ORIENTATION_LANDSCAPE)
+                Modifier.padding(layoutConfig.defaultPadding)
+            else
+                Modifier.padding(vertical = layoutConfig.defaultPadding),
             items = speciesList.map { s ->
                 {
                     SpeciesCard(
