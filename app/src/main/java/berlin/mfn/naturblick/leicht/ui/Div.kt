@@ -9,17 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.AnnotatedString
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 
 @Composable
-fun Div(headline: String, body: AnnotatedString) {
-    Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
+fun Div(headline: String, body: AnnotatedString, layoutConfig: LayoutConfig) {
+    Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
         Headline(headline)
         BodyText(body)
     }
-}
-
-@Composable
-fun Div(headline: String, body: String) {
-    Div(headline, AnnotatedString(body))
 }

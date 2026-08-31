@@ -19,12 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 val impressum = "Impressum"
@@ -77,13 +76,14 @@ val liability = buildAnnotatedString {
 
 @Composable
 fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
+    val layoutConfig = LocalLayoutConfig.current
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
-            .padding(horizontal = edgePadding, vertical = defaultPadding),
-        verticalArrangement = Arrangement.spacedBy(defaultPadding)
+            .padding(horizontal = layoutConfig.edgePadding, vertical = layoutConfig.defaultPadding),
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
             iconId = R.drawable.outline_info_24,
@@ -104,8 +104,8 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(liability)
             }
         )
-        Div(impressum, impressumText)
-        Div(impressumAdditional, impressumAdditionalText)
+        Div(impressum, impressumText, layoutConfig)
+        Div(impressumAdditional, impressumAdditionalText, layoutConfig)
         Column {
             Text(copyrightAudio)
             for (species in speciesList) {

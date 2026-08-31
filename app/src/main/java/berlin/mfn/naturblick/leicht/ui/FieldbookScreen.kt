@@ -46,18 +46,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.fieldbookAvatar
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
-import berlin.mfn.naturblick.leicht.ui.theme.iconSize
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -110,10 +108,14 @@ fun observation(species: SpeciesEntry, count: Int, isTts: Boolean = false): Stri
 }
 
 @Composable
-fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList: () -> Unit) {
+fun EmptyFieldbookContent(
+    modifier: Modifier = Modifier,
+    layoutConfig: LayoutConfig,
+    onNavigateToSpeciesList: () -> Unit
+) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(halfPadding)
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -122,7 +124,7 @@ fun EmptyFieldbookContent(modifier: Modifier = Modifier, onNavigateToSpeciesList
                 ),
                 contentDescription = null,
                 tint = Color.Unspecified,
-                modifier = Modifier.size(iconSize)
+                modifier = Modifier.size(layoutConfig.iconSize)
             )
             Headline(
                 text = " $emptyFieldbookText",
@@ -169,14 +171,18 @@ fun FieldbookScreen(
 ) {
     val observationsOpt by viewModel.observations.collectAsState(null)
     val orientation = LocalConfiguration.current.orientation
+    val layoutConfig = LocalLayoutConfig.current
     observationsOpt?.let { observations ->
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .padding(horizontal = edgePadding, vertical = defaultPadding)
+                .padding(
+                    horizontal = layoutConfig.edgePadding,
+                    vertical = layoutConfig.defaultPadding
+                )
                 .fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
         ) {
             val ttsText = if (observations.isNotEmpty()) {
                 buildString {
@@ -209,16 +215,17 @@ fun FieldbookScreen(
             Card(modifier = Modifier.fillMaxWidth()) {
                 if (observations.isNotEmpty()) {
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+                        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(defaultPadding)
+                        modifier = Modifier.padding(layoutConfig.defaultPadding)
                     ) {
                         FlowRow(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .semantics(mergeDescendants = true) {},
                             horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
-                            itemVerticalAlignment = Alignment.CenterVertically
+                            itemVerticalAlignment = Alignment.CenterVertically,
+                            verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
                         ) {
                             HeadlineSmall(youAlready)
                             StarWithCount(observations.size)
@@ -239,18 +246,18 @@ fun FieldbookScreen(
                                         ?.let { species ->
                                             Row(
                                                 horizontalArrangement = Arrangement.spacedBy(
-                                                    defaultPadding
+                                                    layoutConfig.defaultPadding
                                                 ),
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 modifier = Modifier
-                                                    .padding(defaultPadding)
+                                                    .padding(layoutConfig.defaultPadding)
                                             ) {
                                                 Image(
                                                     painterResource(species.imageResourceIdSq),
                                                     contentDescription = null,
                                                     contentScale = ContentScale.Crop,
                                                     modifier = Modifier
-                                                        .size(fieldbookAvatar)
+                                                        .size(layoutConfig.fieldbookAvatar)
                                                         .clip(CircleShape)
                                                 )
                                                 Text(
@@ -270,8 +277,9 @@ fun FieldbookScreen(
                         ) {
                             EmptyFieldbookContent(
                                 modifier = Modifier
-                                    .padding(defaultPadding)
+                                    .padding(layoutConfig.defaultPadding)
                                     .weight(1f),
+                                layoutConfig,
                                 onNavigateToSpeciesList
 
                             )
@@ -280,7 +288,7 @@ fun FieldbookScreen(
                                 contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
-                                    .padding(defaultPadding)
+                                    .padding(layoutConfig.defaultPadding)
                                     .clip(MaterialTheme.shapes.medium)
                                     .aspectRatio(4f / 3f)
                                     .weight(1f)
@@ -293,14 +301,16 @@ fun FieldbookScreen(
                                 contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
-                                    .padding(defaultPadding)
+                                    .padding(layoutConfig.defaultPadding)
                                     .clip(MaterialTheme.shapes.medium)
                                     .aspectRatio(4f / 3f)
                                     .fillMaxWidth()
                             )
                             EmptyFieldbookContent(
                                 modifier = Modifier
-                                    .padding(defaultPadding), onNavigateToSpeciesList
+                                    .padding(layoutConfig.defaultPadding),
+                                layoutConfig,
+                                onNavigateToSpeciesList
                             )
                         }
 

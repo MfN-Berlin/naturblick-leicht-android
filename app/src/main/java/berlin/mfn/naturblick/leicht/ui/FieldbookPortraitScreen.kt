@@ -23,14 +23,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
@@ -63,18 +62,22 @@ fun FieldbookPortraitScreen(
         .getObservation(speciesId)
         .collectAsState(initial = null)
     val species = speciesList.find { it.id == speciesId }!!
+    val layoutConfig = LocalLayoutConfig.current
 
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,
         modifier = Modifier.fillMaxHeight()
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(defaultPadding),
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .padding(horizontal = edgePadding, vertical = defaultPadding),
+                .padding(
+                    horizontal = layoutConfig.edgePadding,
+                    vertical = layoutConfig.defaultPadding
+                ),
         ) {
             DefaultHeaderLayout(
                 iconId = R.drawable.star_filled,
@@ -98,7 +101,7 @@ fun FieldbookPortraitScreen(
             DefaultLayout(
                 leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright
             ) {
-                Content(species, observation, onReturn, onUndo)
+                Content(species, observation, layoutConfig, onReturn, onUndo)
             }
         }
     }
@@ -109,17 +112,18 @@ fun FieldbookPortraitScreen(
 private fun Content(
     species: SpeciesEntry,
     observation: Observation?,
+    layoutConfig: LayoutConfig,
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
     var isPlaying by remember { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
-        Div("${species.article.capitalized()} ${species.name}", species.description)
+    Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)) {
+        Div("${species.article.capitalized()} ${species.name}", species.description, layoutConfig)
         AudioButton(isPlaying, species) { playing ->
             isPlaying = playing
         }
         observation?.let {
-            Column(verticalArrangement = Arrangement.spacedBy(halfPadding)) {
+            Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
                 Headline(text = "Wann entdeckt?")
                 BodyText(text = dateToText(it.date.date))
             }

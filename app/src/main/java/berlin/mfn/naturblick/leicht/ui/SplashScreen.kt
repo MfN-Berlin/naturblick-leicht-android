@@ -33,11 +33,10 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -71,6 +70,7 @@ fun SplashScreen(
     toAccessibility: () -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
+    val layoutConfig = LocalLayoutConfig.current
     Column(
         modifier = Modifier
             .fillMaxHeight()
@@ -83,13 +83,13 @@ fun SplashScreen(
                 modifier = Modifier.fillMaxWidth(),
                 contentScale = ContentScale.FillWidth
             )
-            Row(
+            FlowRow(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = edgePadding)
+                    .padding(horizontal = layoutConfig.edgePadding)
                     .statusBarsPadding()
-                    .padding(top = defaultPadding)
+                    .padding(top = layoutConfig.defaultPadding)
                     .align(Alignment.TopCenter)
             ) {
                 Image(
@@ -101,31 +101,33 @@ fun SplashScreen(
                 TTSButton(tts, ttsModel)
             }
         }
-        Spacer(modifier = Modifier.height(defaultPadding))
+        Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
         Column(
             modifier = Modifier
                 .padding(
-                    horizontal = edgePadding,
+                    horizontal = layoutConfig.edgePadding,
                 ),
-            verticalArrangement = Arrangement.spacedBy(halfPadding)
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(text = headline)
             BodyText(text = body)
             IconButton(
-                "Starte deine Entdeckung",
+                "Starte deine Ent\u200Bdeckung",
                 R.drawable.bird24,
                 onClick = toEntd,
                 colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
             )
         }
-        Spacer(modifier = Modifier
-            .height(defaultPadding)
-            .weight(1f))
+        Spacer(
+            modifier = Modifier
+                .height(layoutConfig.defaultPadding)
+                .weight(1f)
+        )
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = edgePadding,
+                    horizontal = layoutConfig.edgePadding,
                 ),
             horizontalArrangement = Arrangement.Center
         ) {
@@ -139,13 +141,13 @@ fun SplashScreen(
                 toPrivacy,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Datenschutz-Erklärung")
+                Text("Datenschutz-\u200BErklärung")
             }
             TextButton(
                 toAccessibility,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Barriere-Freiheit")
+                Text("Barriere-\u200BFreiheit")
             }
         }
     }

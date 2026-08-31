@@ -21,12 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.speciesList
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -40,14 +39,17 @@ fun didYouDiscover(articleAccusative: String, name: String): String {
 
 @Composable
 fun PortraitContent(
-    s: SpeciesEntry, onSpeciesDiscovered: (Int) -> Unit, back: () -> Unit
+    s: SpeciesEntry,
+    onSpeciesDiscovered: (Int) -> Unit,
+    back: () -> Unit,
+    layoutConfig: LayoutConfig
 ) {
     var isPlaying by remember { mutableStateOf(false) }
     Column(
-        verticalArrangement = Arrangement.spacedBy(defaultPadding)
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(halfPadding)
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(
                 text = "${s.article.capitalized()} ${s.name}"
@@ -55,7 +57,7 @@ fun PortraitContent(
             BodyText(text = s.description)
         }
         Column(
-            verticalArrangement = Arrangement.spacedBy(halfPadding)
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(
                 text = tip, style = MaterialTheme.typography.headlineSmall
@@ -88,12 +90,13 @@ fun SpeciesPortraitScreen(
     onBack: () -> Unit
 ) {
     val species = speciesList.find { it.id == speciesId }!!
+    val layoutConfig = LocalLayoutConfig.current
     Column(
-        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
         modifier = Modifier
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
-            .padding(horizontal = edgePadding, vertical = defaultPadding)
+            .padding(horizontal = layoutConfig.edgePadding, vertical = layoutConfig.defaultPadding)
             .fillMaxSize()
     ) {
         DefaultHeaderLayout(
@@ -113,10 +116,10 @@ fun SpeciesPortraitScreen(
         )
         Card {
             DefaultLayout(
-                modifier = Modifier.padding(defaultPadding),
+                modifier = Modifier.padding(layoutConfig.defaultPadding),
                 leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright
             ) {
-                PortraitContent(species, onSpeciesDiscovered, onBack)
+                PortraitContent(species, onSpeciesDiscovered, onBack, layoutConfig)
             }
         }
     }

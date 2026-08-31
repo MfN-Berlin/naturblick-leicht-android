@@ -22,12 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.speciesList
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -68,11 +67,15 @@ fun fieldbook(s: SpeciesEntry, count: Int): AnnotatedString {
 
 @Composable
 fun Content(
-    s: SpeciesEntry, count: Int, onReturn: () -> Unit, onUndo: () -> Unit
+    s: SpeciesEntry,
+    count: Int,
+    layoutConfig: LayoutConfig,
+    onReturn: () -> Unit,
+    onUndo: () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(defaultPadding)) {
+    Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(halfPadding)
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(
                 text = nThDiscovery(count)
@@ -100,14 +103,18 @@ fun SpeciesDiscoveredScreen(
 ) {
     val species = speciesList.find { it.id == speciesId }!!
     val count by viewModel.obsCount.collectAsState(initial = null)
+    val layoutConfig = LocalLayoutConfig.current
     Box(contentAlignment = Alignment.Center) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
-                .padding(horizontal = edgePadding, vertical = defaultPadding),
-            verticalArrangement = Arrangement.spacedBy(defaultPadding)
+                .padding(
+                    horizontal = layoutConfig.edgePadding,
+                    vertical = layoutConfig.defaultPadding
+                ),
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
         ) {
             DefaultHeaderLayout(
                 iconId = R.drawable.star_filled,
@@ -124,11 +131,11 @@ fun SpeciesDiscoveredScreen(
             )
             Card {
                 DefaultLayout(
-                    modifier = Modifier.padding(defaultPadding),
+                    modifier = Modifier.padding(layoutConfig.defaultPadding),
                     leftImage = species.imageResourceIdPan,
                     leftImageCopyright = species.imageCopyright
                 ) {
-                    Content(species, count ?: 0, onReturn, onUndo)
+                    Content(species, count ?: 0, layoutConfig, onReturn, onUndo)
                 }
             }
         }

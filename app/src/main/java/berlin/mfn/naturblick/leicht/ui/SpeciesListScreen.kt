@@ -5,6 +5,7 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,13 +37,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.black
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.edgePadding
-import berlin.mfn.naturblick.leicht.ui.theme.halfPadding
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.white
@@ -67,8 +67,9 @@ fun SpeciesCard(
     onClick: (Int) -> Unit
 ) {
     val species = speciesList.find { it.id == speciesId }!!
+    val paddingsAndColumns = LocalLayoutConfig.current
     Column(
-        verticalArrangement = Arrangement.spacedBy(halfPadding),
+        verticalArrangement = Arrangement.spacedBy(paddingsAndColumns.halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .clickable(!isObserved, onClick = { onClick(speciesId) })
@@ -109,7 +110,8 @@ fun Counter(viewModel: FieldbookViewModel) {
     val count by viewModel.obsCount.collectAsState(0)
 
     FlowRow(
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
     ) {
         repeat(count) {
             Icon(
@@ -145,14 +147,15 @@ fun SpeciesListScreen(
 ) {
     val orientation = LocalConfiguration.current.orientation
     val observations by viewModel.observations.collectAsState(emptyList())
+    val layoutConfig = LocalLayoutConfig.current
 
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
-            .padding(horizontal = edgePadding, vertical = defaultPadding)
+            .padding(horizontal = layoutConfig.edgePadding, vertical = layoutConfig.defaultPadding)
             .fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
     ) {
         DefaultHeaderLayout(
             iconId = R.drawable.bird24,
@@ -164,7 +167,10 @@ fun SpeciesListScreen(
         Counter(viewModel)
         GridLayout(
             orientation = orientation,
-            modifier = Modifier.padding(defaultPadding),
+            modifier = if (orientation == ORIENTATION_LANDSCAPE)
+                Modifier.padding(layoutConfig.defaultPadding)
+            else
+                Modifier.padding(vertical = layoutConfig.defaultPadding),
             items = speciesList.map { s ->
                 {
                     SpeciesCard(

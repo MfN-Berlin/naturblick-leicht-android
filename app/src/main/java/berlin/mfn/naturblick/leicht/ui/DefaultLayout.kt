@@ -19,8 +19,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.data.Copyright
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
 
 @Composable
 private fun LeftImage(image: Int, copyright: Copyright, modifier: Modifier = Modifier) {
@@ -45,10 +45,11 @@ fun DefaultLayout(
     right: @Composable () -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
+    val layoutConfig = LocalLayoutConfig.current
     if (orientation == ORIENTATION_LANDSCAPE) {
         Row(
             modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(defaultPadding)
+            horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
         ) {
             LeftImage(leftImage, leftImageCopyright, modifier = Modifier.weight(1f, fill = false))
             Column(
@@ -59,7 +60,7 @@ fun DefaultLayout(
         }
     } else {
         Column(
-            modifier = modifier, verticalArrangement = Arrangement.spacedBy(defaultPadding)
+            modifier = modifier, verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
         ) {
             LeftImage(leftImage, leftImageCopyright)
             Column {

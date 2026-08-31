@@ -13,8 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import berlin.mfn.naturblick.leicht.ui.theme.defaultPadding
-import berlin.mfn.naturblick.leicht.ui.theme.doublePadding
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 
 
 @Composable
@@ -23,13 +22,14 @@ fun GridLayout(
     modifier: Modifier,
     items: List<@Composable () -> Unit>
 ) {
-    val rowSpace = if (orientation == ORIENTATION_LANDSCAPE) doublePadding else defaultPadding
-    val itemsPerRow = if (orientation == ORIENTATION_LANDSCAPE) 4 else 3
+    val layoutConfig = LocalLayoutConfig.current
+    val rowSpace =
+        if (orientation == ORIENTATION_LANDSCAPE) layoutConfig.doublePadding else layoutConfig.defaultPadding
     Column(
-        verticalArrangement = Arrangement.spacedBy(defaultPadding),
+        verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
         modifier = modifier
     ) {
-        items.chunked(itemsPerRow).forEach { rowItems ->
+        items.chunked(layoutConfig.columns).forEach { rowItems ->
             Row(horizontalArrangement = Arrangement.spacedBy(rowSpace)) {
                 rowItems.forEach { item ->
                     Box(
@@ -39,7 +39,7 @@ fun GridLayout(
                     }
                 }
 
-                repeat(itemsPerRow - rowItems.size) {
+                repeat(layoutConfig.columns - rowItems.size) {
                     Spacer(
                         modifier = Modifier.weight(1f)
                     )
