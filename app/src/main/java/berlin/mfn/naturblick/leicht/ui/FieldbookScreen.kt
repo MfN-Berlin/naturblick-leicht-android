@@ -117,7 +117,10 @@ fun EmptyFieldbookContent(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Icon(
                 painter = painterResource(
                     R.drawable.star
@@ -127,7 +130,7 @@ fun EmptyFieldbookContent(
                 modifier = Modifier.size(layoutConfig.iconSize)
             )
             Headline(
-                text = " $emptyFieldbookText",
+                text = emptyFieldbookText,
                 style = MaterialTheme.typography.headlineSmall
             )
         }
