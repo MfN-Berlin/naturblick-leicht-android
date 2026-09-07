@@ -23,13 +23,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
@@ -129,7 +129,7 @@ private fun Content(
             }
         }
         TwoButtons(
-            fieldbookNavTitle,
+            "Zurück",
             R.drawable.arrow_back_24px,
             onReturn,
             "Doch nicht entdeckt",

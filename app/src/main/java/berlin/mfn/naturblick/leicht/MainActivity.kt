@@ -173,14 +173,22 @@ class MainActivity : ComponentActivity() {
                                 composable<NavDest.SpeciesList> {
                                     SpeciesListScreen(
                                         ttsModel,
-                                        fieldbookViewModel
-                                    ) { selectedSpecies ->
-                                        navController.navigate(
-                                            route = NavDest.SpeciesPortrait(
-                                                selectedSpecies
+                                        fieldbookViewModel,
+                                        onNavigateToSpeciesPortrait = { selectedSpecies ->
+                                            navController.navigate(
+                                                route = NavDest.SpeciesPortrait(
+                                                    selectedSpecies
+                                                )
                                             )
-                                        )
-                                    }
+                                        },
+                                        onNavigateToFieldbookPortrait = { selectedSpecies ->
+                                            navController.navigate(
+                                                route = NavDest.FieldbookPortrait(
+                                                    selectedSpecies
+                                                )
+                                            )
+                                        }
+                                    )
                                 }
                                 composable<NavDest.SpeciesPortrait> { backStackEntry ->
                                     val speciesPortrait: NavDest.SpeciesPortrait =

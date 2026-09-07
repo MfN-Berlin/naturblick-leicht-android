@@ -64,7 +64,8 @@ fun SpeciesCard(
     speciesId: Int,
     light: Boolean = false,
     isObserved: Boolean,
-    onClick: (Int) -> Unit
+    openSpeciesPortrait: (Int) -> Unit,
+    openFieldbookPortrait: (Int) -> Unit
 ) {
     val species = speciesList.find { it.id == speciesId }!!
     val paddingsAndColumns = LocalLayoutConfig.current
@@ -72,7 +73,7 @@ fun SpeciesCard(
         verticalArrangement = Arrangement.spacedBy(paddingsAndColumns.halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .clickable(!isObserved, onClick = { onClick(speciesId) })
+            .clickable(onClick = { if (isObserved) openFieldbookPortrait(speciesId) else openSpeciesPortrait(speciesId) })
     ) {
         if (!isObserved) {
             Image(
@@ -143,7 +144,8 @@ fun Counter(viewModel: FieldbookViewModel) {
 fun SpeciesListScreen(
     ttsModel: TTSViewModel,
     viewModel: FieldbookViewModel,
-    onNavigateToSpeciesPortrait: (Int) -> Unit
+    onNavigateToSpeciesPortrait: (Int) -> Unit,
+    onNavigateToFieldbookPortrait: (Int) -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
     val observations by viewModel.observations.collectAsState(emptyList())
@@ -176,7 +178,8 @@ fun SpeciesListScreen(
                     SpeciesCard(
                         s.id,
                         isObserved = observations.find { it.speciesId == s.id } != null,
-                        onClick = onNavigateToSpeciesPortrait)
+                        openSpeciesPortrait = onNavigateToSpeciesPortrait,
+                        openFieldbookPortrait = onNavigateToFieldbookPortrait)
                 }
             }
         )

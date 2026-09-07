@@ -46,13 +46,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
@@ -117,7 +117,10 @@ fun EmptyFieldbookContent(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Icon(
                 painter = painterResource(
                     R.drawable.star
@@ -127,7 +130,7 @@ fun EmptyFieldbookContent(
                 modifier = Modifier.size(layoutConfig.iconSize)
             )
             Headline(
-                text = " $emptyFieldbookText",
+                text = emptyFieldbookText,
                 style = MaterialTheme.typography.headlineSmall
             )
         }

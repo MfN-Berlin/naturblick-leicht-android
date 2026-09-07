@@ -47,7 +47,9 @@ val body = buildAnnotatedString {
     ) {
         append("Entdecke ")
     }
-    append("Tiere und Pflanzen in deiner Umgebung.\nWenn du ein Tier oder eine Pflanze entdeckt hast,\n wird sie im ")
+    appendLine("Tiere und Pflanzen in deiner Umgebung.")
+    appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
+    append("wird sie im ")
     withStyle(
         style = SpanStyle(fontWeight = FontWeight.Black)
     ) {
