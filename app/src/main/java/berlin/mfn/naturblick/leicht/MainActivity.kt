@@ -66,8 +66,8 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
-const val fieldbookNavTitle = "Natur-\u200BBuch"
-const val speciesListNavTitle = "Ent\u200Bdecken"
+const val fieldbookNavTitle = "Natur-Buch"
+const val speciesListNavTitle = "Entdecken"
 const val startNavTitle = "Start"
 
 @Serializable

@@ -112,7 +112,7 @@ fun SplashScreen(
             Headline(text = headline)
             BodyText(text = body)
             IconButton(
-                "Starte deine Ent\u200Bdeckung",
+                "Starte deine Entdeckung",
                 R.drawable.bird24,
                 onClick = toEntd,
                 colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
@@ -141,13 +141,13 @@ fun SplashScreen(
                 toPrivacy,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Datenschutz-\u200BErklärung")
+                Text("Datenschutz-Erklärung")
             }
             TextButton(
                 toAccessibility,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Barriere-\u200BFreiheit")
+                Text("Barriere-Freiheit")
             }
         }
     }
