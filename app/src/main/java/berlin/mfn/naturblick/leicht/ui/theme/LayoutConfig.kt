@@ -25,7 +25,7 @@ data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePaddin
         val bigDevicesLayoutConfig = LayoutConfig(4, 32.dp, 48.dp, 48.dp, 24.sp)
 
         val smallDevicesPortraitLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp)
-        val mediumDevicesPortraitLayoutConfig = LayoutConfig(2, 24.dp, 30.dp, 40.dp, 20.sp)
+        val mediumDevicesPortraitLayoutConfig = LayoutConfig(3, 24.dp, 30.dp, 40.dp, 20.sp)
         val bigDevicesPortraitLayoutConfig = LayoutConfig(3, 32.dp, 48.dp, 48.dp, 24.sp)
 
 
