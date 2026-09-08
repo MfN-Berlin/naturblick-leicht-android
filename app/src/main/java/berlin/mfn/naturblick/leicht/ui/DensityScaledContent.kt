@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.Density
 
 private class DensityScalingState(
     private val minScale: Float = 0.8f,
-    private val maxScale: Float = 3.0f,
+    private val maxScale: Float = 2.0f,
     private val currentDensity: Density
 ) {
     val transformableState = TransformableState { zoomChange, _, _ ->
