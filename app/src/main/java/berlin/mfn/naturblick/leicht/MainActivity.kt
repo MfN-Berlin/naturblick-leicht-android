@@ -50,6 +50,7 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
+import berlin.mfn.naturblick.leicht.ui.DensityScaledContent
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
 import berlin.mfn.naturblick.leicht.ui.ImprintScreen
@@ -117,162 +118,173 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val scope = rememberCoroutineScope()
-            val context = LocalContext.current
-            val navController = rememberNavController()
-            val fieldbookViewModel: FieldbookViewModel by viewModels()
-            val ttsModel: TTSViewModel by viewModels()
+            DensityScaledContent {
+                val scope = rememberCoroutineScope()
+                val context = LocalContext.current
+                val navController = rememberNavController()
+                val fieldbookViewModel: FieldbookViewModel by viewModels()
+                val ttsModel: TTSViewModel by viewModels()
 
-            val windowSizeClass = calculateWindowSizeClass(this)
-            val orientation = LocalConfiguration.current.orientation
-            val layoutConfig = LayoutConfig.create(windowSizeClass, orientation)
+                val windowSizeClass = calculateWindowSizeClass(this)
+                val orientation = LocalConfiguration.current.orientation
+                val layoutConfig = LayoutConfig.create(windowSizeClass, orientation)
 
-            CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
-                NaturblickTheme {
-                    Scaffold(
-                        contentWindowInsets = WindowInsets.navigationBars,
-                        bottomBar = {
-                            MainBottomBar(navController, fieldbookViewModel, layoutConfig)
-                        }) { contentPadding ->
+                CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
+                    NaturblickTheme {
+                        Scaffold(
+                            contentWindowInsets = WindowInsets.navigationBars,
+                            bottomBar = {
+                                MainBottomBar(navController, fieldbookViewModel, layoutConfig)
+                            }) { contentPadding ->
 
-                        val modifier = Modifier
-                            .background(MaterialTheme.colorScheme.background)
-                            .padding(contentPadding)
+                            val modifier = Modifier
+                                .background(MaterialTheme.colorScheme.background)
+                                .padding(contentPadding)
 
-                        navController.addOnDestinationChangedListener { _, _, _ ->
-                            ttsModel.stop()
-                        }
-
-                        NavHost(
-                            navController = navController,
-                            startDestination = NavDest.Start,
-                            modifier = modifier
-                        ) {
-                            navigation<NavDest.Start>(startDestination = NavDest.Splash) {
-                                composable<NavDest.Splash> {
-                                    SplashScreen(
-                                        ttsModel,
-                                        toEntd = { navController.navigate(NavDest.SpeciesList) },
-                                        toPrivacy = { navController.navigate(NavDest.Privacy) },
-                                        toCopyright = { navController.navigate(NavDest.Imprint) },
-                                        toAccessibility = { navController.navigate(NavDest.Accessibility) })
-                                }
-                                composable<NavDest.Privacy> {
-                                    PrivacyScreen(ttsModel) { navController.navigate(NavDest.Start) }
-                                }
-                                composable<NavDest.Imprint> {
-                                    ImprintScreen(ttsModel) { navController.navigate(NavDest.Start) }
-                                }
-                                composable<NavDest.Accessibility> {
-                                    AccessibilityScreen(
-                                        ttsModel
-                                    ) { navController.navigate(NavDest.Start) }
-                                }
+                            navController.addOnDestinationChangedListener { _, _, _ ->
+                                ttsModel.stop()
                             }
-                            navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
-                                composable<NavDest.SpeciesList> {
-                                    SpeciesListScreen(
-                                        ttsModel,
-                                        fieldbookViewModel,
-                                        onNavigateToSpeciesPortrait = { selectedSpecies ->
-                                            navController.navigate(
-                                                route = NavDest.SpeciesPortrait(
-                                                    selectedSpecies
-                                                )
-                                            )
-                                        },
-                                        onNavigateToFieldbookPortrait = { selectedSpecies ->
-                                            navController.navigate(
-                                                route = NavDest.FieldbookPortrait(
-                                                    selectedSpecies
-                                                )
-                                            )
-                                        }
-                                    )
+
+                            NavHost(
+                                navController = navController,
+                                startDestination = NavDest.Start,
+                                modifier = modifier
+                            ) {
+                                navigation<NavDest.Start>(startDestination = NavDest.Splash) {
+                                    composable<NavDest.Splash> {
+                                        SplashScreen(
+                                            ttsModel,
+                                            toEntd = { navController.navigate(NavDest.SpeciesList) },
+                                            toPrivacy = { navController.navigate(NavDest.Privacy) },
+                                            toCopyright = { navController.navigate(NavDest.Imprint) },
+                                            toAccessibility = { navController.navigate(NavDest.Accessibility) })
+                                    }
+                                    composable<NavDest.Privacy> {
+                                        PrivacyScreen(ttsModel) { navController.navigate(NavDest.Start) }
+                                    }
+                                    composable<NavDest.Imprint> {
+                                        ImprintScreen(ttsModel) { navController.navigate(NavDest.Start) }
+                                    }
+                                    composable<NavDest.Accessibility> {
+                                        AccessibilityScreen(
+                                            ttsModel
+                                        ) { navController.navigate(NavDest.Start) }
+                                    }
                                 }
-                                composable<NavDest.SpeciesPortrait> { backStackEntry ->
-                                    val speciesPortrait: NavDest.SpeciesPortrait =
-                                        backStackEntry.toRoute()
-                                    SpeciesPortraitScreen(
-                                        speciesId = speciesPortrait.speciesId,
-                                        ttsModel,
-                                        onSpeciesDiscovered = { speciesId ->
-                                            val observation = Observation(speciesId)
-                                            scope.launch {
-                                                FieldbookDb.db(context).fieldbook()
-                                                    .insertObservation(
-                                                        observation
+                                navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
+                                    composable<NavDest.SpeciesList> {
+                                        SpeciesListScreen(
+                                            ttsModel,
+                                            fieldbookViewModel,
+                                            onNavigateToSpeciesPortrait = { selectedSpecies ->
+                                                navController.navigate(
+                                                    route = NavDest.SpeciesPortrait(
+                                                        selectedSpecies
                                                     )
-                                            }
-                                            navController.navigate(
-                                                route = NavDest.SpeciesDiscovered(
-                                                    speciesId
                                                 )
-                                            )
-                                        }
-                                    ) {
-                                        navController.navigateUp()
+                                            },
+                                            onNavigateToFieldbookPortrait = { selectedSpecies ->
+                                                navController.navigate(
+                                                    route = NavDest.FieldbookPortrait(
+                                                        selectedSpecies
+                                                    )
+                                                )
+                                            }
+                                        )
                                     }
-                                }
-                                composable<NavDest.SpeciesDiscovered> { backStackEntry ->
-                                    val discovered: NavDest.SpeciesDiscovered =
-                                        backStackEntry.toRoute()
-                                    SpeciesDiscoveredScreen(
-                                        speciesId = discovered.speciesId,
-                                        fieldbookViewModel,
-                                        ttsModel,
-                                        onReturn = {
-                                            navController.popBackStack(NavDest.SpeciesList, false)
+                                    composable<NavDest.SpeciesPortrait> { backStackEntry ->
+                                        val speciesPortrait: NavDest.SpeciesPortrait =
+                                            backStackEntry.toRoute()
+                                        SpeciesPortraitScreen(
+                                            speciesId = speciesPortrait.speciesId,
+                                            ttsModel,
+                                            onSpeciesDiscovered = { speciesId ->
+                                                val observation = Observation(speciesId)
+                                                scope.launch {
+                                                    FieldbookDb.db(context).fieldbook()
+                                                        .insertObservation(
+                                                            observation
+                                                        )
+                                                }
+                                                navController.navigate(
+                                                    route = NavDest.SpeciesDiscovered(
+                                                        speciesId
+                                                    )
+                                                )
+                                            }
+                                        ) {
+                                            navController.navigateUp()
                                         }
-                                    ) {
-                                        scope.launch {
-                                            FieldbookDb.db(context).fieldbook().deleteObservation(
-                                                discovered.speciesId
-                                            )
-                                        }
-                                        navController.navigate(NavDest.SpeciesList)
                                     }
-                                }
-                            }
-                            navigation<NavDest.FieldBook>(startDestination = NavDest.FieldBookList) {
-                                composable<NavDest.FieldBookList> {
-                                    LaunchedEffect(Unit) {
-                                        FieldbookDb.db(context).fieldbook().markAllSeen()
-                                    }
-                                    FieldbookScreen(
-                                        fieldbookViewModel,
-                                        ttsModel,
-                                        onNavigateToFieldbookPortrait = { o ->
-                                            navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
-                                        },
-                                        onNavigateToSpeciesList = { navController.navigate(NavDest.SpeciesList) }
-                                    )
-                                }
-                                composable<NavDest.FieldbookPortrait> { backStackEntry ->
-                                    val speciesId: Int =
-                                        backStackEntry.toRoute<NavDest.FieldbookPortrait>().speciesId
-                                    FieldbookPortraitScreen(
-                                        fieldbookViewModel,
-                                        ttsModel = ttsModel,
-                                        speciesId,
-                                        onUndo = {
+                                    composable<NavDest.SpeciesDiscovered> { backStackEntry ->
+                                        val discovered: NavDest.SpeciesDiscovered =
+                                            backStackEntry.toRoute()
+                                        SpeciesDiscoveredScreen(
+                                            speciesId = discovered.speciesId,
+                                            fieldbookViewModel,
+                                            ttsModel,
+                                            onReturn = {
+                                                navController.popBackStack(
+                                                    NavDest.SpeciesList,
+                                                    false
+                                                )
+                                            }
+                                        ) {
                                             scope.launch {
                                                 FieldbookDb.db(context).fieldbook()
                                                     .deleteObservation(
-                                                        speciesId
+                                                        discovered.speciesId
                                                     )
                                             }
-                                            navController.navigateUp()
-                                        },
-                                        onReturn = {
-                                            navController.navigateUp()
-                                        })
+                                            navController.navigate(NavDest.SpeciesList)
+                                        }
+                                    }
+                                }
+                                navigation<NavDest.FieldBook>(startDestination = NavDest.FieldBookList) {
+                                    composable<NavDest.FieldBookList> {
+                                        LaunchedEffect(Unit) {
+                                            FieldbookDb.db(context).fieldbook().markAllSeen()
+                                        }
+                                        FieldbookScreen(
+                                            fieldbookViewModel,
+                                            ttsModel,
+                                            onNavigateToFieldbookPortrait = { o ->
+                                                navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                            },
+                                            onNavigateToSpeciesList = {
+                                                navController.navigate(
+                                                    NavDest.SpeciesList
+                                                )
+                                            }
+                                        )
+                                    }
+                                    composable<NavDest.FieldbookPortrait> { backStackEntry ->
+                                        val speciesId: Int =
+                                            backStackEntry.toRoute<NavDest.FieldbookPortrait>().speciesId
+                                        FieldbookPortraitScreen(
+                                            fieldbookViewModel,
+                                            ttsModel = ttsModel,
+                                            speciesId,
+                                            onUndo = {
+                                                scope.launch {
+                                                    FieldbookDb.db(context).fieldbook()
+                                                        .deleteObservation(
+                                                            speciesId
+                                                        )
+                                                }
+                                                navController.navigateUp()
+                                            },
+                                            onReturn = {
+                                                navController.navigateUp()
+                                            })
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
+
         }
     }
 

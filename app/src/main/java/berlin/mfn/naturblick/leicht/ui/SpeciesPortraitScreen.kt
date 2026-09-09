@@ -21,11 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.speciesList
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -117,7 +117,8 @@ fun SpeciesPortraitScreen(
         Card {
             DefaultLayout(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),
-                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright
+                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright,
+                ttsModel = ttsModel
             ) {
                 PortraitContent(species, onSpeciesDiscovered, onBack, layoutConfig)
             }
