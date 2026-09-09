@@ -16,15 +16,26 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -32,8 +43,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
+import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -60,6 +72,7 @@ val tts = buildString {
     appendLine(body)
     append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
 }
+
 
 @Composable
 fun SplashScreen(
@@ -106,6 +119,7 @@ fun SplashScreen(
             modifier = Modifier
                 .padding(
                     horizontal = layoutConfig.edgePadding,
+                    vertical = layoutConfig.defaultPadding
                 ),
             verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
@@ -117,35 +131,39 @@ fun SplashScreen(
                 onClick = toEntd,
                 colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
             )
+
+            BodyText(text = buildAnnotatedString {
+                appendLine("Hier kannst du die Jahreszeit festlegen.")
+                appendLine("Das ändert die Auswahl der Entdeckungen.")
+                appendLine("Zur Zeit ist Sommer eingestellt.")
+            })
         }
         Spacer(
             modifier = Modifier
                 .height(layoutConfig.defaultPadding)
                 .weight(1f)
         )
+
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = layoutConfig.edgePadding,
+                    horizontal = layoutConfig.edgePadding
                 ),
             horizontalArrangement = Arrangement.Center
         ) {
             TextButton(
-                onClick = (toCopyright),
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+                onClick = (toCopyright)
             ) {
                 Text("Impressum")
             }
             TextButton(
-                toPrivacy,
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+                toPrivacy
             ) {
-                Text("Datenschutz-Erklärung")
+                Text("Datenschutz")
             }
             TextButton(
-                toAccessibility,
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+                toAccessibility
             ) {
                 Text("Barriere-Freiheit")
             }
