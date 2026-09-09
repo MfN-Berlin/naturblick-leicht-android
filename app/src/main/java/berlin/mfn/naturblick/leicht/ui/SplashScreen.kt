@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,7 +35,6 @@ import androidx.compose.ui.text.withStyle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -100,7 +98,7 @@ fun SplashScreen(
                     modifier = Modifier
                         .height(logoSize)
                 )
-                TTSButton(tts, ttsModel)
+                TTSButton(tts, ttsModel, alwaysShowFull = true)
             }
         }
         Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))

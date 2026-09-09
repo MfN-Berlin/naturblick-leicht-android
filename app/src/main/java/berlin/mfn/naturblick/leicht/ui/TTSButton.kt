@@ -19,11 +19,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 @Composable
-fun TTSButton(text: String, ttsModel: TTSViewModel, modifier: Modifier = Modifier) {
+fun TTSButton(text: String, ttsModel: TTSViewModel, modifier: Modifier = Modifier, alwaysShowFull: Boolean = false) {
     val ttsAvailable by ttsModel.available.collectAsState()
+    val layoutConfig = LocalLayoutConfig.current
     Button(
         contentPadding = ButtonDefaults.MediumContentPadding,
         enabled = ttsAvailable,
@@ -39,9 +41,11 @@ fun TTSButton(text: String, ttsModel: TTSViewModel, modifier: Modifier = Modifie
             contentDescription = null,
             modifier = Modifier.size(ButtonDefaults.MediumIconSize)
         )
-        Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
-        ButtonText("Vorlesen", modifier = Modifier.semantics {
-            hideFromAccessibility()
-        })
+        if (alwaysShowFull || layoutConfig.columns > 2) {
+            Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
+            ButtonText("Vorlesen", modifier = Modifier.semantics {
+                hideFromAccessibility()
+            })
+        }
     }
 }
