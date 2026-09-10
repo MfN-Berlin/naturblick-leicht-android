@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -55,6 +56,7 @@ import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
 import berlin.mfn.naturblick.leicht.ui.ImprintScreen
 import berlin.mfn.naturblick.leicht.ui.PrivacyScreen
+import berlin.mfn.naturblick.leicht.ui.SeasonScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
@@ -63,6 +65,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -109,6 +112,9 @@ sealed interface NavDest {
 
     @Serializable
     object Accessibility
+
+    @Serializable
+    object Season
 }
 
 class MainActivity : ComponentActivity() {
@@ -123,11 +129,15 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
                 val navController = rememberNavController()
                 val fieldbookViewModel: FieldbookViewModel by viewModels()
+                val seasonViewModel: SeasonViewModel by viewModels()
                 val ttsModel: TTSViewModel by viewModels()
 
                 val windowSizeClass = calculateWindowSizeClass(this)
                 val orientation = LocalConfiguration.current.orientation
                 val layoutConfig = LayoutConfig.create(windowSizeClass, orientation)
+
+                val seasonSelectd = seasonViewModel.seasonSelectd.collectAsState(false)
+                val selectedSeason = seasonViewModel.selectedSeason.collectAsState(null)
 
                 CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
                     NaturblickTheme {
@@ -154,7 +164,7 @@ class MainActivity : ComponentActivity() {
                                     composable<NavDest.Splash> {
                                         SplashScreen(
                                             ttsModel,
-                                            toEntd = { navController.navigate(NavDest.SpeciesList) },
+                                            toEntd = { navController.navigate(NavDest.Discover) },
                                             toPrivacy = { navController.navigate(NavDest.Privacy) },
                                             toCopyright = { navController.navigate(NavDest.Imprint) },
                                             toAccessibility = { navController.navigate(NavDest.Accessibility) })
@@ -171,7 +181,12 @@ class MainActivity : ComponentActivity() {
                                         ) { navController.navigate(NavDest.Start) }
                                     }
                                 }
-                                navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
+                                navigation<NavDest.Discover>(startDestination = NavDest.Season) {
+                                    composable<NavDest.Season> {
+                                        SeasonScreen {
+                                            navController.navigate(route = NavDest.SpeciesList)
+                                        }
+                                    }
                                     composable<NavDest.SpeciesList> {
                                         SpeciesListScreen(
                                             ttsModel,
