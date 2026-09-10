@@ -25,7 +25,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private val privacy = "Datenschutz"
+private val privacy = "Datenschutz-Erklärung"
 
 
 
