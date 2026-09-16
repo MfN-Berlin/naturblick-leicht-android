@@ -11,66 +11,121 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
+import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.Season
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
+import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import java.time.LocalDate
+import java.time.Month
 
 val headline = "Schön, dass du da bist."
-val body = buildAnnotatedString {
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
-        append("Entdecke ")
+fun body(todaySeason: Season): AnnotatedString {
+    return buildAnnotatedString {
+        withStyle(
+            style = SpanStyle(fontWeight = FontWeight.Black)
+        ) {
+            append("Entdecke ")
+        }
+        appendLine("Tiere und Pflanzen in deiner Umgebung.")
+        appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
+        append("wird sie im ")
+        withStyle(
+            style = SpanStyle(fontWeight = FontWeight.Black)
+        ) {
+            append("Natur-Buch ")
+        }
+        appendLine("gespeichert.")
+        appendLine("")
+        appendLine("Es ist ${todaySeason.gername}.")
+        appendLine("Wähle die Jahres-Zeit am besten entsprechend.")
     }
-    appendLine("Tiere und Pflanzen in deiner Umgebung.")
-    appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
-    append("wird sie im ")
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
-        append("Natur-Buch ")
+}
+
+fun tts(todaySeason: Season): String {
+    return buildString {
+        appendLine(headline)
+        appendLine(body(todaySeason))
+        append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
     }
-    append("gespeichert.")
 }
-val tts = buildString {
-    appendLine(headline)
-    appendLine(body)
-    append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
+
+@Composable
+fun SeasonButton(
+    season: Season,
+    seasonViewModel: SeasonViewModel,
+    onNavigateToSpeciesList: (Season) -> Unit
+) {
+    Button({
+        seasonViewModel.selectSeason(season)
+        onNavigateToSpeciesList(season)
+    }, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(season.gername)
+            Icon(
+                painter = painterResource(season.iconId), contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.SmallIconSize),
+                tint = Color.Unspecified
+            )
+        }
+    }
 }
+
 
 @Composable
 fun SplashScreen(
     ttsModel: TTSViewModel,
-    toEntd: () -> Unit,
-    toPrivacy: () -> Unit,
-    toCopyright: () -> Unit,
-    toAccessibility: () -> Unit
+    seasonViewModel: SeasonViewModel,
+    onNavigateToSpeciesList: (Season) -> Unit,
+    onNavigateToPrivacy: () -> Unit,
+    onNavigateToCopyright: () -> Unit,
+    onNavigateToAccessibility: () -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
     val layoutConfig = LocalLayoutConfig.current
+
+    val today = LocalDate.now()
+    val todaySeason = when (today.month.value) {
+        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
+        in Month.JUNE.value..Month.AUGUST.value -> Season.SUMMER
+        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
+        else -> Season.WINTER
+    }
+
     Column(
         modifier = Modifier
             .fillMaxHeight()
@@ -98,7 +153,7 @@ fun SplashScreen(
                     modifier = Modifier
                         .height(logoSize)
                 )
-                TTSButton(tts, ttsModel, alwaysShowFull = true)
+                TTSButton(tts(todaySeason), ttsModel, alwaysShowFull = true)
             }
         }
         Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
@@ -110,41 +165,46 @@ fun SplashScreen(
             verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(text = headline)
-            BodyText(text = body)
-            IconButton(
-                "Starte deine Entdeckung",
-                R.drawable.bird24,
-                onClick = toEntd,
-                colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-            )
+            BodyText(text = body(todaySeason))
+
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp),
+                horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
+                verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
+            ) {
+                item { SeasonButton(Season.SPRING, seasonViewModel, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.SUMMER, seasonViewModel, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.AUTUMN, seasonViewModel, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.WINTER, seasonViewModel, onNavigateToSpeciesList) }
+            }
         }
-        Spacer(
-            modifier = Modifier
-                .height(layoutConfig.defaultPadding)
-                .weight(1f)
-        )
+
+
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = layoutConfig.edgePadding,
+                    horizontal = layoutConfig.halfPadding,
                 ),
             horizontalArrangement = Arrangement.Center
         ) {
             TextButton(
-                onClick = (toCopyright),
+                onClick = (onNavigateToCopyright),
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
                 Text("Impressum")
             }
             TextButton(
-                toPrivacy,
+                onNavigateToPrivacy,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
                 Text("Datenschutz-Erklärung")
             }
             TextButton(
-                toAccessibility,
+                onNavigateToAccessibility,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
                 Text("Barriere-Freiheit")

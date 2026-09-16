@@ -55,7 +55,6 @@ import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
 import berlin.mfn.naturblick.leicht.ui.FieldbookScreen
 import berlin.mfn.naturblick.leicht.ui.ImprintScreen
 import berlin.mfn.naturblick.leicht.ui.PrivacyScreen
-import berlin.mfn.naturblick.leicht.ui.SeasonSelectScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesDiscoveredScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesListScreen
 import berlin.mfn.naturblick.leicht.ui.SpeciesPortraitScreen
@@ -92,9 +91,6 @@ sealed interface NavDest {
 
     @Serializable
     data class SpeciesList(val season: Season) : NavDest
-
-    @Serializable
-    object SeasonSelect : NavDest
 
     @Serializable
     object Start : NavDest
@@ -169,10 +165,19 @@ class MainActivity : ComponentActivity() {
                                     composable<NavDest.Splash> {
                                         SplashScreen(
                                             ttsModel,
-                                            toEntd = { navController.navigate(NavDest.SeasonSelect) },
-                                            toPrivacy = { navController.navigate(NavDest.Privacy) },
-                                            toCopyright = { navController.navigate(NavDest.Imprint) },
-                                            toAccessibility = { navController.navigate(NavDest.Accessibility) })
+                                            seasonViewModel,
+                                            onNavigateToSpeciesList = {
+                                                navController.navigate(
+                                                    NavDest.SpeciesList(currentSeason)
+                                                )
+                                            },
+                                            onNavigateToPrivacy = { navController.navigate(NavDest.Privacy) },
+                                            onNavigateToCopyright = { navController.navigate(NavDest.Imprint) },
+                                            onNavigateToAccessibility = {
+                                                navController.navigate(
+                                                    NavDest.Accessibility
+                                                )
+                                            })
                                     }
                                     composable<NavDest.Privacy> {
                                         PrivacyScreen(ttsModel) { navController.navigate(NavDest.Start) }
@@ -186,19 +191,11 @@ class MainActivity : ComponentActivity() {
                                         ) { navController.navigate(NavDest.Start) }
                                     }
                                 }
-                                navigation<NavDest.Discover>(startDestination = NavDest.SeasonSelect) {
-                                    composable<NavDest.SeasonSelect> {
-                                        SeasonSelectScreen(
-                                            ttsViewModel = ttsModel,
-                                            seasonViewModel = seasonViewModel
-                                        ) { season ->
-                                            navController.navigate(
-                                                route = NavDest.SpeciesList(
-                                                    season
-                                                )
-                                            )
-                                        }
-                                    }
+                                navigation<NavDest.Discover>(
+                                    startDestination = NavDest.SpeciesList(
+                                        currentSeason
+                                    )
+                                ) {
                                     composable<NavDest.SpeciesList> {
                                         SpeciesListScreen(
                                             ttsModel,
