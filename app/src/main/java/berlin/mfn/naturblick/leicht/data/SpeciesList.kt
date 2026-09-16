@@ -10,6 +10,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.data.season.Season
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 
 data class AudioAsset(
@@ -54,7 +55,8 @@ data class SpeciesEntry(
     val imageAuthor: String,
     val imageUrl: Uri,
     val imageAuthorUrl: Uri?,
-    val audioAsset: AudioAsset? = null
+    val audioAsset: AudioAsset? = null,
+    val season: Season
 ) {
     val imageCopyright: Copyright
         get() = Copyright(
@@ -99,7 +101,8 @@ val speciesList = listOf(
             "Günter Tembrock",
             "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
             null
-        )
+        ),
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         2, "Libelle", Gender.FEMININE, buildAnnotatedString {
@@ -121,7 +124,8 @@ val speciesList = listOf(
         imageAuthor = "Loz (L. B. Tettenborn)",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null
+        imageAuthorUrl = null,
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         3, "Schmetterling", Gender.MASCULINE, buildAnnotatedString {
@@ -142,7 +146,8 @@ val speciesList = listOf(
         imageAuthor = "Darkone",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
         imageLicense = "CC BY-SA 2.5",
-        imageAuthorUrl = null
+        imageAuthorUrl = null,
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         4, "Brennnessel", Gender.FEMININE, buildAnnotatedString {
@@ -161,7 +166,8 @@ val speciesList = listOf(
         imageAuthor = "Krzysztof Ziarnek Kenraiz",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = null
+        imageAuthorUrl = null,
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         5, "Klee", Gender.MASCULINE, buildAnnotatedString {
@@ -180,7 +186,8 @@ val speciesList = listOf(
         imageAuthor = "Algirdas",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null
+        imageAuthorUrl = null,
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         6, "Distel", Gender.FEMININE, buildAnnotatedString {
@@ -198,7 +205,8 @@ val speciesList = listOf(
         imageAuthor = "Ivar Leidus",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null
+        imageAuthorUrl = null,
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         7, "Ahorn", Gender.MASCULINE, buildAnnotatedString {
@@ -218,7 +226,8 @@ val speciesList = listOf(
         imageAuthor = "",
         imageUrl = "".toUri(),
         imageLicense = "",
-        imageAuthorUrl = null
+        imageAuthorUrl = null,
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         8, "Meise", Gender.FEMININE, buildAnnotatedString {
@@ -244,6 +253,26 @@ val speciesList = listOf(
             "Frommolt",
             "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
             null
-        )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        9, "Gemeine Hainbuche", Gender.FEMININE, buildAnnotatedString {
+            appendLine("Die Hainbuche ist ein Laubbaum.")
+            appendLine("Die Hainbuche kann eine Höhe von 30 m erreichen.")
+            appendLine("Die Rinde ist grau, glatt und netzartig gemustert.")
+            appendLine("Im Herbst verfärben sich die Blätter")
+            append("und fallen dann schließlich ab.")
+        }, buildString {
+            append("Schau im Wald.")
+        },
+        imageResourceIdSq = R.drawable.buche_sq,
+        imageResourceIdPan = R.drawable.buche_pan,
+        imageAuthor = "Willow",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_-_Hunsr%C3%BCck_001.jpg".toUri(),
+        imageLicense = "CC BY-SA 3.0",
+        imageAuthorUrl = null,
+        audioAsset = null,
+        season = Season.AUTUMN
     )
 ).sortedBy { it.name }

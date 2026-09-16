@@ -12,13 +12,17 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import berlin.mfn.naturblick.leicht.R
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 
 
-enum class Season {
-    WINTER, SPRING, SUMMER, AUTUMN
+enum class Season(val gername: String, val iconId: Int) {
+    WINTER("Winter", R.drawable.winter_24px),
+    SPRING("Frühling", R.drawable.spring_24px),
+    SUMMER("Sommer", R.drawable.sunny_24px),
+    AUTUMN("Herbst", R.drawable.autumn_24px)
 }
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "seasonprefs")
