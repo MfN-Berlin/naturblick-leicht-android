@@ -37,26 +37,32 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-val summerText = buildString {
-    append("Hier sind Tiere und Pflanzen, die du im Sommer entdecken kannst.")
+fun summerText(season: Season): String {
+    return buildString {
+        append("Hier sind Tiere und Pflanzen, die du im ${season.gername} entdecken kannst.")
+    }
 }
 
-val speciesListTts = buildString {
-    appendLine(speciesListNavTitle)
-    appendLine(summerText)
-    append("Drücke auf die Tier und Pflanzenbilder für mehr Informationen.")
+fun speciesListTts(season: Season): String {
+    return buildString {
+        appendLine(speciesListNavTitle)
+        appendLine(summerText(season))
+        append("Drücke auf die Tier und Pflanzenbilder für mehr Informationen.")
+    }
 }
 
 @Composable
@@ -73,7 +79,11 @@ fun SpeciesCard(
         verticalArrangement = Arrangement.spacedBy(paddingsAndColumns.halfPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .clickable(onClick = { if (isObserved) openFieldbookPortrait(speciesId) else openSpeciesPortrait(speciesId) })
+            .clickable(onClick = {
+                if (isObserved) openFieldbookPortrait(speciesId) else openSpeciesPortrait(
+                    speciesId
+                )
+            })
     ) {
         if (!isObserved) {
             Image(
@@ -107,8 +117,9 @@ fun SpeciesCard(
 }
 
 @Composable
-fun Counter(viewModel: FieldbookViewModel) {
-    val count by viewModel.obsCount.collectAsState(0)
+fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
+    val count by viewModel.obsCount(currentSeason).collectAsState(0)
+    val total = speciesList.filter { it.season == (currentSeason) }.size
 
     FlowRow(
         itemVerticalAlignment = Alignment.CenterVertically,
@@ -122,7 +133,7 @@ fun Counter(viewModel: FieldbookViewModel) {
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
-        repeat(8 - count) {
+        repeat(total - count) {
             Icon(
                 painter = painterResource(R.drawable.star),
                 contentDescription = null,
@@ -132,7 +143,7 @@ fun Counter(viewModel: FieldbookViewModel) {
         }
         Spacer(modifier = Modifier.width(iconRowPadding))
         Text(
-            text = "$count von ${speciesList.size} entdeckt",
+            text = "$count von $total entdeckt",
             style = MaterialTheme.typography.bodyMediumEmphasized,
             fontWeight = FontWeight.Bold
         )
@@ -144,12 +155,14 @@ fun Counter(viewModel: FieldbookViewModel) {
 fun SpeciesListScreen(
     ttsModel: TTSViewModel,
     viewModel: FieldbookViewModel,
+    seasonViewModel: SeasonViewModel,
     onNavigateToSpeciesPortrait: (Int) -> Unit,
     onNavigateToFieldbookPortrait: (Int) -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
     val observations by viewModel.observations.collectAsState(emptyList())
     val layoutConfig = LocalLayoutConfig.current
+    val currentSeason by seasonViewModel.currentSeason.collectAsState()
 
     Column(
         modifier = Modifier
@@ -163,17 +176,18 @@ fun SpeciesListScreen(
             iconId = R.drawable.bird24,
             ttsModel = ttsModel,
             title = speciesListNavTitle,
-            tts = speciesListTts,
-            subtitle = summerText
+            tts = speciesListTts(currentSeason),
+            subtitle = summerText(currentSeason)
         )
-        Counter(viewModel)
+
+        Counter(viewModel, currentSeason)
         GridLayout(
             orientation = orientation,
             modifier = if (orientation == ORIENTATION_LANDSCAPE)
                 Modifier.padding(layoutConfig.defaultPadding)
             else
                 Modifier.padding(vertical = layoutConfig.defaultPadding),
-            items = speciesList.map { s ->
+            items = speciesList.filter { it.season == currentSeason }.map { s ->
                 {
                     SpeciesCard(
                         s.id,

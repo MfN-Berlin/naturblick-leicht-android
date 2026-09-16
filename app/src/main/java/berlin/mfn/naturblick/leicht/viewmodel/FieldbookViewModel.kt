@@ -7,8 +7,10 @@ package berlin.mfn.naturblick.leicht.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.data.speciesList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -23,5 +25,12 @@ class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
 
     val numNewItems = fieldbook.getNumNewItems()
 
-    val obsCount: Flow<Int> = observations.map { it.size }
+    fun obsCount(currentSeason: Season): Flow<Int> {
+        val seasonSpeciesIds = speciesList.filter { it.season == currentSeason }.map { it.id }
+        return observations.map { obss ->
+            obss.filter {
+                seasonSpeciesIds.contains(it.speciesId)
+            }
+        }.map { it.size }
+    }
 }
