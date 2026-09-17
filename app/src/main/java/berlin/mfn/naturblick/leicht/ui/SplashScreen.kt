@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
+import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,10 +26,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
+import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.ui.theme.feature
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -69,7 +74,7 @@ fun body(todaySeason: Season): AnnotatedString {
         appendLine("gespeichert.")
         appendLine("")
         appendLine("Es ist ${todaySeason.gername}.")
-        appendLine("Wähle die Jahres-Zeit am besten entsprechend.")
+        appendLine("Wähle eine Jahres-Zeit.")
     }
 }
 
@@ -77,6 +82,7 @@ fun tts(todaySeason: Season): String {
     return buildString {
         appendLine(headline)
         appendLine(body(todaySeason))
+        appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
         append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
     }
 }
@@ -85,17 +91,25 @@ fun tts(todaySeason: Season): String {
 fun SeasonButton(
     season: Season,
     seasonViewModel: SeasonViewModel,
-    onNavigateToSpeciesList: (Season) -> Unit
+    todaySeason: Season
 ) {
-    Button({
-        seasonViewModel.selectSeason(season)
-        onNavigateToSpeciesList(season)
-    }, modifier = Modifier.fillMaxWidth()) {
+    val currentSeason = seasonViewModel.currentSeason.collectAsState()
+    Button(
+        {
+            seasonViewModel.selectSeason(season)
+        },
+        colors = if (currentSeason.value == season) buttonColors(containerColor = feature) else buttonColors(),
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(season.gername)
+            if (season == todaySeason) {
+                Text(season.gername, fontWeight = FontWeight.Black)
+            } else {
+                Text(season.gername)
+            }
             Icon(
                 painter = painterResource(season.iconId), contentDescription = null,
                 modifier = Modifier.size(ButtonDefaults.SmallIconSize),
@@ -125,6 +139,9 @@ fun SplashScreen(
         in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
         else -> Season.WINTER
     }
+
+    val season = seasonViewModel.currentSeason.collectAsState()
+    seasonViewModel.selectSeason(todaySeason)
 
     Column(
         modifier = Modifier
@@ -162,7 +179,8 @@ fun SplashScreen(
                 .padding(
                     horizontal = layoutConfig.edgePadding,
                 ),
-            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Headline(text = headline)
             BodyText(text = body(todaySeason))
@@ -175,13 +193,19 @@ fun SplashScreen(
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
             ) {
-                item { SeasonButton(Season.SPRING, seasonViewModel, onNavigateToSpeciesList) }
-                item { SeasonButton(Season.SUMMER, seasonViewModel, onNavigateToSpeciesList) }
-                item { SeasonButton(Season.AUTUMN, seasonViewModel, onNavigateToSpeciesList) }
-                item { SeasonButton(Season.WINTER, seasonViewModel, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.SPRING, seasonViewModel, todaySeason) }
+                item { SeasonButton(Season.SUMMER, seasonViewModel, todaySeason) }
+                item { SeasonButton(Season.AUTUMN, seasonViewModel, todaySeason) }
+                item { SeasonButton(Season.WINTER, seasonViewModel, todaySeason) }
             }
-        }
 
+            IconButton(
+                "Starte deine Entdeckung",
+                R.drawable.bird24,
+                onClick = { onNavigateToSpeciesList(season.value) },
+                colors = buttonColors(containerColor = customColorButton)
+            )
+        }
 
         FlowRow(
             modifier = Modifier
@@ -201,7 +225,7 @@ fun SplashScreen(
                 onNavigateToPrivacy,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Datenschutz-Erklärung")
+                Text("Datenschutz")
             }
             TextButton(
                 onNavigateToAccessibility,
