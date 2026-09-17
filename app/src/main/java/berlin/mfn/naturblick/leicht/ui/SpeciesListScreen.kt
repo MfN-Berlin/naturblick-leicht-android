@@ -77,15 +77,15 @@ fun speciesListTts(season: Season): String {
 
 fun Modifier.spikyBorder(
     color: Color,
-    strokeWidth: Dp = 3.dp,
+    strokeWidth: Dp = 2.dp,
     spikeCount: Int = 40,
-    spikeHeight: Dp = 7.dp
+    spikeHeight: Dp = 4.dp
 ): Modifier = this.drawWithContent {
     drawContent()
 
     val strokePx = strokeWidth.toPx()
     val spikeHeightPx = spikeHeight.toPx()
-    val baseRadius = size.minDimension / 2f - strokePx / 2f
+    val baseRadius = size.minDimension / 2f - (strokePx / 2f + strokePx)
     val center = Offset(size.width / 2f, size.height / 2f)
 
     val path = Path()
@@ -132,7 +132,9 @@ fun SpeciesCard(
                     .fillMaxWidth()
                     .then(
                         if (species.isDifficult) {
-                            Modifier.spikyBorder(color = signalDarkFun)
+                            Modifier
+                                .border(2.dp, signalDarkFun, CircleShape)
+                                .spikyBorder(color = signalDarkFun)
                         } else {
                             Modifier
                         }
