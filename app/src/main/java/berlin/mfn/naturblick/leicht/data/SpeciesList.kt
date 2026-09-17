@@ -56,7 +56,8 @@ data class SpeciesEntry(
     val imageUrl: Uri,
     val imageAuthorUrl: Uri?,
     val audioAsset: AudioAsset? = null,
-    val season: Season
+    val season: Season,
+    val isDifficult: Boolean = false
 ) {
     val imageCopyright: Copyright
         get() = Copyright(
@@ -125,7 +126,8 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        season = Season.SUMMER
+        season = Season.SUMMER,
+        isDifficult = true
     ),
     SpeciesEntry(
         3, "Schmetterling", Gender.MASCULINE, buildAnnotatedString {

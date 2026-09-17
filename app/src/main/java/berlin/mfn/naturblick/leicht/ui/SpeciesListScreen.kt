@@ -7,6 +7,7 @@ package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,7 +31,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
@@ -38,6 +43,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.speciesList
@@ -51,6 +58,8 @@ import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import kotlin.math.cos
+import kotlin.math.sin
 
 fun summerText(season: Season): String {
     return buildString {
@@ -64,6 +73,33 @@ fun speciesListTts(season: Season): String {
         appendLine(summerText(season))
         append("Drücke auf die Tier und Pflanzenbilder für mehr Informationen.")
     }
+}
+
+fun Modifier.spikyBorder(
+    color: Color,
+    strokeWidth: Dp = 3.dp,
+    spikeCount: Int = 40,
+    spikeHeight: Dp = 7.dp
+): Modifier = this.drawWithContent {
+    drawContent()
+
+    val strokePx = strokeWidth.toPx()
+    val spikeHeightPx = spikeHeight.toPx()
+    val baseRadius = size.minDimension / 2f - strokePx / 2f
+    val center = Offset(size.width / 2f, size.height / 2f)
+
+    val path = Path()
+    val totalPoints = spikeCount * 2
+    for (i in 0 until totalPoints) {
+        val angle = (i * Math.PI / spikeCount).toFloat()
+        val radius = if (i % 2 == 0) baseRadius + spikeHeightPx else baseRadius
+        val x = center.x + radius * cos(angle)
+        val y = center.y + radius * sin(angle)
+        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+    }
+    path.close()
+
+    drawPath(path, color = color, style = Stroke(width = strokePx))
 }
 
 @Composable
@@ -93,8 +129,15 @@ fun SpeciesCard(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .aspectRatio(1f)
-                    .clip(CircleShape)
                     .fillMaxWidth()
+                    .then(
+                        if (species.isDifficult) {
+                            Modifier.spikyBorder(color = signalDarkFun)
+                        } else {
+                            Modifier
+                        }
+                    )
+                    .clip(CircleShape)
             )
         } else {
             Image(
@@ -116,6 +159,7 @@ fun SpeciesCard(
         )
     }
 }
+
 
 @Composable
 fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
