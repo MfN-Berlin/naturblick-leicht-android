@@ -37,6 +37,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.speciesList
@@ -162,7 +163,7 @@ fun SpeciesListScreen(
     val orientation = LocalConfiguration.current.orientation
     val observations by viewModel.observations.collectAsState(emptyList())
     val layoutConfig = LocalLayoutConfig.current
-    val currentSeason by seasonViewModel.currentSeason.collectAsState()
+    val currentSeason by seasonViewModel.season.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier

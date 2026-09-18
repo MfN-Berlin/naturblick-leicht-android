@@ -5,29 +5,28 @@
 
 package berlin.mfn.naturblick.leicht.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import berlin.mfn.naturblick.leicht.Season
-import kotlinx.coroutines.flow.MutableStateFlow
+import berlin.mfn.naturblick.leicht.data.seasondatastore.SeasonDataStore
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import java.time.LocalDate
-import java.time.Month
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class SeasonViewModel(app: Application) : AndroidViewModel(app) {
-    val today = LocalDate.now()
+class SeasonViewModel(private val seasonDataStore: SeasonDataStore) : ViewModel() {
 
-    val todaysSeason = when (today.month.value) {
-        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
-        in Month.JUNE.value..Month.AUGUST.value -> Season.SUMMER
-        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
-        else -> Season.WINTER
-    }
+    val season: StateFlow<Season> = seasonDataStore.seasonFlow()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = seasonDataStore.todaysSeason
+        )
 
-    private val _currentSeason = MutableStateFlow(todaysSeason)
-    val currentSeason: StateFlow<Season> = _currentSeason.asStateFlow()
 
-    fun selectSeason(season: Season) {
-        _currentSeason.value = season
+    fun setSeason(season: Season) {
+        viewModelScope.launch {
+            seasonDataStore.setSeason(season)
+        }
     }
 }

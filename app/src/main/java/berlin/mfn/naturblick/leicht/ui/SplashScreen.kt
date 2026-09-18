@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
-import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,10 +27,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +43,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
@@ -72,35 +72,39 @@ fun body(todaySeason: Season): AnnotatedString {
             append("Natur-Buch ")
         }
         appendLine("gespeichert.")
+        appendLine("")
         appendLine("Es ist ${todaySeason.gername}.")
     }
 }
 
-fun tts(todaySeason: Season): String {
+val otherSeasons = "Entdecke eine andere Jahresezeit"
+
+fun tts(todaySeason: Season, currentSeason: Season): String {
     return buildString {
         appendLine(headline)
         appendLine(body(todaySeason))
+        append("Drücke auf den grünen Knopf und starte deine Entdeckung im ${currentSeason.gername}.")
+        appendLine("Möchtest du eine andere Jahreszeit entdecken?")
+        appendLine("Dann drücke auf:")
         appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
-        append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
+
     }
 }
-
-val otherSeasons = "Entdecke eine andere Jahresezeit"
 
 @Composable
 fun SeasonButton(
     season: Season,
     seasonViewModel: SeasonViewModel,
     todaySeason: Season,
+    currentSeason: Season,
     onNavigateToSpeciesList: (Season) -> Unit
 ) {
-    val currentSeason = seasonViewModel.currentSeason.collectAsState()
     Button(
         {
-            seasonViewModel.selectSeason(season)
+            seasonViewModel.setSeason(season)
             onNavigateToSpeciesList(season)
         },
-        colors = if (currentSeason.value == season) buttonColors(containerColor = feature) else buttonColors(),
+        colors = if (currentSeason == season) buttonColors(containerColor = feature) else buttonColors(),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -142,7 +146,7 @@ fun SplashScreen(
         else -> Season.WINTER
     }
 
-    val season = seasonViewModel.currentSeason.collectAsState()
+    val season = seasonViewModel.season.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier
@@ -171,7 +175,7 @@ fun SplashScreen(
                     modifier = Modifier
                         .height(logoSize)
                 )
-                TTSButton(tts(todaySeason), ttsModel, alwaysShowFull = true)
+                TTSButton(tts(todaySeason, currentSeason = season.value), ttsModel, alwaysShowFull = true)
             }
         }
         Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
@@ -192,7 +196,11 @@ fun SplashScreen(
                 colors = buttonColors(containerColor = customColorButton)
             )
 
-            Headline(text = otherSeasons)
+            Headline(
+                text = otherSeasons,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(layoutConfig.halfPadding)
+            )
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier
@@ -201,10 +209,42 @@ fun SplashScreen(
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
             ) {
-                item { SeasonButton(Season.SPRING, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
-                item { SeasonButton(Season.SUMMER, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
-                item { SeasonButton(Season.AUTUMN, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
-                item { SeasonButton(Season.WINTER, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
+                item {
+                    SeasonButton(
+                        Season.SPRING,
+                        seasonViewModel,
+                        todaySeason,
+                        season.value,
+                        onNavigateToSpeciesList
+                    )
+                }
+                item {
+                    SeasonButton(
+                        Season.SUMMER,
+                        seasonViewModel,
+                        todaySeason,
+                        season.value,
+                        onNavigateToSpeciesList
+                    )
+                }
+                item {
+                    SeasonButton(
+                        Season.AUTUMN,
+                        seasonViewModel,
+                        todaySeason,
+                        season.value,
+                        onNavigateToSpeciesList
+                    )
+                }
+                item {
+                    SeasonButton(
+                        Season.WINTER,
+                        seasonViewModel,
+                        todaySeason,
+                        season.value,
+                        onNavigateToSpeciesList
+                    )
+                }
             }
         }
 
