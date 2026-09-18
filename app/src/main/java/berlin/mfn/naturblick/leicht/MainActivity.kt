@@ -38,6 +38,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -49,6 +52,7 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
+import berlin.mfn.naturblick.leicht.data.seasondatastore.SeasonDataStore
 import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
 import berlin.mfn.naturblick.leicht.ui.DensityScaledContent
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
@@ -63,6 +67,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.NaturblickTheme
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
+import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -72,43 +77,51 @@ const val speciesListNavTitle = "Entdecken"
 const val startNavTitle = "Start"
 
 @Serializable
+enum class Season(val gername: String, val iconId: Int) {
+    WINTER("Winter", R.drawable.winter_24px),
+    SPRING("Frühling", R.drawable.spring_24px),
+    SUMMER("Sommer", R.drawable.sunny_24px),
+    AUTUMN("Herbst", R.drawable.autumn_24px)
+}
+
+@Serializable
 sealed interface NavDest {
 
     @Serializable
-    data class SpeciesDiscovered(val speciesId: Int)
+    data class SpeciesDiscovered(val speciesId: Int) : NavDest
 
     @Serializable
-    data class SpeciesPortrait(val speciesId: Int)
+    data class SpeciesPortrait(val speciesId: Int) : NavDest
 
     @Serializable
-    object SpeciesList
+    data class SpeciesList(val season: Season) : NavDest
 
     @Serializable
-    object Start
+    object Start : NavDest
 
     @Serializable
-    object Splash
+    object Splash : NavDest
 
     @Serializable
-    object Discover
+    object Discover : NavDest
 
     @Serializable
-    data class FieldbookPortrait(val speciesId: Int)
+    data class FieldbookPortrait(val speciesId: Int) : NavDest
 
     @Serializable
-    object FieldBookList
+    object FieldBookList : NavDest
 
     @Serializable
-    object FieldBook
+    object FieldBook : NavDest
 
     @Serializable
-    object Privacy
+    object Privacy : NavDest
 
     @Serializable
-    object Imprint
+    object Imprint : NavDest
 
     @Serializable
-    object Accessibility
+    object Accessibility : NavDest
 }
 
 class MainActivity : ComponentActivity() {
@@ -123,11 +136,20 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
                 val navController = rememberNavController()
                 val fieldbookViewModel: FieldbookViewModel by viewModels()
+                val seasonViewModel: SeasonViewModel by viewModels {
+                    viewModelFactory {
+                        initializer {
+                            SeasonViewModel(SeasonDataStore(application.applicationContext))
+                        }
+                    }
+                }
+
                 val ttsModel: TTSViewModel by viewModels()
 
                 val windowSizeClass = calculateWindowSizeClass(this)
                 val orientation = LocalConfiguration.current.orientation
                 val layoutConfig = LayoutConfig.create(windowSizeClass, orientation)
+                val currentSeason by seasonViewModel.season.collectAsStateWithLifecycle()
 
                 CompositionLocalProvider(LocalLayoutConfig provides layoutConfig) {
                     NaturblickTheme {
@@ -154,10 +176,19 @@ class MainActivity : ComponentActivity() {
                                     composable<NavDest.Splash> {
                                         SplashScreen(
                                             ttsModel,
-                                            toEntd = { navController.navigate(NavDest.SpeciesList) },
-                                            toPrivacy = { navController.navigate(NavDest.Privacy) },
-                                            toCopyright = { navController.navigate(NavDest.Imprint) },
-                                            toAccessibility = { navController.navigate(NavDest.Accessibility) })
+                                            seasonViewModel,
+                                            onNavigateToSpeciesList = { season ->
+                                                navController.navigate(
+                                                    NavDest.SpeciesList(season)
+                                                )
+                                            },
+                                            onNavigateToPrivacy = { navController.navigate(NavDest.Privacy) },
+                                            onNavigateToCopyright = { navController.navigate(NavDest.Imprint) },
+                                            onNavigateToAccessibility = {
+                                                navController.navigate(
+                                                    NavDest.Accessibility
+                                                )
+                                            })
                                     }
                                     composable<NavDest.Privacy> {
                                         PrivacyScreen(ttsModel) { navController.navigate(NavDest.Start) }
@@ -171,11 +202,16 @@ class MainActivity : ComponentActivity() {
                                         ) { navController.navigate(NavDest.Start) }
                                     }
                                 }
-                                navigation<NavDest.Discover>(startDestination = NavDest.SpeciesList) {
+                                navigation<NavDest.Discover>(
+                                    startDestination = NavDest.SpeciesList(
+                                        currentSeason
+                                    )
+                                ) {
                                     composable<NavDest.SpeciesList> {
                                         SpeciesListScreen(
                                             ttsModel,
                                             fieldbookViewModel,
+                                            seasonViewModel,
                                             onNavigateToSpeciesPortrait = { selectedSpecies ->
                                                 navController.navigate(
                                                     route = NavDest.SpeciesPortrait(
@@ -223,9 +259,10 @@ class MainActivity : ComponentActivity() {
                                             speciesId = discovered.speciesId,
                                             fieldbookViewModel,
                                             ttsModel,
+                                            currentSeason = currentSeason,
                                             onReturn = {
                                                 navController.popBackStack(
-                                                    NavDest.SpeciesList,
+                                                    NavDest.SpeciesList(currentSeason),
                                                     false
                                                 )
                                             }
@@ -236,7 +273,7 @@ class MainActivity : ComponentActivity() {
                                                         discovered.speciesId
                                                     )
                                             }
-                                            navController.navigate(NavDest.SpeciesList)
+                                            navController.navigate(NavDest.SpeciesList(currentSeason))
                                         }
                                     }
                                 }
@@ -253,7 +290,7 @@ class MainActivity : ComponentActivity() {
                                             },
                                             onNavigateToSpeciesList = {
                                                 navController.navigate(
-                                                    NavDest.SpeciesList
+                                                    NavDest.SpeciesList(currentSeason)
                                                 )
                                             }
                                         )

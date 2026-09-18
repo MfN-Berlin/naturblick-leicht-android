@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
@@ -98,11 +99,12 @@ fun SpeciesDiscoveredScreen(
     speciesId: Int,
     viewModel: FieldbookViewModel,
     ttsModel: TTSViewModel,
+    currentSeason: Season,
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
     val species = speciesList.find { it.id == speciesId }!!
-    val count by viewModel.obsCount.collectAsState(initial = null)
+    val count by viewModel.obsCount(currentSeason).collectAsState(initial = null)
     val layoutConfig = LocalLayoutConfig.current
     Box(contentAlignment = Alignment.Center) {
         Column(
