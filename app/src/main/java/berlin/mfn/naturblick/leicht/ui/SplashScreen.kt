@@ -91,12 +91,14 @@ val otherSeasons = "Entdecke eine andere Jahresezeit"
 fun SeasonButton(
     season: Season,
     seasonViewModel: SeasonViewModel,
-    todaySeason: Season
+    todaySeason: Season,
+    onNavigateToSpeciesList: (Season) -> Unit
 ) {
     val currentSeason = seasonViewModel.currentSeason.collectAsState()
     Button(
         {
             seasonViewModel.selectSeason(season)
+            onNavigateToSpeciesList(season)
         },
         colors = if (currentSeason.value == season) buttonColors(containerColor = feature) else buttonColors(),
         modifier = Modifier.fillMaxWidth()
@@ -141,7 +143,6 @@ fun SplashScreen(
     }
 
     val season = seasonViewModel.currentSeason.collectAsState()
-    seasonViewModel.selectSeason(todaySeason)
 
     Column(
         modifier = Modifier
@@ -185,7 +186,7 @@ fun SplashScreen(
             Headline(text = headline)
             BodyText(text = body(todaySeason))
             IconButton(
-                "Starte deine Entdeckung im ${todaySeason.gername}",
+                "Starte deine Entdeckung im ${season.value.gername}",
                 R.drawable.bird24,
                 onClick = { onNavigateToSpeciesList(season.value) },
                 colors = buttonColors(containerColor = customColorButton)
@@ -200,10 +201,10 @@ fun SplashScreen(
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
             ) {
-                item { SeasonButton(Season.SPRING, seasonViewModel, todaySeason) }
-                item { SeasonButton(Season.SUMMER, seasonViewModel, todaySeason) }
-                item { SeasonButton(Season.AUTUMN, seasonViewModel, todaySeason) }
-                item { SeasonButton(Season.WINTER, seasonViewModel, todaySeason) }
+                item { SeasonButton(Season.SPRING, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.SUMMER, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.AUTUMN, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
+                item { SeasonButton(Season.WINTER, seasonViewModel, todaySeason, onNavigateToSpeciesList) }
             }
         }
 

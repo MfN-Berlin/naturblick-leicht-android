@@ -166,9 +166,9 @@ class MainActivity : ComponentActivity() {
                                         SplashScreen(
                                             ttsModel,
                                             seasonViewModel,
-                                            onNavigateToSpeciesList = {
+                                            onNavigateToSpeciesList = { season ->
                                                 navController.navigate(
-                                                    NavDest.SpeciesList(currentSeason)
+                                                    NavDest.SpeciesList(season)
                                                 )
                                             },
                                             onNavigateToPrivacy = { navController.navigate(NavDest.Privacy) },
