@@ -72,9 +72,7 @@ fun body(todaySeason: Season): AnnotatedString {
             append("Natur-Buch ")
         }
         appendLine("gespeichert.")
-        appendLine("")
         appendLine("Es ist ${todaySeason.gername}.")
-        appendLine("Wähle eine Jahres-Zeit.")
     }
 }
 
@@ -86,6 +84,8 @@ fun tts(todaySeason: Season): String {
         append("Drücke auf den grünen Knopf und starte deine Entdeckung.")
     }
 }
+
+val otherSeasons = "Entdecke eine andere Jahresezeit"
 
 @Composable
 fun SeasonButton(
@@ -184,7 +184,14 @@ fun SplashScreen(
         ) {
             Headline(text = headline)
             BodyText(text = body(todaySeason))
+            IconButton(
+                "Starte deine Entdeckung im ${todaySeason.gername}",
+                R.drawable.bird24,
+                onClick = { onNavigateToSpeciesList(season.value) },
+                colors = buttonColors(containerColor = customColorButton)
+            )
 
+            Headline(text = otherSeasons)
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier
@@ -198,13 +205,6 @@ fun SplashScreen(
                 item { SeasonButton(Season.AUTUMN, seasonViewModel, todaySeason) }
                 item { SeasonButton(Season.WINTER, seasonViewModel, todaySeason) }
             }
-
-            IconButton(
-                "Starte deine Entdeckung",
-                R.drawable.bird24,
-                onClick = { onNavigateToSpeciesList(season.value) },
-                colors = buttonColors(containerColor = customColorButton)
-            )
         }
 
         FlowRow(
