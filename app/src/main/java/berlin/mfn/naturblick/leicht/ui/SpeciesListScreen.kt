@@ -6,6 +6,12 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,6 +60,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
+import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFunInit
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
@@ -132,9 +139,22 @@ fun SpeciesCard(
                     .fillMaxWidth()
                     .then(
                         if (species.isDifficult) {
+
+                            val infiniteTransition = rememberInfiniteTransition()
+
+                            val color by infiniteTransition.animateColor(
+                                initialValue = signalDarkFunInit,
+                                targetValue = signalDarkFun,
+                                animationSpec =
+                                    infiniteRepeatable(
+                                        animation = tween(1000, easing = LinearEasing),
+                                        repeatMode = RepeatMode.Reverse,
+                                    ),
+                            )
+
                             Modifier
-                                .border(2.dp, signalDarkFun, CircleShape)
-                                .spikyBorder(color = signalDarkFun)
+                                .border(2.dp, color, CircleShape)
+                                .spikyBorder(color = color)
                         } else {
                             Modifier
                         }
