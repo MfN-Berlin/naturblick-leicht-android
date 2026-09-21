@@ -1,8 +1,8 @@
-# Naturblick Leicht Android
+# Naturblick - Entdecker-Spiel
 
-This project contains the code for the Android app Naturblick
-Leicht. The project is hosted at the [Museum für Naturkunde
-Berlin](https://www.museumfuernaturkunde.berlin/en).  The code is
+This project contains the code for the Android app Naturblick - Entdecker-Spiel. The project is
+hosted at the [Museum für Naturkunde
+Berlin](https://www.museumfuernaturkunde.berlin/en). The code is
 licensed under MIT license (see [LICENSE.txt](LICENSE.txt) for
 details). If you want to contribute please take a look at
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and
