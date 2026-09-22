@@ -25,11 +25,9 @@ class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
 
     val numNewItems = fieldbook.getNumNewItems()
 
-    fun obsCount(currentSeason: Season, isDifficult: Boolean? = null): Flow<Int> {
+    fun obsCount(currentSeason: Season): Flow<Int> {
         val seasonSpeciesIds = speciesList.filter {
             it.season == currentSeason
-        }.filter {
-            if (isDifficult != null) it.isDifficult == isDifficult else true
         }.map { it.id }
         return observations.map { obss ->
             obss.filter {

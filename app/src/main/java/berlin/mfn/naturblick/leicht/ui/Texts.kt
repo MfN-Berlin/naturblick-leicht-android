@@ -21,14 +21,12 @@ import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 fun Headline(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onBackground,
     style: TextStyle = MaterialTheme.typography.headlineMedium
 ) {
     Text(
         text = text,
         style = style,
         fontWeight = FontWeight.Bold,
-        color = color,
         modifier = modifier
     )
 }

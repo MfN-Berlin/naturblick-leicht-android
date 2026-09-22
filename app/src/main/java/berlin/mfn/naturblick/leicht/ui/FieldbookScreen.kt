@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -152,18 +151,9 @@ fun StarWithCount(count: Int) {
         Icon(
             painter = painterResource(R.drawable.star_filled),
             contentDescription = null,
-            tint = colorEasy,
+            tint = Color.Unspecified,
             modifier = Modifier
                 .size(48.dp)
-                .offset(x = (-3).dp)
-        )
-        Icon(
-            painter = painterResource(R.drawable.star_filled),
-            contentDescription = null,
-            tint = colorDifficult,
-            modifier = Modifier
-                .size(48.dp)
-                .offset(x = 3.dp)
         )
         Text(
             text = "$count",

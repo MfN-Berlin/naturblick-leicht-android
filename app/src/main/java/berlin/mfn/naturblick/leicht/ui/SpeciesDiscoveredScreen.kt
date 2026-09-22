@@ -19,6 +19,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import berlin.mfn.naturblick.leicht.R
@@ -128,7 +129,7 @@ fun SpeciesDiscoveredScreen(
                     appendLine("Willst du weiter machen? Dann drücke den grünen Knopf.")
                     append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
                 },
-                iconTint = if (species.isDifficult) colorDifficult else colorEasy
+                iconTint = Color.Unspecified
             )
             Card {
                 DefaultLayout(

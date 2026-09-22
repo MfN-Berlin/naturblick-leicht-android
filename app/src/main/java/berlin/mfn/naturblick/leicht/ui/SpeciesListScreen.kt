@@ -42,7 +42,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
@@ -64,7 +63,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.roundCorner
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
-import berlin.mfn.naturblick.leicht.ui.theme.sleep100
 import berlin.mfn.naturblick.leicht.ui.theme.sleep700
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
@@ -75,9 +73,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-val colorDifficult = signalDarkFun
-val colorEasy = sleep100
-val containerColorDifficult = sleep700
 fun summerText(season: Season): String {
     return buildString {
         append("Hier sind Tiere und Pflanzen, die du im ${season.gername} entdecken kannst.")
@@ -215,7 +210,6 @@ private fun DrawScope.drawStarShape(
 @Composable
 fun SpeciesCard(
     speciesId: Int,
-    color: Color = colorEasy,
     isObserved: Boolean,
     openSpeciesPortrait: (Int) -> Unit,
     openFieldbookPortrait: (Int) -> Unit
@@ -245,7 +239,6 @@ fun SpeciesCard(
         } else {
             Image(
                 painterResource(R.drawable.star_filled),
-                colorFilter = ColorFilter.tint(color),
                 contentDescription = null,
                 modifier = Modifier
                     .aspectRatio(1f)
@@ -254,7 +247,7 @@ fun SpeciesCard(
         }
         Text(
             species.name,
-            color = if (isObserved) color else white,
+            color = if (isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
                 contentDescription =
@@ -267,56 +260,32 @@ fun SpeciesCard(
 
 @Composable
 fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
-    val difficultCount by viewModel.obsCount(currentSeason, isDifficult = true).collectAsState(0)
-    val easyCount by viewModel.obsCount(currentSeason, isDifficult = false).collectAsState(0)
-    val difficultTotal = speciesList.filter { it.season == (currentSeason) && it.isDifficult }.size
-    val easyTotal = speciesList.filter { it.season == (currentSeason) && !it.isDifficult }.size
+    val count by viewModel.obsCount(currentSeason).collectAsState(0)
+    val total = speciesList.filter { it.season == (currentSeason) }.size
 
     FlowRow(
         itemVerticalAlignment = Alignment.CenterVertically,
         verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
     ) {
-        repeat(easyCount) {
+        repeat(count) {
             Icon(
                 painter = painterResource(R.drawable.star_small),
                 contentDescription = null,
-                tint = colorEasy,
+                tint = signalDarkFun,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
-        repeat(easyTotal - easyCount) {
+        repeat(total - count) {
             Icon(
                 painter = painterResource(R.drawable.star),
                 contentDescription = null,
-                tint = colorEasy,
+                tint = signalDarkFun,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
-    }
-    FlowRow(
-        itemVerticalAlignment = Alignment.CenterVertically,
-        verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
-    ) {
-        repeat(difficultCount) {
-            Icon(
-                painter = painterResource(R.drawable.star_small),
-                contentDescription = null,
-                tint = colorDifficult,
-                modifier = Modifier.padding(horizontal = iconRowPadding)
-            )
-        }
-        repeat(difficultTotal - difficultCount) {
-            Icon(
-                painter = painterResource(R.drawable.star),
-                contentDescription = null,
-                tint = colorDifficult,
-                modifier = Modifier.padding(horizontal = iconRowPadding)
-            )
-        }
-
     }
     Text(
-        text = "${difficultCount + easyCount} von ${difficultTotal + easyTotal} entdeckt",
+        text = "$count von $total entdeckt",
         style = MaterialTheme.typography.bodyMediumEmphasized,
         fontWeight = FontWeight.Bold
     )
@@ -371,7 +340,6 @@ fun SpeciesListScreen(
                         {
                             SpeciesCard(
                                 s.id,
-                                color = colorEasy,
                                 isObserved = observations.find { it.speciesId == s.id } != null,
                                 openSpeciesPortrait = onNavigateToSpeciesPortrait,
                                 openFieldbookPortrait = onNavigateToFieldbookPortrait)
@@ -387,7 +355,7 @@ fun SpeciesListScreen(
                     bottomEnd = 0.dp,
                     bottomStart = 0.dp,
                 ),
-            colors = CardDefaults.cardColors().copy(containerColor = containerColorDifficult)
+            colors = CardDefaults.cardColors().copy(containerColor = sleep700)
         ) {
             Column(
                 modifier = Modifier
@@ -396,7 +364,12 @@ fun SpeciesListScreen(
                         vertical = layoutConfig.defaultPadding
                     ),
             ) {
-                Headline("Schwierig", style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    text = "Schwierig",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = white
+                )
                 GridLayout(
                     orientation = orientation,
                     modifier = if (orientation == ORIENTATION_LANDSCAPE)
@@ -409,7 +382,6 @@ fun SpeciesListScreen(
                             {
                                 SpeciesCard(
                                     s.id,
-                                    color = colorDifficult,
                                     isObserved = observations.find { it.speciesId == s.id } != null,
                                     openSpeciesPortrait = onNavigateToSpeciesPortrait,
                                     openFieldbookPortrait = onNavigateToFieldbookPortrait)
