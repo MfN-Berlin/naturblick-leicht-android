@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -56,7 +57,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
-import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import java.util.Locale
@@ -152,8 +152,18 @@ fun StarWithCount(count: Int) {
         Icon(
             painter = painterResource(R.drawable.star_filled),
             contentDescription = null,
-            tint = signalDarkFun,
-            modifier = Modifier.size(48.dp)
+            tint = colorEasy,
+            modifier = Modifier
+                .size(48.dp)
+                .offset(x = (-3).dp)
+        )
+        Icon(
+            painter = painterResource(R.drawable.star_filled),
+            contentDescription = null,
+            tint = colorDifficult,
+            modifier = Modifier
+                .size(48.dp)
+                .offset(x = 3.dp)
         )
         Text(
             text = "$count",

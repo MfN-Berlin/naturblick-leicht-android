@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -20,12 +21,14 @@ import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 fun Headline(
     text: String,
     modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.onBackground,
     style: TextStyle = MaterialTheme.typography.headlineMedium
 ) {
     Text(
         text = text,
         style = style,
         fontWeight = FontWeight.Bold,
+        color = color,
         modifier = modifier
     )
 }

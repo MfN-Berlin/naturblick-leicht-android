@@ -17,16 +17,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
@@ -59,10 +60,12 @@ import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
+import berlin.mfn.naturblick.leicht.ui.theme.roundCorner
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
+import berlin.mfn.naturblick.leicht.ui.theme.sleep100
+import berlin.mfn.naturblick.leicht.ui.theme.sleep700
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
@@ -72,6 +75,9 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
+val colorDifficult = signalDarkFun
+val colorEasy = sleep100
+val containerColorDifficult = sleep700
 fun summerText(season: Season): String {
     return buildString {
         append("Hier sind Tiere und Pflanzen, die du im ${season.gername} entdecken kannst.")
@@ -209,7 +215,7 @@ private fun DrawScope.drawStarShape(
 @Composable
 fun SpeciesCard(
     speciesId: Int,
-    light: Boolean = false,
+    color: Color = colorEasy,
     isObserved: Boolean,
     openSpeciesPortrait: (Int) -> Unit,
     openFieldbookPortrait: (Int) -> Unit
@@ -238,7 +244,8 @@ fun SpeciesCard(
             )
         } else {
             Image(
-                painterResource(if (species.isDifficult) R.drawable.bluestar_filled else R.drawable.star_filled),
+                painterResource(R.drawable.star_filled),
+                colorFilter = ColorFilter.tint(color),
                 contentDescription = null,
                 modifier = Modifier
                     .aspectRatio(1f)
@@ -247,7 +254,7 @@ fun SpeciesCard(
         }
         Text(
             species.name,
-            color = if (isObserved) signalDarkFun else if (light) black else white,
+            color = if (isObserved) color else white,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
                 contentDescription =
@@ -273,7 +280,7 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
             Icon(
                 painter = painterResource(R.drawable.star_small),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = colorEasy,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
@@ -281,34 +288,33 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
             Icon(
                 painter = painterResource(R.drawable.star),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = colorEasy,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
     }
     FlowRow(
-            itemVerticalAlignment = Alignment.CenterVertically,
-    verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
+        itemVerticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
     ) {
         repeat(difficultCount) {
             Icon(
-                painter = painterResource(R.drawable.bluestar_small),
+                painter = painterResource(R.drawable.star_small),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = colorDifficult,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
         repeat(difficultTotal - difficultCount) {
             Icon(
-                painter = painterResource(R.drawable.bluestar),
+                painter = painterResource(R.drawable.star),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = colorDifficult,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
 
     }
-    Spacer(modifier = Modifier.width(iconRowPadding))
     Text(
         text = "${difficultCount + easyCount} von ${difficultTotal + easyTotal} entdeckt",
         style = MaterialTheme.typography.bodyMediumEmphasized,
@@ -365,6 +371,7 @@ fun SpeciesListScreen(
                         {
                             SpeciesCard(
                                 s.id,
+                                color = colorEasy,
                                 isObserved = observations.find { it.speciesId == s.id } != null,
                                 openSpeciesPortrait = onNavigateToSpeciesPortrait,
                                 openFieldbookPortrait = onNavigateToFieldbookPortrait)
@@ -372,7 +379,16 @@ fun SpeciesListScreen(
                     }
             )
         }
-        Card {
+        Card(
+            shape =
+                RoundedCornerShape(
+                    topStart = roundCorner,
+                    topEnd = roundCorner,
+                    bottomEnd = 0.dp,
+                    bottomStart = 0.dp,
+                ),
+            colors = CardDefaults.cardColors().copy(containerColor = containerColorDifficult)
+        ) {
             Column(
                 modifier = Modifier
                     .padding(
@@ -393,7 +409,7 @@ fun SpeciesListScreen(
                             {
                                 SpeciesCard(
                                     s.id,
-                                    light = true,
+                                    color = colorDifficult,
                                     isObserved = observations.find { it.speciesId == s.id } != null,
                                     openSpeciesPortrait = onNavigateToSpeciesPortrait,
                                     openFieldbookPortrait = onNavigateToFieldbookPortrait)

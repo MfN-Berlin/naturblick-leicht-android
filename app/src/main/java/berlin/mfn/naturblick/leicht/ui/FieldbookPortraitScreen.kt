@@ -96,7 +96,7 @@ fun FieldbookPortraitScreen(
                     append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
                 },
                 title = fieldbookNavTitle,
-                iconTint = signalDarkFun
+                iconTint = if (species.isDifficult) colorDifficult else colorEasy
             )
             DefaultLayout(
                 leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright, ttsModel = ttsModel
