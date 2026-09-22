@@ -6,7 +6,6 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
-import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -14,14 +13,12 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -29,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -46,7 +44,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -66,7 +63,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
-import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFunInit
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
@@ -210,36 +206,6 @@ private fun DrawScope.drawStarShape(
     drawPath(path = path, color = color, alpha = alpha)
 }
 
-
-fun Modifier.spikyBorder(
-    color: Color,
-    foo: Float,
-    strokeWidth: Dp = 2.dp,
-    spikeCount: Int = 40,
-    spikeHeight: Dp = 4.dp
-): Modifier = this.drawWithContent {
-    drawContent()
-
-    val strokePx = strokeWidth.toPx()
-    val spikeHeightPx = spikeHeight.toPx()
-    val baseRadius = size.minDimension / 2f - (strokePx / 2f + strokePx)
-    val center = Offset(size.width / 2f, size.height / 2f)
-
-    val path = Path()
-    val totalPoints = spikeCount * 2
-    for (i in 0 until totalPoints) {
-        val imoved = i + foo
-        val angle = (imoved * Math.PI / spikeCount).toFloat()
-        val radius = if (i % 2 == 0) baseRadius + spikeHeightPx else baseRadius
-        val x = center.x + radius * cos(angle)
-        val y = center.y + radius * sin(angle)
-        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-    }
-    path.close()
-
-    drawPath(path, color = color, style = Stroke(width = strokePx))
-}
-
 @Composable
 fun SpeciesCard(
     speciesId: Int,
@@ -261,72 +227,18 @@ fun SpeciesCard(
             })
     ) {
         if (!isObserved) {
-            if (species.name == "Ahorn") {
-                Image(
-                    painterResource(species.imageResourceIdSq),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .aspectRatio(1f)
-                        .fillMaxWidth()
-                        .then(
-                            Modifier
-                                .pulsingStars()
-
-                        )
-                        .clip(CircleShape)
-                )
-            } else {
-                Image(
-                    painterResource(species.imageResourceIdSq),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .aspectRatio(1f)
-                        .fillMaxWidth()
-                        .then(
-                            if (species.isDifficult) {
-
-                                val infiniteTransition = rememberInfiniteTransition()
-
-                                val color by infiniteTransition.animateColor(
-                                    initialValue = signalDarkFunInit,
-                                    targetValue = signalDarkFun,
-                                    animationSpec =
-                                        infiniteRepeatable(
-                                            animation = tween(1000, easing = LinearEasing),
-                                            repeatMode = RepeatMode.Reverse,
-                                        ),
-                                )
-
-                                val infiniteTransition2 =
-                                    rememberInfiniteTransition(label = "spiky-rotation")
-                                val foo by infiniteTransition2.animateFloat(
-                                    initialValue = 0f,
-                                    targetValue = (40 * 2).toFloat(),
-                                    animationSpec = infiniteRepeatable(
-                                        animation = tween(
-                                            durationMillis = 13000,
-                                            easing = LinearEasing
-                                        ),
-                                        repeatMode = RepeatMode.Restart
-                                    ),
-                                    label = "foo"
-                                )
-
-                                Modifier
-                                    .border(2.dp, color, CircleShape)
-                                    .spikyBorder(color = color, foo = foo)
-                            } else {
-                                Modifier
-                            }
-                        )
-                        .clip(CircleShape)
-                )
-            }
+            Image(
+                painterResource(species.imageResourceIdSq),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .aspectRatio(1f)
+                    .fillMaxWidth()
+                    .clip(CircleShape)
+            )
         } else {
             Image(
-                painterResource(R.drawable.star_filled),
+                painterResource(if (species.isDifficult) R.drawable.bluestar_filled else R.drawable.star_filled),
                 contentDescription = null,
                 modifier = Modifier
                     .aspectRatio(1f)
@@ -335,7 +247,7 @@ fun SpeciesCard(
         }
         Text(
             species.name,
-            color = if (light) black else if (isObserved) signalDarkFun else white,
+            color = if (isObserved) signalDarkFun else if (light) black else white,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
                 contentDescription =
@@ -348,14 +260,16 @@ fun SpeciesCard(
 
 @Composable
 fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
-    val count by viewModel.obsCount(currentSeason).collectAsState(0)
-    val total = speciesList.filter { it.season == (currentSeason) }.size
+    val difficultCount by viewModel.obsCount(currentSeason, isDifficult = true).collectAsState(0)
+    val easyCount by viewModel.obsCount(currentSeason, isDifficult = false).collectAsState(0)
+    val difficultTotal = speciesList.filter { it.season == (currentSeason) && it.isDifficult }.size
+    val easyTotal = speciesList.filter { it.season == (currentSeason) && !it.isDifficult }.size
 
     FlowRow(
         itemVerticalAlignment = Alignment.CenterVertically,
         verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
     ) {
-        repeat(count) {
+        repeat(easyCount) {
             Icon(
                 painter = painterResource(R.drawable.star_small),
                 contentDescription = null,
@@ -363,7 +277,7 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
-        repeat(total - count) {
+        repeat(easyTotal - easyCount) {
             Icon(
                 painter = painterResource(R.drawable.star),
                 contentDescription = null,
@@ -371,13 +285,35 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
-        Spacer(modifier = Modifier.width(iconRowPadding))
-        Text(
-            text = "$count von $total entdeckt",
-            style = MaterialTheme.typography.bodyMediumEmphasized,
-            fontWeight = FontWeight.Bold
-        )
     }
+    FlowRow(
+            itemVerticalAlignment = Alignment.CenterVertically,
+    verticalArrangement = Arrangement.spacedBy(flowRowVerticalPadding)
+    ) {
+        repeat(difficultCount) {
+            Icon(
+                painter = painterResource(R.drawable.bluestar_small),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.padding(horizontal = iconRowPadding)
+            )
+        }
+        repeat(difficultTotal - difficultCount) {
+            Icon(
+                painter = painterResource(R.drawable.bluestar),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.padding(horizontal = iconRowPadding)
+            )
+        }
+
+    }
+    Spacer(modifier = Modifier.width(iconRowPadding))
+    Text(
+        text = "${difficultCount + easyCount} von ${difficultTotal + easyTotal} entdeckt",
+        style = MaterialTheme.typography.bodyMediumEmphasized,
+        fontWeight = FontWeight.Bold
+    )
 }
 
 
@@ -397,35 +333,74 @@ fun SpeciesListScreen(
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
-            .statusBarsPadding()
-            .padding(horizontal = layoutConfig.edgePadding, vertical = layoutConfig.defaultPadding)
-            .fillMaxSize(),
+            .statusBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
     ) {
-        DefaultHeaderLayout(
-            iconId = R.drawable.bird24,
-            ttsModel = ttsModel,
-            title = speciesListNavTitle,
-            tts = speciesListTts(currentSeason),
-            subtitle = summerText(currentSeason)
-        )
+        Column(
+            modifier = Modifier
+                .padding(
+                    horizontal = layoutConfig.edgePadding,
+                    vertical = layoutConfig.defaultPadding
+                ),
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
+        ) {
+            DefaultHeaderLayout(
+                iconId = R.drawable.bird24,
+                ttsModel = ttsModel,
+                title = speciesListNavTitle,
+                tts = speciesListTts(currentSeason),
+                subtitle = summerText(currentSeason)
+            )
 
-        Counter(viewModel, currentSeason)
-        GridLayout(
-            orientation = orientation,
-            modifier = if (orientation == ORIENTATION_LANDSCAPE)
-                Modifier.padding(layoutConfig.defaultPadding)
-            else
-                Modifier.padding(vertical = layoutConfig.defaultPadding),
-            items = speciesList.filter { it.season == currentSeason }.map { s ->
-                {
-                    SpeciesCard(
-                        s.id,
-                        isObserved = observations.find { it.speciesId == s.id } != null,
-                        openSpeciesPortrait = onNavigateToSpeciesPortrait,
-                        openFieldbookPortrait = onNavigateToFieldbookPortrait)
-                }
+            Counter(viewModel, currentSeason)
+            GridLayout(
+                orientation = orientation,
+                modifier = if (orientation == ORIENTATION_LANDSCAPE)
+                    Modifier.padding(layoutConfig.defaultPadding)
+                else
+                    Modifier.padding(vertical = layoutConfig.defaultPadding),
+                items = speciesList
+                    .filter { it.season == currentSeason && !it.isDifficult }
+                    .map { s ->
+                        {
+                            SpeciesCard(
+                                s.id,
+                                isObserved = observations.find { it.speciesId == s.id } != null,
+                                openSpeciesPortrait = onNavigateToSpeciesPortrait,
+                                openFieldbookPortrait = onNavigateToFieldbookPortrait)
+                        }
+                    }
+            )
+        }
+        Card {
+            Column(
+                modifier = Modifier
+                    .padding(
+                        horizontal = layoutConfig.edgePadding,
+                        vertical = layoutConfig.defaultPadding
+                    ),
+            ) {
+                Headline("Schwierig", style = MaterialTheme.typography.headlineSmall)
+                GridLayout(
+                    orientation = orientation,
+                    modifier = if (orientation == ORIENTATION_LANDSCAPE)
+                        Modifier.padding(layoutConfig.defaultPadding)
+                    else
+                        Modifier.padding(vertical = layoutConfig.defaultPadding),
+                    items = speciesList
+                        .filter { it.season == currentSeason && it.isDifficult }
+                        .map { s ->
+                            {
+                                SpeciesCard(
+                                    s.id,
+                                    light = true,
+                                    isObserved = observations.find { it.speciesId == s.id } != null,
+                                    openSpeciesPortrait = onNavigateToSpeciesPortrait,
+                                    openFieldbookPortrait = onNavigateToFieldbookPortrait)
+                            }
+                        }
+                )
             }
-        )
+        }
     }
 }

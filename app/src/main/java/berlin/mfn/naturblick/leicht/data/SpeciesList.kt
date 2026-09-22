@@ -149,7 +149,8 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
         imageLicense = "CC BY-SA 2.5",
         imageAuthorUrl = null,
-        season = Season.SUMMER
+        season = Season.SUMMER,
+        isDifficult = true
     ),
     SpeciesEntry(
         4, "Brennnessel", Gender.FEMININE, buildAnnotatedString {
@@ -169,7 +170,8 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = null,
-        season = Season.SUMMER
+        season = Season.SUMMER,
+        isDifficult = true
     ),
     SpeciesEntry(
         5, "Klee", Gender.MASCULINE, buildAnnotatedString {
