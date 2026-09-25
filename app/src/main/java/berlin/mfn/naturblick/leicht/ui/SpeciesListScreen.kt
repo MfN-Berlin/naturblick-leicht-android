@@ -45,7 +45,6 @@ import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
-import berlin.mfn.naturblick.leicht.ui.theme.roundCorner
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.ui.theme.sleep700
 import berlin.mfn.naturblick.leicht.ui.theme.white
@@ -210,11 +209,7 @@ fun SpeciesListScreen(
         }
         Card(
             shape =
-                RoundedCornerShape(
-                    topStart = roundCorner,
-                    topEnd = roundCorner,
-                    bottomEnd = 0.dp,
-                    bottomStart = 0.dp,
+                RoundedCornerShape(0.dp
                 ),
             colors = CardDefaults.cardColors().copy(containerColor = sleep700)
         ) {

@@ -12,7 +12,5 @@ val iconRowPadding = 4.dp
 
 val flowRowVerticalPadding = 8.dp
 
-val roundCorner = 8.dp
-
 val buttonTextSize = 24.sp
 val logoSize = 100.dp
