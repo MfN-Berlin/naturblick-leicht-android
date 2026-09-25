@@ -56,7 +56,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
-import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import java.util.Locale
@@ -152,8 +151,9 @@ fun StarWithCount(count: Int) {
         Icon(
             painter = painterResource(R.drawable.star_filled),
             contentDescription = null,
-            tint = signalDarkFun,
-            modifier = Modifier.size(48.dp)
+            tint = Color.Unspecified,
+            modifier = Modifier
+                .size(48.dp)
         )
         Text(
             text = "$count",

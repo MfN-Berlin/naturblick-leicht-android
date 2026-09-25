@@ -14,7 +14,14 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePadding: Dp, val iconSize: Dp, val navTextSize: TextUnit, val moveSensitivity: Float) {
+data class LayoutConfig(
+    val columns: Int,
+    val defaultPadding: Dp,
+    val edgePadding: Dp,
+    val iconSize: Dp,
+    val navTextSize: TextUnit,
+    val moveSensitivity: Float
+) {
     val doublePadding = defaultPadding * 2
     val halfPadding = defaultPadding / 2
     val fieldbookAvatar = defaultPadding * 4
@@ -30,7 +37,7 @@ data class LayoutConfig(val columns: Int, val defaultPadding: Dp, val edgePaddin
 
 
         fun create(windowSizeClass: WindowSizeClass, orientation: Int): LayoutConfig {
-            return if(orientation == ORIENTATION_LANDSCAPE) when (windowSizeClass.widthSizeClass) {
+            return if (orientation == ORIENTATION_LANDSCAPE) when (windowSizeClass.widthSizeClass) {
                 WindowWidthSizeClass.Compact -> smallDevicesLayoutConfig
                 WindowWidthSizeClass.Medium -> mediumDevicesLayoutConfig
                 WindowWidthSizeClass.Expanded -> bigDevicesLayoutConfig

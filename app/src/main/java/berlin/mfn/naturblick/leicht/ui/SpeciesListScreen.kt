@@ -11,16 +11,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,23 +30,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.speciesListNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.black
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
+import berlin.mfn.naturblick.leicht.ui.theme.sleep700
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
@@ -66,10 +66,10 @@ fun speciesListTts(season: Season): String {
     }
 }
 
+
 @Composable
 fun SpeciesCard(
     speciesId: Int,
-    light: Boolean = false,
     isObserved: Boolean,
     openSpeciesPortrait: (Int) -> Unit,
     openFieldbookPortrait: (Int) -> Unit
@@ -93,8 +93,8 @@ fun SpeciesCard(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .aspectRatio(1f)
-                    .clip(CircleShape)
                     .fillMaxWidth()
+                    .clip(CircleShape)
             )
         } else {
             Image(
@@ -107,7 +107,7 @@ fun SpeciesCard(
         }
         Text(
             species.name,
-            color = if (light) black else if (isObserved) signalDarkFun else white,
+            color = if (isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
                 contentDescription =
@@ -116,6 +116,7 @@ fun SpeciesCard(
         )
     }
 }
+
 
 @Composable
 fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
@@ -130,7 +131,7 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
             Icon(
                 painter = painterResource(R.drawable.star_small),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = signalDarkFun,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
@@ -138,17 +139,16 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
             Icon(
                 painter = painterResource(R.drawable.star),
                 contentDescription = null,
-                tint = Color.Unspecified,
+                tint = signalDarkFun,
                 modifier = Modifier.padding(horizontal = iconRowPadding)
             )
         }
-        Spacer(modifier = Modifier.width(iconRowPadding))
-        Text(
-            text = "$count von $total entdeckt",
-            style = MaterialTheme.typography.bodyMediumEmphasized,
-            fontWeight = FontWeight.Bold
-        )
     }
+    Text(
+        text = "$count von $total entdeckt",
+        style = MaterialTheme.typography.bodyMediumEmphasized,
+        fontWeight = FontWeight.Bold
+    )
 }
 
 
@@ -168,35 +168,83 @@ fun SpeciesListScreen(
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
-            .statusBarsPadding()
-            .padding(horizontal = layoutConfig.edgePadding, vertical = layoutConfig.defaultPadding)
-            .fillMaxSize(),
+            .statusBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
     ) {
-        DefaultHeaderLayout(
-            iconId = R.drawable.bird24,
-            ttsModel = ttsModel,
-            title = speciesListNavTitle,
-            tts = speciesListTts(currentSeason),
-            subtitle = summerText(currentSeason)
-        )
+        Column(
+            modifier = Modifier
+                .padding(
+                    horizontal = layoutConfig.edgePadding,
+                    vertical = layoutConfig.defaultPadding
+                ),
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
+        ) {
+            DefaultHeaderLayout(
+                iconId = R.drawable.bird24,
+                ttsModel = ttsModel,
+                title = speciesListNavTitle,
+                tts = speciesListTts(currentSeason),
+                subtitle = summerText(currentSeason)
+            )
 
-        Counter(viewModel, currentSeason)
-        GridLayout(
-            orientation = orientation,
-            modifier = if (orientation == ORIENTATION_LANDSCAPE)
-                Modifier.padding(layoutConfig.defaultPadding)
-            else
-                Modifier.padding(vertical = layoutConfig.defaultPadding),
-            items = speciesList.filter { it.season == currentSeason }.map { s ->
-                {
-                    SpeciesCard(
-                        s.id,
-                        isObserved = observations.find { it.speciesId == s.id } != null,
-                        openSpeciesPortrait = onNavigateToSpeciesPortrait,
-                        openFieldbookPortrait = onNavigateToFieldbookPortrait)
-                }
+            Counter(viewModel, currentSeason)
+            GridLayout(
+                orientation = orientation,
+                modifier = if (orientation == ORIENTATION_LANDSCAPE)
+                    Modifier.padding(layoutConfig.defaultPadding)
+                else
+                    Modifier.padding(vertical = layoutConfig.defaultPadding),
+                items = speciesList
+                    .filter { it.season == currentSeason && !it.isDifficult }
+                    .map { s ->
+                        {
+                            SpeciesCard(
+                                s.id,
+                                isObserved = observations.find { it.speciesId == s.id } != null,
+                                openSpeciesPortrait = onNavigateToSpeciesPortrait,
+                                openFieldbookPortrait = onNavigateToFieldbookPortrait)
+                        }
+                    }
+            )
+        }
+        Card(
+            shape =
+                RoundedCornerShape(0.dp
+                ),
+            colors = CardDefaults.cardColors().copy(containerColor = sleep700)
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(
+                        horizontal = layoutConfig.edgePadding,
+                        vertical = layoutConfig.defaultPadding
+                    ),
+            ) {
+                Text(
+                    text = "Schwierig",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = white
+                )
+                GridLayout(
+                    orientation = orientation,
+                    modifier = if (orientation == ORIENTATION_LANDSCAPE)
+                        Modifier.padding(layoutConfig.defaultPadding)
+                    else
+                        Modifier.padding(vertical = layoutConfig.defaultPadding),
+                    items = speciesList
+                        .filter { it.season == currentSeason && it.isDifficult }
+                        .map { s ->
+                            {
+                                SpeciesCard(
+                                    s.id,
+                                    isObserved = observations.find { it.speciesId == s.id } != null,
+                                    openSpeciesPortrait = onNavigateToSpeciesPortrait,
+                                    openFieldbookPortrait = onNavigateToFieldbookPortrait)
+                            }
+                        }
+                )
             }
-        )
+        }
     }
 }

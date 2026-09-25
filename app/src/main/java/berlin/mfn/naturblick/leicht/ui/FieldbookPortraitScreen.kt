@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
@@ -30,7 +31,6 @@ import berlin.mfn.naturblick.leicht.data.speciesList
 import berlin.mfn.naturblick.leicht.fieldbookNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
-import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -96,10 +96,12 @@ fun FieldbookPortraitScreen(
                     append("Hast du ${species.articleAccusative} ${species.name} doch nicht entdeckt? Dann drücke den grauen Knopf.")
                 },
                 title = fieldbookNavTitle,
-                iconTint = signalDarkFun
+                iconTint = Color.Unspecified
             )
             DefaultLayout(
-                leftImage = species.imageResourceIdPan, leftImageCopyright = species.imageCopyright, ttsModel = ttsModel
+                leftImage = species.imageResourceIdPan,
+                leftImageCopyright = species.imageCopyright,
+                ttsModel = ttsModel
             ) {
                 Content(species, observation, layoutConfig, onReturn, onUndo)
             }
