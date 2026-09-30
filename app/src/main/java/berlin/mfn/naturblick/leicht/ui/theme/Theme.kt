@@ -6,12 +6,15 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import berlin.mfn.naturblick.leicht.R
 
 private val lightScheme = lightColorScheme(
@@ -29,6 +32,12 @@ private val lightScheme = lightColorScheme(
     tertiaryContainer = white,
     onTertiaryContainer = black,
 )
+
+private fun TextStyle.bigger(factor: Float = 1.15f): TextStyle = copy(
+    fontSize = fontSize * factor,
+    lineHeight = lineHeight * factor
+)
+
 @Composable
 fun NaturblickTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -44,23 +53,25 @@ fun NaturblickTheme(
     val LatoItalic = Font(R.font.lato_italic, style = FontStyle.Italic)
     val FamilyLato = FontFamily(Lato, LatoBlack, LatoItalic)
 
+
+
     val AppTypography = Typography().run {
         copy(
-            displayLarge = displayLarge.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            displayMedium = displayMedium.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            displaySmall = displaySmall.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            headlineLarge = headlineLarge.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            headlineMedium = headlineMedium.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            headlineSmall = headlineSmall.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            titleLarge = titleLarge.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            titleMedium = titleMedium.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            titleSmall = titleSmall.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            bodyLarge = bodyLarge.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
-            bodyMedium = bodyMedium.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
-            bodySmall = bodySmall.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
-            labelLarge = labelLarge.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            labelMedium = labelMedium.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
-            labelSmall = labelSmall.copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading)
+            displayLarge = displayLarge.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            displayMedium = displayMedium.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            displaySmall = displaySmall.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            headlineLarge = headlineLarge.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            headlineMedium = headlineMedium.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            headlineSmall = headlineSmall.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            titleLarge = titleLarge.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            titleMedium = titleMedium.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            titleSmall = titleSmall.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            bodyLarge = bodyLarge.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+            bodyMedium = bodyMedium.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+            bodySmall = bodySmall.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+            labelLarge = labelLarge.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            labelMedium = labelMedium.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
+            labelSmall = labelSmall.bigger().copy(fontFamily = FamilyLato, hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading)
         )
     }
 
