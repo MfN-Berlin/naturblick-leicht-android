@@ -40,10 +40,9 @@ val impressumText = buildAnnotatedString {
         append("https://www.museumfuernaturkunde.berlin")
     }
     appendLine("\n")
-    appendLine("Vertretungsberechtigte Person\nProf. Johannes Vogel, PhD (Generaldirektor),\nStephan Junker (Geschäftsführer)\n")
+    appendLine("Vertretungsberechtigte Person\nProf. Johannes Vogel, PhD (Generaldirektor)\n")
     appendLine("Zuständige Aufsichtsbehörde\nSenatsverwaltung für Wirtschaft, Technologie und Forschung\nMartin-Luther-Straße 105, 10825 Berlin\n")
     appendLine("Inhaltlich Verantwortliche gemäß § 55 Abs. 2 RStV\nUlrike Sturm\n")
-    appendLine("Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz\nDE262426477\nBankverbindung\nBerliner Bank AG\nKonto-Nummer: 512 087 800\nBankleitzahl: 100 708 48\nIBAN: DE40 1007 0848 051 2087 800\nBIC/SWIFT: DEUTDEDB110\n")
     append("Weitere Informationen ")
     withLink(LinkAnnotation.Url("https://naturblick.museumfuernaturkunde.berlin/about?lang=de")) {
         append("hier")
