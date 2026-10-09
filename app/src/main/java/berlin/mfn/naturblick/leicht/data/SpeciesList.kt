@@ -56,7 +56,7 @@ data class SpeciesEntry(
     val imageUrl: Uri,
     val imageAuthorUrl: Uri?,
     val audioAsset: AudioAsset? = null,
-    val season: Season,
+    val season: List<Season>,
     val isDifficult: Boolean = false
 ) {
     val imageCopyright: Copyright
@@ -103,7 +103,7 @@ val speciesList = listOf(
             "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
             null
         ),
-        season = Season.SUMMER
+        season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
         2, "Libelle", Gender.FEMININE, buildAnnotatedString {
@@ -126,7 +126,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        season = Season.SUMMER,
+        season = listOf(Season.SUMMER),
         isDifficult = true
     ),
     SpeciesEntry(
@@ -149,7 +149,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
         imageLicense = "CC BY-SA 2.5",
         imageAuthorUrl = null,
-        season = Season.SUMMER,
+        season = listOf(Season.SUMMER),
         isDifficult = true
     ),
     SpeciesEntry(
@@ -170,7 +170,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = null,
-        season = Season.SUMMER,
+        season = listOf(Season.SUMMER),
         isDifficult = true
     ),
     SpeciesEntry(
@@ -191,7 +191,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        season = Season.SUMMER
+        season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
         6, "Distel", Gender.FEMININE, buildAnnotatedString {
@@ -210,7 +210,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        season = Season.SUMMER
+        season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
         7, "Ahorn", Gender.MASCULINE, buildAnnotatedString {
@@ -231,7 +231,7 @@ val speciesList = listOf(
         imageUrl = "".toUri(),
         imageLicense = "",
         imageAuthorUrl = null,
-        season = Season.SUMMER
+        season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
         8, "Meise", Gender.FEMININE, buildAnnotatedString {
@@ -258,7 +258,7 @@ val speciesList = listOf(
             "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
             null
         ),
-        season = Season.SUMMER
+        season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
         9, "Gemeine Hainbuche", Gender.FEMININE, buildAnnotatedString {
@@ -277,6 +277,6 @@ val speciesList = listOf(
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
         audioAsset = null,
-        season = Season.AUTUMN
+        season = listOf(Season.AUTUMN)
     )
 ).sortedBy { it.name }
