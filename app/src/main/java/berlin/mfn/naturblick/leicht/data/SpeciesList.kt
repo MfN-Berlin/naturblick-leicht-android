@@ -633,28 +633,5 @@ val speciesList = listOf(
         imageAuthorUrl = null,
         season = listOf(Season.SUMMER),
         isDifficult = true
-    ),
-    SpeciesEntry(
-        23, "Wilde Möhre", Gender.FEMININE, buildAnnotatedString {
-            appendLine("Die Wilde Möhre ist eine Pflanze.")
-            appendLine("Ihre Blüten sind weiß.")
-            appendLine("Viele kleine Blüten stehen zusammen.")
-            appendLine("Sie sehen aus wie ein kleiner Schirm.")
-            appendLine("Die Insekten suchen dort Nahrung.")
-            appendLine("Die Blätter sind fein.")
-            appendLine("Sie sehen aus wie kleine Federn.")
-            append("Die Wilde Möhre ist mit der Garten-Möhre verwandt.")
-        }, buildString {
-            append("Suche an sonnigen Wegrändern und auf Wiesen.")
-        },
-        imageResourceIdSq = R.drawable.wildemoehre_sq,
-        imageResourceIdPan = R.drawable.wildemoehre_pan,
-        imageAuthor = "Christian Fischer",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Daucus_carotaA.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
-        season = listOf(Season.SUMMER),
-        isDifficult = true
     )
-
     ).sortedBy { it.name }
