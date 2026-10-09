@@ -86,7 +86,8 @@ fun tts(todaySeason: Season, currentSeason: Season): String {
         append("Drücke auf den grünen Knopf und starte deine Entdeckung im ${currentSeason.gername}.")
         appendLine("Möchtest du eine andere Jahreszeit entdecken?")
         appendLine("Dann drücke auf:")
-        appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
+//        appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
+        appendLine("${Season.SUMMER.gername} oder ${Season.AUTUMN.gername}")
 
     }
 }
@@ -140,10 +141,11 @@ fun SplashScreen(
 
     val today = LocalDate.now()
     val todaySeason = when (today.month.value) {
-        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
+//        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
         in Month.JUNE.value..Month.AUGUST.value -> Season.SUMMER
-        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
-        else -> Season.WINTER
+//        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
+//        else -> Season.WINTER
+        else -> Season.AUTUMN
     }
 
     val season = seasonViewModel.season.collectAsStateWithLifecycle()
@@ -209,15 +211,15 @@ fun SplashScreen(
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
             ) {
-                item {
-                    SeasonButton(
-                        Season.SPRING,
-                        seasonViewModel,
-                        todaySeason,
-                        season.value,
-                        onNavigateToSpeciesList
-                    )
-                }
+//                item {
+//                    SeasonButton(
+//                        Season.SPRING,
+//                        seasonViewModel,
+//                        todaySeason,
+//                        season.value,
+//                        onNavigateToSpeciesList
+//                    )
+//                }
                 item {
                     SeasonButton(
                         Season.SUMMER,
@@ -236,15 +238,15 @@ fun SplashScreen(
                         onNavigateToSpeciesList
                     )
                 }
-                item {
-                    SeasonButton(
-                        Season.WINTER,
-                        seasonViewModel,
-                        todaySeason,
-                        season.value,
-                        onNavigateToSpeciesList
-                    )
-                }
+//                item {
+//                    SeasonButton(
+//                        Season.WINTER,
+//                        seasonViewModel,
+//                        todaySeason,
+//                        season.value,
+//                        onNavigateToSpeciesList
+//                    )
+//                }
             }
         }
 

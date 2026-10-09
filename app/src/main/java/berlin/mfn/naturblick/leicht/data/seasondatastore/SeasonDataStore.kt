@@ -24,10 +24,11 @@ class SeasonDataStore(private val context: Context) {
     val today = LocalDate.now()
 
     val todaysSeason = when (today.month.value) {
-        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
+//        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
         in Month.JUNE.value..Month.AUGUST.value -> Season.SUMMER
-        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
-        else -> Season.WINTER
+        else -> Season.AUTUMN
+//        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
+//        else -> Season.WINTER
     }
 
 

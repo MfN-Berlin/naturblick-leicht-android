@@ -145,7 +145,7 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
         }
     }
     Text(
-        text = "$count von $total entdeckt",
+        text = "$count von $total im ${currentSeason.gername} entdeckt",
         style = MaterialTheme.typography.bodyMediumEmphasized,
         fontWeight = FontWeight.Bold
     )
