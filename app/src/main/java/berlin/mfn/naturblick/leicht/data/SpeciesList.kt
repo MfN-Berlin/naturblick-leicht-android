@@ -357,8 +357,15 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = null,
-        audioAsset = null,
-        season = listOf(Season.AUTUMN)
+        season = listOf(Season.AUTUMN),
+        audioAsset = AudioAsset(
+            "asset:///graugans.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         13, "Weide", Gender.FEMININE, buildAnnotatedString {
@@ -457,7 +464,14 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        audioAsset = null,
+        audioAsset = AudioAsset(
+            "asset:///rotkehlchen.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        ),
         season = listOf(Season.AUTUMN),
         isDifficult = true
     ),
@@ -487,7 +501,14 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        audioAsset = null,
+        audioAsset = AudioAsset(
+            "asset:///eichhoernchen.mp3".toUri(),
+            "Keckern",
+            "CC BY-SA 3.0",
+            "Gnensch",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        ),
         season = listOf(Season.AUTUMN),
         isDifficult = true
     ),
@@ -517,7 +538,14 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_%28Martin_Mecnarowski%29.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        audioAsset = null,
+        audioAsset = AudioAsset(
+            "asset:///fuchs.mp3".toUri(),
+            "Fuchsruf",
+            "CC BY-SA 3.0",
+            "Gnensch",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        ),
         season = listOf(Season.AUTUMN),
         isDifficult = true
     ),
@@ -544,7 +572,14 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg".toUri(),
         imageLicense = "CC BY-SA 2.0",
         imageAuthorUrl = null,
-        audioAsset = null,
+        audioAsset = AudioAsset(
+            "asset:///igel.mp3".toUri(),
+            "Schnaufen und Boxen",
+            "CC BY-SA 3.0",
+            "Tembrock",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        ),
         season = listOf(Season.AUTUMN),
         isDifficult = true
     ),
