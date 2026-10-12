@@ -65,7 +65,7 @@ fun body(todaySeason: Season): AnnotatedString {
         }
         appendLine("Tiere und Pflanzen in deiner Umgebung.")
         appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
-        append("wird sie im ")
+        append("wird deine Entdeckung im ")
         withStyle(
             style = SpanStyle(fontWeight = FontWeight.Black)
         ) {
