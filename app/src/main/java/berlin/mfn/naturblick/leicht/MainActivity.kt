@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.annotation.Keep
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
@@ -76,6 +77,7 @@ const val fieldbookNavTitle = "Natur-Buch"
 const val speciesListNavTitle = "Entdecken"
 const val startNavTitle = "Start"
 
+@Keep
 @Serializable
 enum class Season(val gername: String, val iconId: Int) {
 //    WINTER("Winter", R.drawable.winter_24px),
