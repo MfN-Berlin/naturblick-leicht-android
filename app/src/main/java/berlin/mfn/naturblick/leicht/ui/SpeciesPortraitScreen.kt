@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesEntry
@@ -54,7 +55,9 @@ fun PortraitContent(
             Headline(
                 text = "${s.article.capitalized()} ${s.name}"
             )
-            BodyText(text = s.description)
+            s.description.forEach { s ->
+               EasyText(s)
+            }
         }
         Column(
             verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
@@ -62,7 +65,9 @@ fun PortraitContent(
             Headline(
                 text = tip, style = MaterialTheme.typography.headlineSmall
             )
-            BodyText(text = s.tip)
+            s.tip.forEach { s ->
+                EasyText(text = AnnotatedString(s))
+            }
         }
         AudioButton(isPlaying, s) { playing ->
             isPlaying = playing
