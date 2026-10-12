@@ -64,23 +64,23 @@ val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast
 
 val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
 
-val emptyFieldbookBody = buildAnnotatedString {
-    append("Mach dich auf den Weg.\n")
-    append("Fülle dein")
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
-        append(" Natur-Buch ")
+val emptyFieldbookBody = listOf(
+    bas { append("Mach dich auf den Weg.") },
+    bas {
+        append("Fülle dein")
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+            append(" Natur-Buch ")
+        }
+        append("mit Tieren und Pflanzen.")
+    },
+    bas {
+        append("Jede")
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+            append(" Entdeckung ")
+        }
+        append("zählt.")
     }
-    append("mit Tieren und Pflanzen.\n")
-    append("Jede")
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
-    ) {
-        append(" Entdeckung ")
-    }
-    append("zählt.")
-}
+)
 
 const val youAlready = "Du hast bereits"
 fun animalsAndPlants(count: Int): String {
@@ -133,7 +133,7 @@ fun EmptyFieldbookContent(
                 style = MaterialTheme.typography.headlineSmall
             )
         }
-        BodyText(emptyFieldbookBody)
+        emptyFieldbookBody.forEach { s -> EasyText(s) }
         IconButton(
             "Gehe auf Entdeckungstour",
             R.drawable.bird24,

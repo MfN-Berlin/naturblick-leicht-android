@@ -11,10 +11,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
+import berlin.mfn.naturblick.leicht.ui.theme.lineHeight
 
+
+fun bas(builder: AnnotatedString.Builder.() -> Unit): AnnotatedString =
+    buildAnnotatedString(builder)
 
 @Composable
 fun Headline(
@@ -45,6 +50,16 @@ fun HeadlineSmall(
 }
 
 @Composable
+fun EasyText(text: AnnotatedString) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyLarge,
+        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * lineHeight
+    )
+}
+
+
+@Composable
 fun BodyText(text: String, fontWeight: FontWeight = FontWeight.Normal) {
     Text(
         text = text,
@@ -59,8 +74,7 @@ fun BodyText(
 ) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyLarge,
-        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.3,
+        style = MaterialTheme.typography.bodyLarge
     )
 }
 

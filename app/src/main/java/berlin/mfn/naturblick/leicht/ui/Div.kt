@@ -18,3 +18,13 @@ fun Div(headline: String, body: AnnotatedString, layoutConfig: LayoutConfig) {
         BodyText(body)
     }
 }
+
+@Composable
+fun Div(headline: String, body: List<AnnotatedString>, layoutConfig: LayoutConfig) {
+    Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
+        Headline(headline)
+        body.forEach { s ->
+            EasyText(s)
+        }
+    }
+}

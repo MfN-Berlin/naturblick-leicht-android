@@ -57,24 +57,30 @@ import java.time.LocalDate
 import java.time.Month
 
 val headline = "Schön, dass du da bist."
-fun body(todaySeason: Season): AnnotatedString {
+
+
+val t1 = buildAnnotatedString {
+    withStyle(
+        style = SpanStyle(fontWeight = FontWeight.Black)
+    ) {
+        append("Entdecke ")
+    }
+    append("Tiere und Pflanzen in deiner Umgebung.")
+}
+
+val t2 = buildAnnotatedString {
+    appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
+    append("wird deine Entdeckung im ")
+    withStyle(
+        style = SpanStyle(fontWeight = FontWeight.Black)
+    ) {
+        append("Natur-Buch ")
+    }
+    append("gespeichert.")
+}
+fun t3(todaySeason: Season): AnnotatedString {
     return buildAnnotatedString {
-        withStyle(
-            style = SpanStyle(fontWeight = FontWeight.Black)
-        ) {
-            append("Entdecke ")
-        }
-        appendLine("Tiere und Pflanzen in deiner Umgebung.")
-        appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
-        append("wird deine Entdeckung im ")
-        withStyle(
-            style = SpanStyle(fontWeight = FontWeight.Black)
-        ) {
-            append("Natur-Buch ")
-        }
-        appendLine("gespeichert.")
-        appendLine("")
-        appendLine("Es ist ${todaySeason.gername}.")
+        append("Es ist ${todaySeason.gername}.")
     }
 }
 
@@ -83,7 +89,9 @@ val otherSeasons = "Entdecke eine andere Jahresezeit"
 fun tts(todaySeason: Season, currentSeason: Season): String {
     return buildString {
         appendLine(headline)
-        appendLine(body(todaySeason))
+        appendLine(t1)
+        appendLine(t2)
+        appendLine(t3(todaySeason))
         append("Drücke auf den grünen Knopf und starte deine Entdeckung im ${currentSeason.gername}.")
         appendLine("Möchtest du eine andere Jahreszeit entdecken?")
         appendLine("Dann drücke auf:")
@@ -192,7 +200,10 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Headline(text = headline)
-            BodyText(text = body(todaySeason))
+            EasyText(t1)
+            EasyText(t2)
+            Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
+            EasyText(t3(todaySeason = todaySeason))
             IconButton(
                 "Starte deine Entdeckung im ${season.value.gername}",
                 R.drawable.bird24,
