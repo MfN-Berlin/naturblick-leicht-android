@@ -110,7 +110,8 @@ fun SeasonButton(
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             if (season == todaySeason) {
                 Text(season.gername, fontWeight = FontWeight.Black)
