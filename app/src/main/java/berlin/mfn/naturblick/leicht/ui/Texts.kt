@@ -60,6 +60,7 @@ fun BodyText(
     Text(
         text = text,
         style = MaterialTheme.typography.bodyLarge,
+        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * 1.3,
     )
 }
 

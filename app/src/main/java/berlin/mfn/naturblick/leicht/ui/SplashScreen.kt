@@ -49,6 +49,7 @@ import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.feature
+import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -198,7 +199,7 @@ fun SplashScreen(
                 onClick = { onNavigateToSpeciesList(season.value) },
                 colors = buttonColors(containerColor = customColorButton)
             )
-
+            Spacer(Modifier.height(flowRowVerticalPadding))
             Headline(
                 text = otherSeasons,
                 style = MaterialTheme.typography.headlineSmall,
