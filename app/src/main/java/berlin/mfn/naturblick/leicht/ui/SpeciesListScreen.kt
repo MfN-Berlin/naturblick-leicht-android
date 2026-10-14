@@ -11,8 +11,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -51,7 +53,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.signalDarkFun
-import berlin.mfn.naturblick.leicht.ui.theme.sleep700
 import berlin.mfn.naturblick.leicht.ui.theme.white
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
@@ -125,6 +126,7 @@ fun SpeciesCard(
                     if (isObserved) "${species.name}, entdeckt" else species.name
             }
         )
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -157,8 +159,7 @@ fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
     }
     Text(
         text = "$count von $total im ${currentSeason.gername} entdeckt",
-        style = MaterialTheme.typography.bodyMediumEmphasized,
-        fontWeight = FontWeight.Bold
+        style = MaterialTheme.typography.bodyMedium
     )
 }
 
@@ -221,9 +222,13 @@ fun SpeciesListScreen(
         }
         Card(
             shape =
-                RoundedCornerShape(0.dp
+                RoundedCornerShape(
+                    0.dp
                 ),
-            colors = CardDefaults.cardColors().copy(containerColor = sleep700)
+            colors = CardDefaults.cardColors().copy(
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiary
+            )
         ) {
             Column(
                 modifier = Modifier
@@ -232,12 +237,9 @@ fun SpeciesListScreen(
                         vertical = layoutConfig.defaultPadding
                     ),
             ) {
-                Text(
-                    text = "Schwierig",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = white
-                )
+                Spacer(modifier = Modifier.height(16.dp))
+                BodyText(text = "Jetzt wird es schwieriger: Diese Tiere und Pflanzen sind nicht überall zu sehen.")
+                Spacer(modifier = Modifier.height(16.dp))
                 GridLayout(
                     orientation = orientation,
                     modifier = if (orientation == ORIENTATION_LANDSCAPE)
