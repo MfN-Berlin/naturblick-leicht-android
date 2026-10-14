@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.white
@@ -30,7 +31,7 @@ fun DefaultHeaderLayout(
     ttsModel: TTSViewModel,
     tts: String,
     title: String,
-    subtitle: String? = null,
+    subtitle: AnnotatedString? = null,
     iconTint: Color = white
 ) {
     val layoutConfig = LocalLayoutConfig.current

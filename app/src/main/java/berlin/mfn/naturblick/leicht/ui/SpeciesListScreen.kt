@@ -30,12 +30,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import berlin.mfn.naturblick.leicht.R
@@ -52,9 +57,15 @@ import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-fun summerText(season: Season): String {
-    return buildString {
-        append("Hier sind Tiere und Pflanzen, die du im ${season.gername} entdecken kannst.")
+fun summerText(season: Season): AnnotatedString {
+    return buildAnnotatedString {
+        append("Hier sind Tiere und Pflanzen, die du im")
+        withStyle(
+            style = SpanStyle(fontWeight = FontWeight.Black)
+        ) {
+            append(" ${season.gername} ")
+        }
+        append("entdecken kannst.")
     }
 }
 
@@ -180,11 +191,12 @@ fun SpeciesListScreen(
             verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
         ) {
             DefaultHeaderLayout(
-                iconId = R.drawable.bird24,
+                iconId = currentSeason.iconId,
                 ttsModel = ttsModel,
                 title = speciesListNavTitle,
                 tts = speciesListTts(currentSeason),
-                subtitle = summerText(currentSeason)
+                subtitle = summerText(currentSeason),
+                iconTint = Color.Unspecified
             )
 
             Counter(viewModel, currentSeason)

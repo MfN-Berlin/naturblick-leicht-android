@@ -80,8 +80,8 @@ const val startNavTitle = "Start"
 @Keep
 @Serializable
 enum class Season(val gername: String, val iconId: Int) {
-//    WINTER("Winter", R.drawable.winter_24px),
-//    SPRING("Frühling", R.drawable.spring_24px),
+    WINTER("Winter", R.drawable.winter_24px),
+    SPRING("Frühling", R.drawable.spring_24px),
     SUMMER("Sommer", R.drawable.sunny_24px),
     AUTUMN("Herbst", R.drawable.autumn_24px)
 }
