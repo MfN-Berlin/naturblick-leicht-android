@@ -14,6 +14,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
+import berlin.mfn.naturblick.leicht.ui.theme.buttonLineHeight
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.lineHeight
 
@@ -83,7 +84,7 @@ fun ButtonText(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         fontSize = buttonTextSize,
-        lineHeight = buttonTextSize,
+        lineHeight = buttonLineHeight,
         style = MaterialTheme.typography.bodyMedium.copy(
             lineBreak = LineBreak.Heading
         ),
