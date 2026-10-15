@@ -12,7 +12,8 @@ val iconRowPadding = 4.dp
 
 val flowRowVerticalPadding = 8.dp
 
-val buttonTextSize = 24.sp
+val buttonTextSize = 28.sp
+val buttonLineHeight = 32.sp
 val logoSize = 100.dp
 
 const val lineHeight = 1.2
