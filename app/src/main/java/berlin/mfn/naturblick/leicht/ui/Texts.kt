@@ -5,6 +5,7 @@
 
 package berlin.mfn.naturblick.leicht.ui
 
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,11 +52,17 @@ fun HeadlineSmall(
 }
 
 @Composable
-fun EasyText(text: AnnotatedString) {
+fun EasyText(text: String) {
+    EasyText(buildAnnotatedString { append(text) })
+}
+
+@Composable
+fun EasyText(text: AnnotatedString, inlineContent: Map<String, InlineTextContent>? = null) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyLarge,
-        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * lineHeight
+        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * lineHeight,
+        inlineContent = inlineContent ?: mapOf()
     )
 }
 

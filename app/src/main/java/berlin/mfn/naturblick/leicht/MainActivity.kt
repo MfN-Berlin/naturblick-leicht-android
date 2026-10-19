@@ -54,6 +54,7 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.data.seasondatastore.SeasonDataStore
+import berlin.mfn.naturblick.leicht.ui.AboutScreen
 import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
 import berlin.mfn.naturblick.leicht.ui.DensityScaledContent
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
@@ -124,6 +125,9 @@ sealed interface NavDest {
 
     @Serializable
     object Accessibility : NavDest
+
+    @Serializable
+    object About : NavDest
 }
 
 class MainActivity : ComponentActivity() {
@@ -190,6 +194,11 @@ class MainActivity : ComponentActivity() {
                                                 navController.navigate(
                                                     NavDest.Accessibility
                                                 )
+                                            },
+                                            onNavigateToAbout = {
+                                                navController.navigate(
+                                                    NavDest.About
+                                                )
                                             })
                                     }
                                     composable<NavDest.Privacy> {
@@ -200,6 +209,11 @@ class MainActivity : ComponentActivity() {
                                     }
                                     composable<NavDest.Accessibility> {
                                         AccessibilityScreen(
+                                            ttsModel
+                                        ) { navController.navigate(NavDest.Start) }
+                                    }
+                                    composable<NavDest.About> {
+                                        AboutScreen(
                                             ttsModel
                                         ) { navController.navigate(NavDest.Start) }
                                     }

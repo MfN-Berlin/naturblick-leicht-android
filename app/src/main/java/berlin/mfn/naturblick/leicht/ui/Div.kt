@@ -15,7 +15,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 fun Div(headline: String, body: AnnotatedString, layoutConfig: LayoutConfig) {
     Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
         Headline(headline)
-        BodyText(body)
+        EasyText(body)
     }
 }
 

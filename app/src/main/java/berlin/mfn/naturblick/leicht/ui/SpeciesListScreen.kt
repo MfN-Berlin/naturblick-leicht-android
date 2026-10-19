@@ -238,7 +238,7 @@ fun SpeciesListScreen(
                     ),
             ) {
                 Spacer(modifier = Modifier.height(16.dp))
-                BodyText(text = "Jetzt wird es schwieriger: Diese Tiere und Pflanzen sind nicht überall zu sehen.")
+                EasyText(text = "Jetzt wird es schwieriger: Diese Tiere und Pflanzen sind nicht überall zu sehen.")
                 Spacer(modifier = Modifier.height(16.dp))
                 GridLayout(
                     orientation = orientation,
