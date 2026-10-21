@@ -52,6 +52,7 @@ private fun LeftImage(
     image: Int,
     copyright: Copyright,
     modifier: Modifier = Modifier,
+    isOnCard: Boolean,
     openFullScreen: () -> Unit
 ) {
     val layoutConfig = LocalLayoutConfig.current
@@ -81,7 +82,7 @@ private fun LeftImage(
                 )
             }
         }
-        CopyrightText(copyright)
+        CopyrightText(copyright, isOnCard = isOnCard)
     }
 }
 
@@ -164,6 +165,7 @@ fun DefaultLayout(
     leftImage: Int,
     leftImageCopyright: Copyright,
     ttsModel: TTSViewModel,
+    isOnCard: Boolean = true,
     right: @Composable () -> Unit
 ) {
     var fullscreen by remember { mutableStateOf(false) }
@@ -185,6 +187,7 @@ fun DefaultLayout(
                 LeftImage(
                     leftImage,
                     leftImageCopyright,
+                    isOnCard = isOnCard,
                     modifier = Modifier.weight(1f, fill = false)
                 ) {
                     fullscreen = true
@@ -200,7 +203,7 @@ fun DefaultLayout(
                 modifier = modifier,
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
             ) {
-                LeftImage(leftImage, leftImageCopyright) {
+                LeftImage(leftImage, leftImageCopyright, isOnCard = isOnCard) {
                     fullscreen = true
                 }
                 Column {

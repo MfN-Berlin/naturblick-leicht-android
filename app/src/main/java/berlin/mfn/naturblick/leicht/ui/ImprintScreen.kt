@@ -110,7 +110,7 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             for (species in speciesList) {
                 species.audioAsset?.let {
                     Text("${species.name}:")
-                    CopyrightText(it.copyright, true, OnBlueLinkStyle)
+                    CopyrightText(it.copyright, false)
                 }
             }
         }
