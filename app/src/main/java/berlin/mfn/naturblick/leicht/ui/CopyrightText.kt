@@ -87,9 +87,10 @@ private fun licenceToLink(licence: String, linkStyles: TextLinkStyles): Annotate
 @Composable
 fun CopyrightText(
     copyright: Copyright,
-    audio: Boolean = false,
-    linkStyles: TextLinkStyles = OnWhiteLinkStyle
+    isOnCard: Boolean,
+    audio: Boolean = false
 ) {
+    val linkStyles = if (isOnCard) OnWhiteLinkStyle else OnBlueLinkStyle
     Text(
         text = buildAnnotatedString {
             withLink(LinkAnnotation.Url(copyright.url, linkStyles)) {
@@ -111,6 +112,13 @@ fun CopyrightText(
             append(licenceToLink(copyright.license, linkStyles))
 
         },
-        style = MaterialTheme.typography.bodySmall
+        //style = MaterialTheme.typography.bodySmall
+        style = MaterialTheme.typography.bodySmall.copy(
+            color = if (isOnCard) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
+        )
     )
 }

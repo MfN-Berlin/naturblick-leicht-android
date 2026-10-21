@@ -241,12 +241,12 @@ val speciesList = listOf(
         listOf(
             "Suche einen Ahorn im Park oder am Straßenrand."
         ),
-        imageResourceIdSq = R.drawable.bergahorn_sq,
-        imageResourceIdPan = R.drawable.bergahorn_pan,
-        imageAuthor = "Rosenzweig",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_leaf_Weinsberg_20070506.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Rosenzweig".toUri(),
+        imageResourceIdSq = R.drawable.feldahorn_sq,
+        imageResourceIdPan = R.drawable.feldahorn_pan,
+        imageAuthor = "Alice Kracht",
+        imageUrl = "https://offene-naturfuehrer.de/web/Datei:Acer_campestre7.JPG".toUri(),
+        imageLicense = "CC BY-SA 4.0",
+        imageAuthorUrl = null,
         season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(

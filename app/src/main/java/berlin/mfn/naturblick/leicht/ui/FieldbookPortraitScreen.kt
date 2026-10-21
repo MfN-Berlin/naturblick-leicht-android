@@ -101,7 +101,8 @@ fun FieldbookPortraitScreen(
             DefaultLayout(
                 leftImage = species.imageResourceIdPan,
                 leftImageCopyright = species.imageCopyright,
-                ttsModel = ttsModel
+                ttsModel = ttsModel,
+                isOnCard = false
             ) {
                 Content(species, observation, layoutConfig, onReturn, onUndo)
             }
