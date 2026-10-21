@@ -94,10 +94,10 @@ val speciesList = listOf(
         ),
         imageResourceIdSq = R.drawable.hummel_sq,
         imageResourceIdPan = R.drawable.hummel_pan,
-        imageAuthor = "",
-        imageUrl = "".toUri(),
-        imageLicense = "",
-        imageAuthorUrl = null,
+        imageAuthor = "Mike Duchstein",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris_Dunkle_Erdhummel_buff-tailed_bumblebee_MD285.jpg".toUri(),
+        imageLicense = "CC BY-SA 4.0 - Wikimedia",
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Mike_Duchstein".toUri(),
         audioAsset = AudioAsset(
             "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
             "Flug-Geräusche",
@@ -154,7 +154,7 @@ val speciesList = listOf(
         imageAuthor = "Darkone",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
         imageLicense = "CC BY-SA 2.5",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri(),
         season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
@@ -180,7 +180,7 @@ val speciesList = listOf(
         imageAuthor = "Krzysztof Ziarnek Kenraiz",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Kenraiz".toUri(),
         season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
@@ -202,7 +202,7 @@ val speciesList = listOf(
         imageAuthor = "Algirdas",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://lt.wikipedia.org/wiki/Naudotojas:Algirdas".toUri(),
         season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
@@ -223,7 +223,7 @@ val speciesList = listOf(
         imageAuthor = "Ivar Leidus",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri(),
         season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
@@ -241,12 +241,12 @@ val speciesList = listOf(
         listOf(
             "Suche einen Ahorn im Park oder am Straßenrand."
         ),
-        imageResourceIdSq = R.drawable.ahorn_sq,
-        imageResourceIdPan = R.drawable.ahorn_pan,
-        imageAuthor = "",
-        imageUrl = "".toUri(),
-        imageLicense = "",
-        imageAuthorUrl = null,
+        imageResourceIdSq = R.drawable.bergahorn_sq,
+        imageResourceIdPan = R.drawable.bergahorn_pan,
+        imageAuthor = "Rosenzweig",
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_leaf_Weinsberg_20070506.jpg".toUri(),
+        imageLicense = "CC BY-SA 3.0",
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Rosenzweig".toUri(),
         season = listOf(Season.SUMMER)
     ),
     SpeciesEntry(
@@ -267,7 +267,7 @@ val speciesList = listOf(
         imageAuthor = "Francis Franklin",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Baresi_franco".toUri(),
         audioAsset = AudioAsset(
             "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
             "Gesang",
@@ -324,10 +324,10 @@ val speciesList = listOf(
         ),
         imageResourceIdSq = R.drawable.wanze_sq,
         imageResourceIdPan = R.drawable.wanze_pan,
-        imageAuthor = "",
+        imageAuthor = "André Karwath",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_(aka).jpg".toUri(),
         imageLicense = "CC BY-SA 2.5",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri(),
         audioAsset = null,
         season = listOf(Season.AUTUMN)
     ),
@@ -354,7 +354,7 @@ val speciesList = listOf(
         imageAuthor = "Aiwok",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Arion_vulgaris_1.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Aiwok".toUri(),
         audioAsset = null,
         season = listOf(Season.AUTUMN)
     ),
@@ -384,7 +384,7 @@ val speciesList = listOf(
         imageAuthor = "Acabashi",
         imageUrl = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Acabashi".toUri(),
         season = listOf(Season.AUTUMN),
         audioAsset = AudioAsset(
             "asset:///graugans.mp3".toUri(),
@@ -415,7 +415,7 @@ val speciesList = listOf(
         imageAuthor = "Liné1",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri(),
         audioAsset = null,
         season = listOf(Season.AUTUMN)
     ),
@@ -442,7 +442,7 @@ val speciesList = listOf(
         imageAuthor = "Rasbak",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Broadview.jpg".toUri(),
         imageLicense = "GFDL 1.2",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Rasbak".toUri(),
         audioAsset = null,
         season = listOf(Season.AUTUMN),
         isDifficult = true
@@ -499,7 +499,7 @@ val speciesList = listOf(
         imageAuthor = "Diego Delso",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://www.wikidata.org/wiki/Q28147777".toUri(),
         audioAsset = AudioAsset(
             "asset:///rotkehlchen.mp3".toUri(),
             "Gesang",
@@ -538,7 +538,7 @@ val speciesList = listOf(
         imageAuthor = "Petra Taenzer",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://500px.com/p/PetraTaenzer".toUri(),
         audioAsset = AudioAsset(
             "asset:///eichhoernchen.mp3".toUri(),
             "Keckern",
@@ -577,7 +577,7 @@ val speciesList = listOf(
         imageAuthor = "Martin Mecnarowski",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_%28Martin_Mecnarowski%29.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri(),
         audioAsset = AudioAsset(
             "asset:///fuchs.mp3".toUri(),
             "Fuchsruf",
@@ -613,7 +613,7 @@ val speciesList = listOf(
         imageAuthor = "Jörg Hempel",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg".toUri(),
         imageLicense = "CC BY-SA 2.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri(),
         audioAsset = AudioAsset(
             "asset:///igel.mp3".toUri(),
             "Schnaufen und Boxen",
@@ -644,9 +644,9 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.amsel_sq,
         imageResourceIdPan = R.drawable.amsel_pan,
         imageAuthor = "Romate",
-        imageUrl = "".toUri(),
+        imageUrl = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
         imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri(),
         season = listOf(Season.SUMMER),
         isDifficult = true,
         audioAsset = AudioAsset(
@@ -679,7 +679,7 @@ val speciesList = listOf(
         imageAuthor = "Grand-Duc, Niabot",
         imageUrl = "https://commons.wikimedia.org/wiki/File:Rana_esculenta_on_Nymphaea_edit.JPG".toUri(),
         imageLicense = "CC BY 3.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri(),
         season = listOf(Season.SUMMER),
         isDifficult = true,
         audioAsset = AudioAsset(
@@ -713,7 +713,7 @@ val speciesList = listOf(
         imageAuthor = "Andreas Eichler",
         imageUrl = "https://commons.wikimedia.org/wiki/File:2014.04.12.-10-Kirschgartshaeuser_Schlaege_Mannheim-Tagpfauenauge.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = null,
+        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri(),
         season = listOf(Season.SUMMER),
         isDifficult = true
     )
