@@ -68,8 +68,9 @@ val textSupport = buildAnnotatedString {
 }
 
 const val textNeedMore =
-    "Möchtest du noch mehr über Tiere und Pflanze lernen?\n\nDann kannst du dir die Naturblick App"
-const val textNaturblickApp = "runterladen.\n\nDie Naturblick App ist anspruchsvoller als diese App hier."
+    "Du kannst dir auch die Naturblick App"
+const val textNaturblickApp1 = "runterladen.\n\nDie Naturblick App ist "
+const val textNaturblickApp2 = " in Leichter Sprache."
 
 private const val urlLebenshilfe =
     "https://www.lebenshilfe-braunschweig.de/informieren/dienstleistungen/#buero-fuer-leichte-sprache"
@@ -190,7 +191,11 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             buildAnnotatedString {
                 append(textNeedMore)
                 appendInlineContent("linkIcon", "[link]")
-                appendLine(textNaturblickApp)
+                append(textNaturblickApp1)
+                withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+                    append("nicht")
+                }
+                append(textNaturblickApp2)
             },
 
             inlineContent = inlineContent
