@@ -143,7 +143,8 @@ fun SplashScreen(
     onNavigateToSpeciesList: (Season) -> Unit,
     onNavigateToPrivacy: () -> Unit,
     onNavigateToCopyright: () -> Unit,
-    onNavigateToAccessibility: () -> Unit
+    onNavigateToAccessibility: () -> Unit,
+    onNavigateToAbout: () -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
     val layoutConfig = LocalLayoutConfig.current
@@ -223,8 +224,8 @@ fun SplashScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp),
-                horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
-                verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
+                horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
+                verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
             ) {
                 item {
                     SeasonButton(
@@ -267,29 +268,40 @@ fun SplashScreen(
 
         FlowRow(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    horizontal = layoutConfig.halfPadding,
-                ),
-            horizontalArrangement = Arrangement.Center
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             TextButton(
                 onClick = (onNavigateToCopyright),
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Impressum")
-            }
-            TextButton(
-                onNavigateToPrivacy,
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-            ) {
-                Text("Datenschutz")
+                Text("Impressum",
+                    style = MaterialTheme.typography.labelMedium,
+                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
             }
             TextButton(
                 onNavigateToAccessibility,
                 modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
             ) {
-                Text("Barriere-Freiheit")
+                Text("Barriere-Freiheit",
+                    style = MaterialTheme.typography.labelMedium,
+                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
+            }
+            TextButton(
+                onNavigateToPrivacy,
+                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+            ) {
+                Text("Datenschutz",
+                    style = MaterialTheme.typography.labelMedium,
+                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
+            }
+            TextButton(
+                onNavigateToAbout,
+                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
+            ) {
+                Text("Über",
+                    style = MaterialTheme.typography.labelMedium,
+                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
             }
         }
     }
