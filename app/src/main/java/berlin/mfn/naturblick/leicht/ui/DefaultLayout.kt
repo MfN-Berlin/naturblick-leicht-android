@@ -13,21 +13,31 @@ import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,43 +45,119 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.data.Copyright
+import berlin.mfn.naturblick.leicht.data.SpeciesImage
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.ui.theme.white
+import berlin.mfn.naturblick.leicht.ui.theme.black
+import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import kotlinx.coroutines.launch
+
+@Composable
+private fun ImageOverlayButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val layoutConfig = LocalLayoutConfig.current
+    Button(
+        onClick,
+        modifier = modifier.size(layoutConfig.iconSize + iconRowPadding * 2),
+        contentPadding = PaddingValues(0.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = black.copy(alpha = 0.5f),
+            contentColor = white
+        )
+    ) {
+        content()
+    }
+}
 
 @Composable
 private fun LeftImage(
-    image: Int,
-    copyright: Copyright,
+    images: List<SpeciesImage>,
+    pagerState: PagerState,
     modifier: Modifier = Modifier,
     isOnCard: Boolean,
     openFullScreen: () -> Unit
 ) {
     val layoutConfig = LocalLayoutConfig.current
+    val scope = rememberCoroutineScope()
     Column(modifier = modifier) {
-
         Box {
-            Image(
-                painterResource(image),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
+            HorizontalPager(
+                state = pagerState,
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.medium)
                     .aspectRatio(4f / 3f)
-            )
-            Button(
+            ) { page ->
+                Image(
+                    painterResource(images[page].resourceId),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            if (pagerState.currentPage > 0) {
+                ImageOverlayButton(
+                    { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) } },
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(layoutConfig.halfPadding)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        contentDescription = "Bild zurück",
+                        modifier = Modifier.size(layoutConfig.iconSize)
+                    )
+                }
+            }
+            if (pagerState.currentPage < images.lastIndex) {
+                ImageOverlayButton(
+                    { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) } },
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(layoutConfig.halfPadding)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = "Bild weiter",
+                        modifier = Modifier.size(layoutConfig.iconSize)
+                    )
+                }
+            }
+            if (images.size > 1) {
+                Text(
+                    "${pagerState.currentPage + 1}/${images.size}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = white,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(layoutConfig.halfPadding)
+                        .background(black.copy(alpha = 0.5f), CircleShape)
+                        .padding(horizontal = layoutConfig.halfPadding, vertical = iconRowPadding)
+                        .semantics {
+                            contentDescription = "Bild ${pagerState.currentPage + 1} von ${images.size}"
+                        }
+                )
+            }
+            ImageOverlayButton(
                 openFullScreen,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(layoutConfig.defaultPadding)
+                    .padding(layoutConfig.halfPadding)
             ) {
                 Icon(
                     painter = painterResource(
@@ -82,7 +168,23 @@ private fun LeftImage(
                 )
             }
         }
-        CopyrightText(copyright, isOnCard = isOnCard)
+        // Alle Copyright-Texte werden gemessen, damit die Höhe beim Blättern gleich bleibt.
+        // Platziert (und damit sichtbar und klickbar) wird nur der Text des aktuellen Bildes.
+        Box {
+            images.forEachIndexed { index, image ->
+                if (index == pagerState.currentPage) {
+                    CopyrightText(image.copyright, isOnCard = isOnCard)
+                } else {
+                    Box(modifier = Modifier.layout { measurable, constraints ->
+                        val placeable = measurable.measure(constraints)
+                        // Box nimmt width / height Platz ein, aber platziert am Ende doch nix drin
+                        layout(placeable.width, placeable.height) {}
+                    }) {
+                        CopyrightText(image.copyright, isOnCard = isOnCard)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -160,57 +262,62 @@ fun FullscreenImageDialog(
 }
 
 @Composable
+fun ImageGallery(
+    images: List<SpeciesImage>,
+    ttsModel: TTSViewModel,
+    modifier: Modifier = Modifier,
+    isOnCard: Boolean = true
+) {
+    var fullscreen by remember { mutableStateOf(false) }
+    val pagerState = rememberPagerState { images.size }
+    if (fullscreen) {
+        FullscreenImageDialog(
+            imageId = images[pagerState.currentPage].resourceId,
+            ttsModel,
+            onDismiss = { fullscreen = false }
+        )
+    }
+    LeftImage(images, pagerState, modifier, isOnCard = isOnCard) {
+        fullscreen = true
+    }
+}
+
+@Composable
 fun DefaultLayout(
     modifier: Modifier = Modifier,
-    leftImage: Int,
-    leftImageCopyright: Copyright,
+    image: SpeciesImage,
     ttsModel: TTSViewModel,
     isOnCard: Boolean = true,
     right: @Composable () -> Unit
 ) {
-    var fullscreen by remember { mutableStateOf(false) }
-
     val orientation = LocalConfiguration.current.orientation
     val layoutConfig = LocalLayoutConfig.current
-    if (fullscreen) {
-        FullscreenImageDialog(
-            imageId = leftImage,
-            ttsModel,
-            onDismiss = { fullscreen = false }
-        )
-    } else {
-        if (orientation == ORIENTATION_LANDSCAPE) {
-            Row(
-                modifier = modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
-            ) {
-                LeftImage(
-                    leftImage,
-                    leftImageCopyright,
-                    isOnCard = isOnCard,
-                    modifier = Modifier.weight(1f, fill = false)
-                ) {
-                    fullscreen = true
-                }
-                Column(
-                    modifier = Modifier.weight(1f)
-                ) {
-                    right()
-                }
-            }
-        } else {
+    if (orientation == ORIENTATION_LANDSCAPE) {
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
+        ) {
+            ImageGallery(
+                listOf(image),
+                ttsModel,
+                isOnCard = isOnCard,
+                modifier = Modifier.weight(1f, fill = false)
+            )
             Column(
-                modifier = modifier,
-                verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
+                modifier = Modifier.weight(1f)
             ) {
-                LeftImage(leftImage, leftImageCopyright, isOnCard = isOnCard) {
-                    fullscreen = true
-                }
-                Column {
-                    right()
-                }
+                right()
+            }
+        }
+    } else {
+        Column(
+            modifier = modifier,
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
+        ) {
+            ImageGallery(listOf(image), ttsModel, isOnCard = isOnCard)
+            Column {
+                right()
             }
         }
     }
-
 }

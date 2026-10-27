@@ -33,6 +33,7 @@ val OnBlueLinkStyle: TextLinkStyles
             textDecoration = TextDecoration.Underline
         ),
     )
+
 private fun licenceToLink(licence: String, linkStyles: TextLinkStyles): AnnotatedString {
 
     fun sa(licence: String): String {
@@ -93,12 +94,13 @@ fun CopyrightText(
     val linkStyles = if (isOnCard) OnWhiteLinkStyle else OnBlueLinkStyle
     Text(
         text = buildAnnotatedString {
-            withLink(LinkAnnotation.Url(copyright.url, linkStyles)) {
-                if (audio) {
-                    append("Aufnahme")
-                } else {
-                    append("Foto")
+            val source = if (audio) "Aufnahme" else "Foto"
+            if (copyright.url != null) {
+                withLink(LinkAnnotation.Url(copyright.url, linkStyles)) {
+                    append(source)
                 }
+            } else {
+                append(source)
             }
             append(" von ")
             if (copyright.authorUrl != null) {
@@ -112,8 +114,7 @@ fun CopyrightText(
             append(licenceToLink(copyright.license, linkStyles))
 
         },
-        //style = MaterialTheme.typography.bodySmall
-        style = MaterialTheme.typography.bodySmall.copy(
+        style = MaterialTheme.typography.labelSmall.copy(
             color = if (isOnCard) {
                 MaterialTheme.colorScheme.onSurface
             } else {

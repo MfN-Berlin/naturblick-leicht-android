@@ -17,3 +17,4 @@ val buttonLineHeight = 32.sp
 val logoSize = 100.dp
 
 const val lineHeight = 1.2
+
