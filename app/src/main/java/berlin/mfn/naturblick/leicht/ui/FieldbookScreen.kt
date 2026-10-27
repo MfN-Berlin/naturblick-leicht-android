@@ -265,8 +265,7 @@ fun FieldbookScreen(
                                                         .clip(CircleShape)
                                                 )
                                                 Text(
-                                                    observation(species, observations.size - count),
-                                                    style = MaterialTheme.typography.titleLarge
+                                                    observation(species, observations.size - count)
                                                 )
                                             }
                                         }
