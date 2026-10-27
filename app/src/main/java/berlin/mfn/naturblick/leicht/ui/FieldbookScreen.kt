@@ -264,7 +264,7 @@ fun FieldbookScreen(
                                                         .size(layoutConfig.fieldbookAvatar)
                                                         .clip(CircleShape)
                                                 )
-                                                Text(
+                                                BodyText(
                                                     observation(species, observations.size - count)
                                                 )
                                             }
