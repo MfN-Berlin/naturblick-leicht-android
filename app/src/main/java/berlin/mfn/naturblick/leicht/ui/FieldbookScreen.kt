@@ -278,7 +278,7 @@ fun FieldbookScreen(
                                                     modifier = Modifier
                                                         .align(Alignment.TopEnd)
                                                         .padding(layoutConfig.defaultPadding)
-                                                        .size(ButtonDefaults.SmallIconSize),
+                                                        .size(ButtonDefaults.MediumIconSize),
                                                     tint = Color.Unspecified
                                                 )
                                             }
