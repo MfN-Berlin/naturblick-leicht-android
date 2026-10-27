@@ -134,7 +134,7 @@ fun SpeciesCard(
 @Composable
 fun Counter(viewModel: FieldbookViewModel, currentSeason: Season) {
     val count by viewModel.obsCount(currentSeason).collectAsState(0)
-    val total = speciesList.filter { it.season.contains(currentSeason) }.size
+    val total = speciesList.filter { it.season == currentSeason }.size
 
     FlowRow(
         itemVerticalAlignment = Alignment.CenterVertically,
@@ -208,7 +208,7 @@ fun SpeciesListScreen(
                 else
                     Modifier.padding(vertical = layoutConfig.defaultPadding),
                 items = speciesList
-                    .filter { it.season.contains(currentSeason) && !it.isDifficult }
+                    .filter { it.season == currentSeason && !it.isDifficult }
                     .map { s ->
                         {
                             SpeciesCard(
@@ -247,7 +247,7 @@ fun SpeciesListScreen(
                     else
                         Modifier.padding(vertical = layoutConfig.defaultPadding),
                     items = speciesList
-                        .filter { it.season.contains(currentSeason) && it.isDifficult }
+                        .filter { it.season == currentSeason && it.isDifficult }
                         .map { s ->
                             {
                                 SpeciesCard(

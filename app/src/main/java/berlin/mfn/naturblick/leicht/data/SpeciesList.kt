@@ -57,7 +57,7 @@ data class SpeciesEntry(
     val imageUrl: Uri,
     val imageAuthorUrl: Uri?,
     val audioAsset: AudioAsset? = null,
-    val season: List<Season>,
+    val season: Season,
     val isDifficult: Boolean = false
 ) {
     val imageCopyright: Copyright
@@ -106,7 +106,7 @@ val speciesList = listOf(
             "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
             null
         ),
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         2, "Libelle", Gender.FEMININE,
@@ -131,7 +131,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = null,
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         3, "Schmetterling", Gender.MASCULINE,
@@ -155,7 +155,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
         imageLicense = "CC BY-SA 2.5",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri(),
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         4, "Brennnessel", Gender.FEMININE,
@@ -181,7 +181,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Kenraiz".toUri(),
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         5, "Klee", Gender.MASCULINE,
@@ -203,7 +203,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = "https://lt.wikipedia.org/wiki/Naudotojas:Algirdas".toUri(),
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         6, "Distel", Gender.FEMININE,
@@ -224,7 +224,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri(),
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         7, "Ahorn", Gender.MASCULINE,
@@ -247,7 +247,7 @@ val speciesList = listOf(
         imageUrl = "https://offene-naturfuehrer.de/web/Datei:Acer_campestre7.JPG".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = null,
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         8, "Meise", Gender.FEMININE,
@@ -276,7 +276,7 @@ val speciesList = listOf(
             "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
             null
         ),
-        season = listOf(Season.SUMMER)
+        season = Season.SUMMER
     ),
     SpeciesEntry(
         9, "Eiche", Gender.FEMININE,
@@ -300,7 +300,7 @@ val speciesList = listOf(
         imageLicense = "CC BY-SA 2.5",
         imageAuthorUrl = null,
         audioAsset = null,
-        season = listOf(Season.AUTUMN)
+        season = Season.AUTUMN
     ),
     SpeciesEntry(
         10, "Wanze", Gender.FEMININE,
@@ -329,7 +329,7 @@ val speciesList = listOf(
         imageLicense = "CC BY-SA 2.5",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri(),
         audioAsset = null,
-        season = listOf(Season.AUTUMN)
+        season = Season.AUTUMN
     ),
     SpeciesEntry(
         11, "Nacktschnecke", Gender.FEMININE,
@@ -356,7 +356,7 @@ val speciesList = listOf(
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Aiwok".toUri(),
         audioAsset = null,
-        season = listOf(Season.AUTUMN)
+        season = Season.AUTUMN
     ),
     SpeciesEntry(
         12, "Gans", Gender.FEMININE,
@@ -385,7 +385,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Acabashi".toUri(),
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         audioAsset = AudioAsset(
             "asset:///graugans.mp3".toUri(),
             "Gesang",
@@ -417,7 +417,7 @@ val speciesList = listOf(
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri(),
         audioAsset = null,
-        season = listOf(Season.AUTUMN)
+        season = Season.AUTUMN
     ),
     // SCHWER
     SpeciesEntry(
@@ -444,7 +444,7 @@ val speciesList = listOf(
         imageLicense = "GFDL 1.2",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Rasbak".toUri(),
         audioAsset = null,
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
@@ -469,7 +469,7 @@ val speciesList = listOf(
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = null,
         audioAsset = null,
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
@@ -508,7 +508,7 @@ val speciesList = listOf(
             "https://suche.tierstimmenarchiv.de".toUri(),
             null
         ),
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
@@ -547,7 +547,7 @@ val speciesList = listOf(
             "https://suche.tierstimmenarchiv.de".toUri(),
             null
         ),
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
@@ -586,7 +586,7 @@ val speciesList = listOf(
             "https://suche.tierstimmenarchiv.de".toUri(),
             null
         ),
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
@@ -622,7 +622,7 @@ val speciesList = listOf(
             "https://suche.tierstimmenarchiv.de".toUri(),
             null
         ),
-        season = listOf(Season.AUTUMN),
+        season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
@@ -647,7 +647,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
         imageLicense = "CC BY-SA 3.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri(),
-        season = listOf(Season.SUMMER),
+        season = Season.SUMMER,
         isDifficult = true,
         audioAsset = AudioAsset(
             "asset:///amsel.mp3".toUri(),
@@ -680,7 +680,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:Rana_esculenta_on_Nymphaea_edit.JPG".toUri(),
         imageLicense = "CC BY 3.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri(),
-        season = listOf(Season.SUMMER),
+        season = Season.SUMMER,
         isDifficult = true,
         audioAsset = AudioAsset(
             "asset:///teichfrosch.mp3".toUri(),
@@ -714,7 +714,7 @@ val speciesList = listOf(
         imageUrl = "https://commons.wikimedia.org/wiki/File:2014.04.12.-10-Kirschgartshaeuser_Schlaege_Mannheim-Tagpfauenauge.jpg".toUri(),
         imageLicense = "CC BY-SA 4.0",
         imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri(),
-        season = listOf(Season.SUMMER),
+        season = Season.SUMMER,
         isDifficult = true
     )
 ).sortedBy { it.name }
