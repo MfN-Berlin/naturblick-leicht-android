@@ -7,9 +7,11 @@ package berlin.mfn.naturblick.leicht.ui
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,10 +47,12 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.startNavTitle
+import berlin.mfn.naturblick.leicht.ui.theme.LayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.lebenshilfeColor
+import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 const val title = "Über uns"
@@ -58,9 +62,14 @@ const val naturblickLink =
 const val naturblickAppLink =
     "https://play.google.com/store/apps/details?id=com.mfn_berlin_stadtnatur_entdecken.naturblick"
 
-const val textOfMuseum = "Diese App wurde am Museum für Naturkunde Berlin vom Team Naturblick entwickelt."
+const val mfnLink =
+    "https://www.museumfuernaturkunde.berlin"
+
+const val textOfMuseum = "Diese App wurde am Museum für Naturkunde Berlin"
+const val textOfMuseum2 = "vom Team Naturblick entwickelt."
+
 val textSupport = buildAnnotatedString {
-    appendLine("Das Team hatte tatkräftige Unterstützung vom")
+    appendLine("Die App entstand in Zusammenarbeit mit dem")
     withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
         appendLine("Büro für Leichte Sprache")
     }
@@ -69,7 +78,7 @@ val textSupport = buildAnnotatedString {
 
 const val textNeedMore =
     "Du kannst dir auch die Naturblick App"
-const val textNaturblickApp1 = "runterladen.\n\nDie Naturblick App ist "
+const val textNaturblickApp1 = "runterladen.\nDie Naturblick App ist "
 const val textNaturblickApp2 = " in Leichter Sprache."
 
 private const val urlLebenshilfe =
@@ -105,86 +114,15 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             append(textOfMuseum)
         }, layoutConfig)
 
-        Card(modifier = Modifier) {
-            Row(
-                modifier = Modifier
-                    .padding(layoutConfig.defaultPadding)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_logo),
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.LargeIconSize)
-                    )
-                    Text(
-                        text = "Naturblick",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
+        MfnBadge(layoutConfig, context)
 
-                }
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(ButtonDefaults.LargeIconSize)
-                        .clickable {
-                            val intent = Intent(
-                                Intent.ACTION_VIEW,
-                                naturblickAppLink.toUri()
-                            )
-                            context.startActivity(intent)
-                        }
-                )
-            }
-        }
+        EasyText(textOfMuseum2)
+
+        NaturblickBadge(layoutConfig, context)
 
         EasyText(textSupport)
 
-        Card {
-            Column(modifier = Modifier.padding(layoutConfig.defaultPadding)) {
-                Row(
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = "Lebenshilfe",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(ButtonDefaults.LargeIconSize)
-                            .clickable {
-                                val intent = Intent(
-                                    Intent.ACTION_VIEW,
-                                    urlLebenshilfe.toUri()
-                                )
-                                context.startActivity(intent)
-                            }
-                    )
-                }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    BodyText("Braunschweig")
-                    Icon(
-                        painter = painterResource(R.drawable.lebenshilfe),
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.LargeIconSize),
-                        tint = lebenshilfeColor
-                    )
-                }
-            }
-        }
+        LebenshilfeBadge(layoutConfig, context)
 
         Spacer(modifier = Modifier.height(8.dp))
         EasyText(
@@ -206,6 +144,133 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             onClick = toStart,
             colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
         )
+    }
+}
+
+@Composable
+private fun MfnBadge(
+    layoutConfig: LayoutConfig,
+    context: Context
+) {
+    Card(modifier = Modifier) {
+        Row(
+            modifier = Modifier
+                .padding(layoutConfig.defaultPadding)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_museum_logo_dark),
+                contentDescription = null,
+                modifier = Modifier
+                    .height(logoSize)
+            )
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(ButtonDefaults.LargeIconSize)
+                    .clickable {
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            mfnLink.toUri()
+                        )
+                        context.startActivity(intent)
+                    }
+            )
+        }
+    }
+}
+
+@Composable
+private fun NaturblickBadge(
+    layoutConfig: LayoutConfig,
+    context: Context
+) {
+    Card(modifier = Modifier) {
+        Row(
+            modifier = Modifier
+                .padding(layoutConfig.defaultPadding)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(ButtonDefaults.ExtraLargeIconSize)
+                )
+                Text(
+                    text = "Naturblick",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(ButtonDefaults.LargeIconSize)
+                    .clickable {
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            naturblickAppLink.toUri()
+                        )
+                        context.startActivity(intent)
+                    }
+            )
+        }
+    }
+}
+
+
+@Composable
+private fun LebenshilfeBadge(
+    layoutConfig: LayoutConfig,
+    context: Context
+) {
+    Card {
+        Column(modifier = Modifier.padding(layoutConfig.defaultPadding)) {
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Lebenshilfe",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(ButtonDefaults.LargeIconSize)
+                        .clickable {
+                            val intent = Intent(
+                                Intent.ACTION_VIEW,
+                                urlLebenshilfe.toUri()
+                            )
+                            context.startActivity(intent)
+                        }
+                )
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(iconRowPadding),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BodyText("Braunschweig")
+                Icon(
+                    painter = painterResource(R.drawable.lebenshilfe),
+                    contentDescription = null,
+                    modifier = Modifier.size(ButtonDefaults.LargeIconSize),
+                    tint = lebenshilfeColor
+                )
+            }
+        }
     }
 }
 
