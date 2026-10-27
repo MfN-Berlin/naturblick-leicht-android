@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -240,14 +241,15 @@ fun FieldbookScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Card(
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
-                                    modifier = Modifier.clickable(onClick = {
-                                        onNavigateToFieldbookPortrait(obs)
-                                    })
-                                ) {
-                                    speciesList.find { species -> species.id == obs.speciesId }
-                                        ?.let { species ->
+                                speciesList.find { species -> species.id == obs.speciesId }
+                                    ?.let { species ->
+                                        Card(
+                                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+                                            border = BorderStroke(width = 2.dp, color = species.season.color),
+                                            modifier = Modifier.clickable(onClick = {
+                                                onNavigateToFieldbookPortrait(obs)
+                                            })
+                                        ) {
                                             Row(
                                                 horizontalArrangement = Arrangement.spacedBy(
                                                     layoutConfig.defaultPadding
