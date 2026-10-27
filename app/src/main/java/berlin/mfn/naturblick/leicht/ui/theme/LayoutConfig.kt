@@ -24,7 +24,7 @@ data class LayoutConfig(
 ) {
     val doublePadding = defaultPadding * 2
     val halfPadding = defaultPadding / 2
-    val fieldbookAvatar = defaultPadding * 4
+    val fieldbookAvatar = defaultPadding * (8-columns)
 
     companion object {
         val smallDevicesLayoutConfig = LayoutConfig(2, 16.dp, 24.dp, 36.dp, 18.sp, 2f)

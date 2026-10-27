@@ -35,7 +35,7 @@ fun IconButton(
         Icon(
             painter = painterResource(resourceId),
             contentDescription = null,
-            modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+            modifier = Modifier.size(ButtonDefaults.LargeIconSize)
         )
         Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
         ButtonText(text)

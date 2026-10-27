@@ -264,9 +264,8 @@ fun FieldbookScreen(
                                                         .size(layoutConfig.fieldbookAvatar)
                                                         .clip(CircleShape)
                                                 )
-                                                Text(
-                                                    observation(species, observations.size - count),
-                                                    style = MaterialTheme.typography.titleLarge
+                                                BodyText(
+                                                    observation(species, observations.size - count)
                                                 )
                                             }
                                         }
