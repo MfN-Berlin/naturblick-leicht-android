@@ -7,10 +7,12 @@ package berlin.mfn.naturblick.leicht.ui
 
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -37,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -50,6 +53,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.feature
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
+import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
@@ -207,18 +211,18 @@ fun SplashScreen(
             EasyText(t2)
             Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
             EasyText(t3(todaySeason = todaySeason))
+            Spacer(Modifier.height(flowRowVerticalPadding))
             IconButton(
                 "Starte deine Entdeckung im ${season.value.gername}",
                 R.drawable.bird24,
                 onClick = { onNavigateToSpeciesList(season.value) },
                 colors = buttonColors(containerColor = customColorButton)
             )
-            Spacer(Modifier.height(flowRowVerticalPadding))
-            Headline(
-                text = otherSeasons,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(layoutConfig.halfPadding)
+            Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
+            BodyText(
+                text = otherSeasons
             )
+            Spacer(modifier = Modifier.height(flowRowVerticalPadding))
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 modifier = Modifier
@@ -264,45 +268,36 @@ fun SplashScreen(
                     )
                 }
             }
-        }
-
-        FlowRow(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            TextButton(
-                onClick = (onNavigateToCopyright),
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-            ) {
-                Text("Impressum",
-                    style = MaterialTheme.typography.labelMedium,
-                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
+            Spacer(Modifier.height(flowRowVerticalPadding))
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    FooterLink("Impressum", onNavigateToCopyright)
+                    FooterLink("Barrierefreiheit", onNavigateToAccessibility)
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    FooterLink("Datenschutz", onNavigateToPrivacy)
+                    FooterLink("Über", onNavigateToAbout)
+                }
             }
-            TextButton(
-                onNavigateToAccessibility,
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-            ) {
-                Text("Barriere-Freiheit",
-                    style = MaterialTheme.typography.labelMedium,
-                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
-            }
-            TextButton(
-                onNavigateToPrivacy,
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-            ) {
-                Text("Datenschutz",
-                    style = MaterialTheme.typography.labelMedium,
-                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
-            }
-            TextButton(
-                onNavigateToAbout,
-                modifier = Modifier.padding(ButtonDefaults.SmallContentPadding)
-            ) {
-                Text("Über",
-                    style = MaterialTheme.typography.labelMedium,
-                    lineHeight = MaterialTheme.typography.labelMedium.lineHeight)
-            }
+            Spacer(Modifier.height(flowRowVerticalPadding))
         }
     }
+}
+
+@Composable
+private fun FooterLink(text: String, onClick: () -> Unit) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = iconRowPadding)
+    )
 }
