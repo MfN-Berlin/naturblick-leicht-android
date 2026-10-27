@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,7 +42,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
@@ -248,24 +248,38 @@ fun FieldbookScreen(
                                 ) {
                                     speciesList.find { species -> species.id == obs.speciesId }
                                         ?.let { species ->
-                                            Row(
-                                                horizontalArrangement = Arrangement.spacedBy(
-                                                    layoutConfig.defaultPadding
-                                                ),
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                modifier = Modifier
-                                                    .padding(layoutConfig.defaultPadding)
-                                            ) {
-                                                Image(
-                                                    painterResource(species.imageResourceIdSq),
-                                                    contentDescription = null,
-                                                    contentScale = ContentScale.Crop,
+                                            Box {
+                                                Row(
+                                                    horizontalArrangement = Arrangement.spacedBy(
+                                                        layoutConfig.defaultPadding
+                                                    ),
+                                                    verticalAlignment = Alignment.CenterVertically,
                                                     modifier = Modifier
-                                                        .size(layoutConfig.fieldbookAvatar)
-                                                        .clip(CircleShape)
-                                                )
-                                                BodyText(
-                                                    observation(species, observations.size - count)
+                                                        .padding(layoutConfig.defaultPadding)
+                                                ) {
+                                                    Image(
+                                                        painterResource(species.imageResourceIdSq),
+                                                        contentDescription = null,
+                                                        contentScale = ContentScale.Crop,
+                                                        modifier = Modifier
+                                                            .size(layoutConfig.fieldbookAvatar)
+                                                            .clip(CircleShape)
+                                                    )
+                                                    BodyText(
+                                                        observation(
+                                                            species,
+                                                            observations.size - count
+                                                        )
+                                                    )
+                                                }
+                                                Icon(
+                                                    painter = painterResource(species.season.iconId),
+                                                    contentDescription = null,
+                                                    modifier = Modifier
+                                                        .align(Alignment.TopEnd)
+                                                        .padding(layoutConfig.defaultPadding)
+                                                        .size(ButtonDefaults.SmallIconSize),
+                                                    tint = Color.Unspecified
                                                 )
                                             }
                                         }
