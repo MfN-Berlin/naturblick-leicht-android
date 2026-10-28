@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,8 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -45,7 +44,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
@@ -110,7 +108,8 @@ fun SeasonButton(
     seasonViewModel: SeasonViewModel,
     todaySeason: Season,
     currentSeason: Season,
-    onNavigateToSpeciesList: (Season) -> Unit
+    onNavigateToSpeciesList: (Season) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Button(
         {
@@ -118,18 +117,18 @@ fun SeasonButton(
             onNavigateToSpeciesList(season)
         },
         colors = if (currentSeason == season) buttonColors(containerColor = feature) else buttonColors(),
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (season == todaySeason) {
-                Text(season.gername, fontWeight = FontWeight.Black)
-            } else {
-                Text(season.gername)
-            }
+            Text(
+                season.gername,
+                fontWeight = if (season == todaySeason) FontWeight.Black else null,
+                modifier = Modifier.weight(1f, fill = false)
+            )
             Icon(
                 painter = painterResource(season.iconId), contentDescription = null,
                 modifier = Modifier.size(ButtonDefaults.SmallIconSize),
@@ -223,49 +222,33 @@ fun SplashScreen(
                 text = otherSeasons
             )
             Spacer(modifier = Modifier.height(flowRowVerticalPadding))
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp),
-                horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding),
+            Column(
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
             ) {
-                item {
-                    SeasonButton(
-                        Season.SPRING,
-                        seasonViewModel,
-                        todaySeason,
-                        season.value,
-                        onNavigateToSpeciesList
-                    )
-                }
-                item {
-                    SeasonButton(
-                        Season.SUMMER,
-                        seasonViewModel,
-                        todaySeason,
-                        season.value,
-                        onNavigateToSpeciesList
-                    )
-                }
-                item {
-                    SeasonButton(
-                        Season.AUTUMN,
-                        seasonViewModel,
-                        todaySeason,
-                        season.value,
-                        onNavigateToSpeciesList
-                    )
-                }
-                item {
-                    SeasonButton(
-                        Season.WINTER,
-                        seasonViewModel,
-                        todaySeason,
-                        season.value,
-                        onNavigateToSpeciesList
-                    )
+                listOf(
+                    Season.SPRING to Season.SUMMER,
+                    Season.AUTUMN to Season.WINTER
+                ).forEach { (first, second) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
+                    ) {
+                        listOf(first, second).forEach { s ->
+                            SeasonButton(
+                                s,
+                                seasonViewModel,
+                                todaySeason,
+                                season.value,
+                                onNavigateToSpeciesList,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                            )
+                        }
+                    }
                 }
             }
             Spacer(Modifier.height(flowRowVerticalPadding))
