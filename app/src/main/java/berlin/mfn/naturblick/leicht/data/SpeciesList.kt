@@ -40,9 +40,25 @@ enum class Gender(
 data class Copyright(
     val license: String,
     val author: String,
-    val url: String,
+    val url: String?,
     val authorUrl: String?
 )
+
+data class SpeciesImage(
+    val resourceId: Int,
+    val license: String,
+    val author: String,
+    val url: Uri?,
+    val authorUrl: Uri?
+) {
+    val copyright: Copyright
+        get() = Copyright(
+            license,
+            author,
+            url?.toString(),
+            authorUrl?.toString()
+        )
+}
 
 data class SpeciesEntry(
     val id: Int,
@@ -51,23 +67,11 @@ data class SpeciesEntry(
     val description: List<AnnotatedString>,
     val tip: List<String>,
     val imageResourceIdSq: Int,
-    val imageResourceIdPan: Int,
-    val imageLicense: String,
-    val imageAuthor: String,
-    val imageUrl: Uri,
-    val imageAuthorUrl: Uri?,
+    val images: List<SpeciesImage>,
     val audioAsset: AudioAsset? = null,
     val season: Season,
     val isDifficult: Boolean = false
 ) {
-    val imageCopyright: Copyright
-        get() = Copyright(
-            imageLicense,
-            imageAuthor,
-            imageUrl.toString(),
-            imageAuthorUrl?.toString()
-        )
-
     val article = gender.nominative
     val articleAccusative = gender.accusative
 
@@ -93,11 +97,15 @@ val speciesList = listOf(
             "Warte ruhig an einer Blüte."
         ),
         imageResourceIdSq = R.drawable.hummel_sq,
-        imageResourceIdPan = R.drawable.hummel_pan,
-        imageAuthor = "Mike Duchstein",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris_Dunkle_Erdhummel_buff-tailed_bumblebee_MD285.jpg".toUri(),
-        imageLicense = "CC BY-SA 4.0 - Wikimedia",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Mike_Duchstein".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.hummel_pan,
+                author = "Mike Duchstein",
+                url = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris_Dunkle_Erdhummel_buff-tailed_bumblebee_MD285.jpg".toUri(),
+                license = "CC BY-SA 4.0 - Wikimedia",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Mike_Duchstein".toUri()
+            )
+        ),
         audioAsset = AudioAsset(
             "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
             "Flug-Geräusche",
@@ -126,11 +134,15 @@ val speciesList = listOf(
             "Libellen fliegen hin und her."
         ),
         imageResourceIdSq = R.drawable.libelle_sq,
-        imageResourceIdPan = R.drawable.libelle_pan,
-        imageAuthor = "Loz (L. B. Tettenborn)",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = null,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.libelle_pan,
+                author = "Loz (L. B. Tettenborn)",
+                url = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            )
+        ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
@@ -150,11 +162,15 @@ val speciesList = listOf(
             "Sie fliegen bei Sonne."
         ),
         imageResourceIdSq = R.drawable.kl_kohlweissling_sq,
-        imageResourceIdPan = R.drawable.kl_kohlweissling_pan,
-        imageAuthor = "Darkone",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
-        imageLicense = "CC BY-SA 2.5",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.kl_kohlweissling_pan,
+                author = "Darkone",
+                url = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri()
+            )
+        ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
@@ -176,11 +192,15 @@ val speciesList = listOf(
             "Suche Brennnesseln am Weg-Rand oder am Zaun."
         ),
         imageResourceIdSq = R.drawable.brennnessel_sq,
-        imageResourceIdPan = R.drawable.brennnessel_pan,
-        imageAuthor = "Krzysztof Ziarnek Kenraiz",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
-        imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Kenraiz".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.brennnessel_pan,
+                author = "Krzysztof Ziarnek Kenraiz",
+                url = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Kenraiz".toUri()
+            )
+        ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
@@ -198,11 +218,15 @@ val speciesList = listOf(
             "Suche Klee auf einer Wiese, im Rasen oder am Weg-Rand."
         ),
         imageResourceIdSq = R.drawable.klee_sq,
-        imageResourceIdPan = R.drawable.klee_pan,
-        imageAuthor = "Algirdas",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://lt.wikipedia.org/wiki/Naudotojas:Algirdas".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.klee_pan,
+                author = "Algirdas",
+                url = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://lt.wikipedia.org/wiki/Naudotojas:Algirdas".toUri()
+            )
+        ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
@@ -219,11 +243,15 @@ val speciesList = listOf(
             "Suche Disteln auf einer sonnigen Wiese."
         ),
         imageResourceIdSq = R.drawable.kratzdistel_sq,
-        imageResourceIdPan = R.drawable.kratzdistel_pan,
-        imageAuthor = "Ivar Leidus",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.kratzdistel_pan,
+                author = "Ivar Leidus",
+                url = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri()
+            )
+        ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
@@ -242,11 +270,15 @@ val speciesList = listOf(
             "Suche einen Ahorn im Park oder am Straßenrand."
         ),
         imageResourceIdSq = R.drawable.feldahorn_sq,
-        imageResourceIdPan = R.drawable.feldahorn_pan,
-        imageAuthor = "Alice Kracht",
-        imageUrl = "https://offene-naturfuehrer.de/web/Datei:Acer_campestre7.JPG".toUri(),
-        imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = null,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.feldahorn_pan,
+                author = "Alice Kracht",
+                url = null,
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            )
+        ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
@@ -263,11 +295,15 @@ val speciesList = listOf(
             "Höre auf ihren Gesang."
         ),
         imageResourceIdSq = R.drawable.blaumeise_sq,
-        imageResourceIdPan = R.drawable.blaumeise_pan,
-        imageAuthor = "Francis Franklin",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Baresi_franco".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.blaumeise_pan,
+                author = "Francis Franklin",
+                url = "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Baresi_franco".toUri()
+            )
+        ),
         audioAsset = AudioAsset(
             "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
             "Gesang",
@@ -294,11 +330,15 @@ val speciesList = listOf(
             "Suche in Parks und an Waldrändern."
         ),
         imageResourceIdSq = R.drawable.eiche_sq,
-        imageResourceIdPan = R.drawable.eiche_pan,
-        imageAuthor = "Nikanos",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Quercus_Robur_031.jpg".toUri(),
-        imageLicense = "CC BY-SA 2.5",
-        imageAuthorUrl = null,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.eiche_pan,
+                author = "Nikanos",
+                url = "https://commons.wikimedia.org/wiki/File:Quercus_Robur_031.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = null
+            )
+        ),
         audioAsset = null,
         season = Season.AUTUMN
     ),
@@ -323,11 +363,15 @@ val speciesList = listOf(
             "Die roten Feuerwanzen findet man manchmal in großen Gruppen."
         ),
         imageResourceIdSq = R.drawable.wanze_sq,
-        imageResourceIdPan = R.drawable.wanze_pan,
-        imageAuthor = "André Karwath",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_(aka).jpg".toUri(),
-        imageLicense = "CC BY-SA 2.5",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.wanze_pan,
+                author = "André Karwath",
+                url = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_(aka).jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri()
+            )
+        ),
         audioAsset = null,
         season = Season.AUTUMN
     ),
@@ -350,11 +394,15 @@ val speciesList = listOf(
             "Bei Trockenheit verstecken sie sich."
         ),
         imageResourceIdSq = R.drawable.schnecke_sq,
-        imageResourceIdPan = R.drawable.schnecke_pan,
-        imageAuthor = "Aiwok",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Arion_vulgaris_1.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Aiwok".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.schnecke_pan,
+                author = "Aiwok",
+                url = "https://commons.wikimedia.org/wiki/File:Arion_vulgaris_1.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Aiwok".toUri()
+            )
+        ),
         audioAsset = null,
         season = Season.AUTUMN
     ),
@@ -380,11 +428,15 @@ val speciesList = listOf(
             "So kann man sie am Himmel gut erkennen."
         ),
         imageResourceIdSq = R.drawable.gans_sq,
-        imageResourceIdPan = R.drawable.gans_pan,
-        imageAuthor = "Acabashi",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
-        imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Acabashi".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.gans_pan,
+                author = "Acabashi",
+                url = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Acabashi".toUri()
+            )
+        ),
         season = Season.AUTUMN,
         audioAsset = AudioAsset(
             "asset:///graugans.mp3".toUri(),
@@ -411,11 +463,15 @@ val speciesList = listOf(
             "Suche an Ufern, in Parks und auf feuchten Wiesen."
         ),
         imageResourceIdSq = R.drawable.weide_sq,
-        imageResourceIdPan = R.drawable.weide_pan,
-        imageAuthor = "Liné1",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.weide_pan,
+                author = "Liné1",
+                url = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri()
+            )
+        ),
         audioAsset = null,
         season = Season.AUTUMN
     ),
@@ -438,11 +494,15 @@ val speciesList = listOf(
             "Walnussbäume stehen nicht überall."
         ),
         imageResourceIdSq = R.drawable.walnuss_sq,
-        imageResourceIdPan = R.drawable.walnuss_pan,
-        imageAuthor = "Rasbak",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Broadview.jpg".toUri(),
-        imageLicense = "GFDL 1.2",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Rasbak".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.walnuss_pan,
+                author = "Rasbak",
+                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Broadview.jpg".toUri(),
+                license = "GFDL 1.2",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Rasbak".toUri()
+            )
+        ),
         audioAsset = null,
         season = Season.AUTUMN,
         isDifficult = true
@@ -463,11 +523,15 @@ val speciesList = listOf(
             "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
         ),
         imageResourceIdSq = R.drawable.kastanie_sq,
-        imageResourceIdPan = R.drawable.kastanie_pan,
-        imageAuthor = "Alice Kracht",
-        imageUrl = "https://offene-naturfuehrer.de/web/Datei:Aesculus_hippocastanum_(14).JPG".toUri(),
-        imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = null,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.kastanie_pan,
+                author = "Alice Kracht",
+                url = null,
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            )
+        ),
         audioAsset = null,
         season = Season.AUTUMN,
         isDifficult = true
@@ -495,11 +559,15 @@ val speciesList = listOf(
             "Manchmal siehst du es in einer Hecke sitzen."
         ),
         imageResourceIdSq = R.drawable.rotkehlchen_sq,
-        imageResourceIdPan = R.drawable.rotkehlchen_pan,
-        imageAuthor = "Diego Delso",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://www.wikidata.org/wiki/Q28147777".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.rotkehlchen_pan,
+                author = "Diego Delso",
+                url = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://www.wikidata.org/wiki/Q28147777".toUri()
+            )
+        ),
         audioAsset = AudioAsset(
             "asset:///rotkehlchen.mp3".toUri(),
             "Gesang",
@@ -534,11 +602,15 @@ val speciesList = listOf(
             "Es heißt Kobel."
         ),
         imageResourceIdSq = R.drawable.eichhoernchen_sq,
-        imageResourceIdPan = R.drawable.eichhoernchen_pan,
-        imageAuthor = "Petra Taenzer",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://500px.com/p/PetraTaenzer".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.eichhoernchen_pan,
+                author = "Petra Taenzer",
+                url = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://500px.com/p/PetraTaenzer".toUri()
+            )
+        ),
         audioAsset = AudioAsset(
             "asset:///eichhoernchen.mp3".toUri(),
             "Keckern",
@@ -573,11 +645,15 @@ val speciesList = listOf(
             "Die Spuren können auch von einem Hund stammen."
         ),
         imageResourceIdSq = R.drawable.fuchs_sq,
-        imageResourceIdPan = R.drawable.fuchs_pan,
-        imageAuthor = "Martin Mecnarowski",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_%28Martin_Mecnarowski%29.jpg".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.fuchs_pan,
+                author = "Martin Mecnarowski",
+                url = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_%28Martin_Mecnarowski%29.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri()
+            )
+        ),
         audioAsset = AudioAsset(
             "asset:///fuchs.mp3".toUri(),
             "Fuchsruf",
@@ -609,11 +685,15 @@ val speciesList = listOf(
             "Du findest vielleicht kleine Pfoten-Abdrücke im feuchten Boden."
         ),
         imageResourceIdSq = R.drawable.igel_sq,
-        imageResourceIdPan = R.drawable.igel_pan,
-        imageAuthor = "Jörg Hempel",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg".toUri(),
-        imageLicense = "CC BY-SA 2.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.igel_pan,
+                author = "Jörg Hempel",
+                url = "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg".toUri(),
+                license = "CC BY-SA 2.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
+            )
+        ),
         audioAsset = AudioAsset(
             "asset:///igel.mp3".toUri(),
             "Schnaufen und Boxen",
@@ -642,11 +722,15 @@ val speciesList = listOf(
             "Amseln leben oft in der Nähe von Menschen. Man kann sie gut hören und sehen."
         ),
         imageResourceIdSq = R.drawable.amsel_sq,
-        imageResourceIdPan = R.drawable.amsel_pan,
-        imageAuthor = "Romate",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
-        imageLicense = "CC BY-SA 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.amsel_pan,
+                author = "Romate",
+                url = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri()
+            )
+        ),
         season = Season.SUMMER,
         isDifficult = true,
         audioAsset = AudioAsset(
@@ -675,11 +759,15 @@ val speciesList = listOf(
             "Zwischen den Pflanzen ist er gut versteckt."
         ),
         imageResourceIdSq = R.drawable.teichfrosch_sq,
-        imageResourceIdPan = R.drawable.teichfrosch_pan,
-        imageAuthor = "Grand-Duc, Niabot",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:Rana_esculenta_on_Nymphaea_edit.JPG".toUri(),
-        imageLicense = "CC BY 3.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.teichfrosch_pan,
+                author = "Grand-Duc, Niabot",
+                url = "https://commons.wikimedia.org/wiki/File:Rana_esculenta_on_Nymphaea_edit.JPG".toUri(),
+                license = "CC BY 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri()
+            )
+        ),
         season = Season.SUMMER,
         isDifficult = true,
         audioAsset = AudioAsset(
@@ -709,11 +797,15 @@ val speciesList = listOf(
             "Nicht immer hat man Glück einen zu sehen."
         ),
         imageResourceIdSq = R.drawable.tagpfauenauge_sq,
-        imageResourceIdPan = R.drawable.tagpfauenauge_pan,
-        imageAuthor = "Andreas Eichler",
-        imageUrl = "https://commons.wikimedia.org/wiki/File:2014.04.12.-10-Kirschgartshaeuser_Schlaege_Mannheim-Tagpfauenauge.jpg".toUri(),
-        imageLicense = "CC BY-SA 4.0",
-        imageAuthorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri(),
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.tagpfauenauge_pan,
+                author = "Andreas Eichler",
+                url = "https://commons.wikimedia.org/wiki/File:2014.04.12.-10-Kirschgartshaeuser_Schlaege_Mannheim-Tagpfauenauge.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri()
+            )
+        ),
         season = Season.SUMMER,
         isDifficult = true
     )

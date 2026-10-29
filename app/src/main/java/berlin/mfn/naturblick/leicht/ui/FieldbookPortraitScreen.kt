@@ -99,12 +99,11 @@ fun FieldbookPortraitScreen(
                 iconTint = Color.Unspecified
             )
             DefaultLayout(
-                leftImage = species.imageResourceIdPan,
-                leftImageCopyright = species.imageCopyright,
+                image = species.images.first(),
                 ttsModel = ttsModel,
                 isOnCard = false
             ) {
-                Content(species, observation, layoutConfig, onReturn, onUndo)
+                Content(species, observation, layoutConfig, ttsModel, onReturn, onUndo)
             }
         }
     }
@@ -116,6 +115,7 @@ private fun Content(
     species: SpeciesEntry,
     observation: Observation?,
     layoutConfig: LayoutConfig,
+    ttsModel: TTSViewModel,
     onReturn: () -> Unit,
     onUndo: () -> Unit
 ) {
@@ -124,6 +124,11 @@ private fun Content(
         Div("${species.article.capitalized()} ${species.name}", species.description, layoutConfig)
         AudioButton(isPlaying, species) { playing ->
             isPlaying = playing
+        }
+        val leftImages = species.images.drop(1)
+        if (leftImages.isNotEmpty()) {
+            Headline(text = "Mehr Bilder", style = MaterialTheme.typography.headlineSmall)
+            ImageGallery(leftImages, ttsModel, isOnCard = false)
         }
         observation?.let {
             Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
