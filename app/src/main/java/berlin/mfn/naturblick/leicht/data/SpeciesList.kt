@@ -11,6 +11,7 @@ import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.ui.bas
+import berlin.mfn.naturblick.leicht.ui.text
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 
 data class AudioAsset(
@@ -84,13 +85,13 @@ val speciesList = listOf(
     SpeciesEntry(
         1, "Hummel", Gender.FEMININE,
         listOf(
-            bas { append("Hummeln sind rund und dicht behaart.") },
-            bas { append("Sie haben 2 durchsichtige Flügel.") },
-            bas { append("Sie besuchen viele Blüten.") },
-            bas { append("Sie fliegen auch an kühlen Tagen.") },
-            bas { append("Es gibt viele verschiedene Hummeln.") },
-            bas { append("Hummeln sind Insekten.") },
-            bas { append("Insekten haben 6 Beine.") }
+            text("Hummeln sind rund und dicht behaart."),
+            text("Sie haben 2 durchsichtige Flügel."),
+            text("Sie besuchen viele Blüten."),
+            text("Sie fliegen auch an kühlen Tagen."),
+            text("Es gibt viele verschiedene Hummeln."),
+            text("Hummeln sind Insekten."),
+            text("Insekten haben 6 Beine.")
         ),
         listOf(
             "Suche auf Blumen im Garten oder am Weg-Rand.",
@@ -119,14 +120,14 @@ val speciesList = listOf(
     SpeciesEntry(
         2, "Libelle", Gender.FEMININE,
         listOf(
-            bas { append("Libellen haben 4 durchsichtige Flügel.") },
-            bas { append("Sie haben einen langen Körper.") },
-            bas { append("Sie haben große Augen.") },
-            bas { append("Sie fliegen sehr schnell.") },
-            bas { append("Die Jungen leben im Wasser.") },
-            bas { append("Es gibt viele verschiedene Libellen.") },
-            bas { append("Libellen sind Insekten.") },
-            bas { append("Insekten haben 6 Beine.") }
+            text("Libellen haben 4 durchsichtige Flügel."),
+            text("Sie haben einen langen Körper."),
+            text("Sie haben große Augen."),
+            text("Sie fliegen sehr schnell."),
+            text("Die Jungen leben im Wasser."),
+            text("Es gibt viele verschiedene Libellen."),
+            text("Libellen sind Insekten."),
+            text("Insekten haben 6 Beine.")
         ),
         listOf(
             "Suche am Teich oder am Bach.",
@@ -148,14 +149,14 @@ val speciesList = listOf(
     SpeciesEntry(
         3, "Schmetterling", Gender.MASCULINE,
         listOf(
-            bas { append("Schmetterlinge haben 4 Flügel.") },
-            bas { append("Sie trinken Nektar aus Blüten.") },
-            bas { append("Sie leben zuerst als Raupen.") },
-            bas { append("Später wird aus der Raupe der Schmetterling.") },
-            bas { append("Es gibt viele verschiedene Schmetterlinge.") },
-            bas { append("Sie können viele verschiedene Farben und Muster haben.") },
-            bas { append("Schmetterlinge sind Insekten.") },
-            bas { append("Insekten haben 6 Beine.") }
+            text("Schmetterlinge haben 4 Flügel."),
+            text("Sie trinken Nektar aus Blüten."),
+            text("Sie leben zuerst als Raupen."),
+            text("Später wird aus der Raupe der Schmetterling."),
+            text("Es gibt viele verschiedene Schmetterlinge."),
+            text("Sie können viele verschiedene Farben und Muster haben."),
+            text("Schmetterlinge sind Insekten."),
+            text("Insekten haben 6 Beine.")
         ),
         listOf(
             "Suche Schmetterlinge auf einer Wiese oder im Garten.",
@@ -176,17 +177,17 @@ val speciesList = listOf(
     SpeciesEntry(
         4, "Brennnessel", Gender.FEMININE,
         listOf(
-            bas { append("Brennnesseln sind grüne Pflanzen.") },
-            bas { append("Sie haben gezackte Blätter.") },
-            bas { append("Sie können auf der Haut brennen.") },
+            text("Brennnesseln sind grüne Pflanzen."),
+            text("Sie haben gezackte Blätter."),
+            text("Sie können auf der Haut brennen."),
             bas {
                 appendLineWithBold("Es ist", "nicht", "gefährlich.")
             },
             bas {
                 appendLineWithBold("Fasse sie trotzdem besser", "nicht", "an.")
             },
-            bas { append("Viele Raupen von Schmetterlingen fressen Brennnesseln.") },
-            bas { append("Menschen nutzen die Blätter für Tee.") }
+            text("Viele Raupen von Schmetterlingen fressen Brennnesseln."),
+            text("Menschen nutzen die Blätter für Tee.")
         ),
         listOf(
             "Suche Brennnesseln am Weg-Rand oder am Zaun."
@@ -206,13 +207,13 @@ val speciesList = listOf(
     SpeciesEntry(
         5, "Klee", Gender.MASCULINE,
         listOf(
-            bas { append("Klee ist eine Pflanze.") },
-            bas { append("Er hat meist 3 Blätter.") },
-            bas { append("Die Blüten sind weiß oder rosa.") },
-            bas { append("Es gibt meistens sehr viel Klee an einem Ort.") },
-            bas { append("Er gibt Nahrung für viele Hummeln.") },
-            bas { append("Viele Tiere fressen Klee.") },
-            bas { append("Klee mit 4 Blättern soll Glück bringen.") }
+            text("Klee ist eine Pflanze."),
+            text("Er hat meist 3 Blätter."),
+            text("Die Blüten sind weiß oder rosa."),
+            text("Es gibt meistens sehr viel Klee an einem Ort."),
+            text("Er gibt Nahrung für viele Hummeln."),
+            text("Viele Tiere fressen Klee."),
+            text("Klee mit 4 Blättern soll Glück bringen.")
         ),
         listOf(
             "Suche Klee auf einer Wiese, im Rasen oder am Weg-Rand."
@@ -232,12 +233,12 @@ val speciesList = listOf(
     SpeciesEntry(
         6, "Distel", Gender.FEMININE,
         listOf(
-            bas { append("Disteln sind Pflanzen.") },
-            bas { append("Sie haben einen runden Blüten-Kopf.") },
-            bas { append("Er ist lila oder rosa.") },
-            bas { append("Die Blätter haben spitze Stacheln.") },
-            bas { append("Sie geben Nahrung für viele Hummeln und Schmetterlinge.") },
-            bas { append("Vögel fressen die Samen.") }
+            text("Disteln sind Pflanzen."),
+            text("Sie haben einen runden Blüten-Kopf."),
+            text("Er ist lila oder rosa."),
+            text("Die Blätter haben spitze Stacheln."),
+            text("Sie geben Nahrung für viele Hummeln und Schmetterlinge."),
+            text("Vögel fressen die Samen.")
         ),
         listOf(
             "Suche Disteln auf einer sonnigen Wiese."
@@ -257,14 +258,14 @@ val speciesList = listOf(
     SpeciesEntry(
         7, "Ahorn", Gender.MASCULINE,
         listOf(
-            bas { append("Der Ahorn ist ein Baum.") },
-            bas { append("Seine Blätter haben 5 Spitzen.") },
-            bas { append("Sie sehen fast wie eine Hand aus.") },
-            bas { append("Die Früchte haben zwei Flügel.") },
-            bas { append("Sie drehen sich beim Fallen durch die Luft.") },
-            bas { append("Im Herbst sind die Blätter gelb oder rot.") },
-            bas { append("Er gibt im Frühling vielen Insekten Nahrung.") },
-            bas { append("Es gibt verschiedene Ahorn Bäume.") }
+            text("Der Ahorn ist ein Baum."),
+            text("Seine Blätter haben 5 Spitzen."),
+            text("Sie sehen fast wie eine Hand aus."),
+            text("Die Früchte haben zwei Flügel."),
+            text("Sie drehen sich beim Fallen durch die Luft."),
+            text("Im Herbst sind die Blätter gelb oder rot."),
+            text("Er gibt im Frühling vielen Insekten Nahrung."),
+            text("Es gibt verschiedene Ahorn Bäume.")
         ),
         listOf(
             "Suche einen Ahorn im Park oder am Straßenrand."
@@ -284,11 +285,11 @@ val speciesList = listOf(
     SpeciesEntry(
         8, "Meise", Gender.FEMININE,
         listOf(
-            bas { append("Meisen sind kleine Vögel.") },
-            bas { append("Sie hüpfen schnell durch Bäume und Sträucher.") },
-            bas { append("Sie können mit dem Kopf nach unten an Ästen hängen.") },
-            bas { append("Sie haben einen kurzen Schnabel.") },
-            bas { append("Im Frühling füttern sie ihre Jungen mit Raupen.") }
+            text("Meisen sind kleine Vögel."),
+            text("Sie hüpfen schnell durch Bäume und Sträucher."),
+            text("Sie können mit dem Kopf nach unten an Ästen hängen."),
+            text("Sie haben einen kurzen Schnabel."),
+            text("Im Frühling füttern sie ihre Jungen mit Raupen.")
         ),
         listOf(
             "Schau in Bäume und Sträucher.",
@@ -317,14 +318,14 @@ val speciesList = listOf(
     SpeciesEntry(
         9, "Eiche", Gender.FEMININE,
         listOf(
-            bas { append("Die Eiche ist ein großer Baum.") },
-            bas { append("Ihre Blätter haben runde Ausbuchtungen.") },
-            bas { append("Die Früchte heißen Eicheln.") },
-            bas { append("Die Eicheln reifen im September und Oktober.") },
-            bas { append("Viele Tiere suchen Eicheln als Nahrung. ") },
-            bas { append("Alte Eichen bieten vielen Tieren einen Lebens-Raum.") },
-            bas { append("Manche Eichen werden über 500 Jahre alt.") },
-            bas { append("Es gibt verschiedene Eichen.") }
+            text("Die Eiche ist ein großer Baum."),
+            text("Ihre Blätter haben runde Ausbuchtungen."),
+            text("Die Früchte heißen Eicheln."),
+            text("Die Eicheln reifen im September und Oktober."),
+            text("Viele Tiere suchen Eicheln als Nahrung. "),
+            text("Alte Eichen bieten vielen Tieren einen Lebens-Raum."),
+            text("Manche Eichen werden über 500 Jahre alt."),
+            text("Es gibt verschiedene Eichen.")
         ),
         listOf(
             "Suche in Parks und an Waldrändern."
@@ -345,15 +346,15 @@ val speciesList = listOf(
     SpeciesEntry(
         10, "Wanze", Gender.FEMININE,
         listOf(
-            bas { append("Die Wanze ist ein kleines Tier mit sechs Beinen.") },
-            bas { append("Es gibt verschiedene Wanzen.") },
-            bas { append("Viele haben einen breiten, flachen Körper.") },
-            bas { append("Es gibt Wanzen in vielen Farben.") },
-            bas { append("Manche sind grün, andere braun oder rot-schwarz.") },
-            bas { append("Wanzen sind Insekten.") },
-            bas { append("Viele Wanzen saugen Pflanzensaft.") },
-            bas { append("Manche Wanzen können einen starken Geruch abgeben.") },
-            bas { append("So schützen sie sich vor Feinden.") }
+            text("Die Wanze ist ein kleines Tier mit sechs Beinen."),
+            text("Es gibt verschiedene Wanzen."),
+            text("Viele haben einen breiten, flachen Körper."),
+            text("Es gibt Wanzen in vielen Farben."),
+            text("Manche sind grün, andere braun oder rot-schwarz."),
+            text("Wanzen sind Insekten."),
+            text("Viele Wanzen saugen Pflanzensaft."),
+            text("Manche Wanzen können einen starken Geruch abgeben."),
+            text("So schützen sie sich vor Feinden.")
         ),
         listOf(
             "Viele Wanzen suchen im Herbst einen Platz für den Winter.",
@@ -378,14 +379,14 @@ val speciesList = listOf(
     SpeciesEntry(
         11, "Nacktschnecke", Gender.FEMININE,
         listOf(
-            bas { append("Es gibt verschiedene Nacktschnecken.") },
-            bas { append("Nacktschnecken haben kein sichtbares Schneckenhaus.") },
-            bas { append("Ihr Körper ist weich und länglich.") },
-            bas { append("Sie bewegen sich langsam auf einer Schleimspur fort.") },
-            bas { append("Auf ihrem Kopf sitzen Fühler.") },
-            bas { append("Mit den oberen Fühlern können sie sehen und fühlen.") },
-            bas { append("Ihr Schleim hilft ihnen, über den Boden zu gleiten.") },
-            bas { append("Nach Regen sind Nacktschnecken oft besonders aktiv.") }
+            text("Es gibt verschiedene Nacktschnecken."),
+            text("Nacktschnecken haben kein sichtbares Schneckenhaus."),
+            text("Ihr Körper ist weich und länglich."),
+            text("Sie bewegen sich langsam auf einer Schleimspur fort."),
+            text("Auf ihrem Kopf sitzen Fühler."),
+            text("Mit den oberen Fühlern können sie sehen und fühlen."),
+            text("Ihr Schleim hilft ihnen, über den Boden zu gleiten."),
+            text("Nach Regen sind Nacktschnecken oft besonders aktiv.")
         ),
         listOf(
             "Suche am besten morgens oder nach Regen.",
@@ -409,16 +410,16 @@ val speciesList = listOf(
     SpeciesEntry(
         12, "Gans", Gender.FEMININE,
         listOf(
-            bas { append("Die Gans ist ein großer Vogel mit einem langen Hals und kräftigem Körper.") },
-            bas { append("Sie hat Schwimmhäute zwischen den Zehen.") },
-            bas { append("Damit kann sie gut schwimmen.") },
-            bas { append("Es gibt verschiedene Gänse.") },
-            bas { append("Viele Wildgänse leben an Seen, Flüssen und auf Wiesen.") },
-            bas { append("Viele Gänse ziehen im Herbst in wärmere Gegenden.") },
-            bas { append("Manche Gänse kommen aus dem Norden zu uns.") },
-            bas { append("Sie ruhen sich hier aus und fressen.") },
-            bas { append("Andere Gänse bleiben das ganze Jahr über in der Gegend.") },
-            bas { append("Auf ihrem Flug rufen sie laut.") }
+            text("Die Gans ist ein großer Vogel mit einem langen Hals und kräftigem Körper."),
+            text("Sie hat Schwimmhäute zwischen den Zehen."),
+            text("Damit kann sie gut schwimmen."),
+            text("Es gibt verschiedene Gänse."),
+            text("Viele Wildgänse leben an Seen, Flüssen und auf Wiesen."),
+            text("Viele Gänse ziehen im Herbst in wärmere Gegenden."),
+            text("Manche Gänse kommen aus dem Norden zu uns."),
+            text("Sie ruhen sich hier aus und fressen."),
+            text("Andere Gänse bleiben das ganze Jahr über in der Gegend."),
+            text("Auf ihrem Flug rufen sie laut.")
         ),
         listOf(
             "Schau an Seen, Teichen und auf großen Wiesen.",
@@ -450,14 +451,14 @@ val speciesList = listOf(
     SpeciesEntry(
         13, "Weide", Gender.FEMININE,
         listOf(
-            bas { append("Weiden sind Bäume oder Sträucher.") },
-            bas { append("Es gibt verschiedene Weiden.") },
-            bas { append("Viele Weiden wachsen an Flüssen, Bächen und Seen.") },
-            bas { append("Ihre Zweige sind oft lang und biegsam.") },
-            bas { append("Die Blätter sind bei vielen Arten schmal und länglich.") },
-            bas { append("Im Herbst werden die Blätter gelb und fallen ab.") },
-            bas { append("Einige Schmetterlings-Raupen fressen Weidenblätter.") },
-            bas { append("Andere Tiere nutzen die Zweige als Versteck.") }
+            text("Weiden sind Bäume oder Sträucher."),
+            text("Es gibt verschiedene Weiden."),
+            text("Viele Weiden wachsen an Flüssen, Bächen und Seen."),
+            text("Ihre Zweige sind oft lang und biegsam."),
+            text("Die Blätter sind bei vielen Arten schmal und länglich."),
+            text("Im Herbst werden die Blätter gelb und fallen ab."),
+            text("Einige Schmetterlings-Raupen fressen Weidenblätter."),
+            text("Andere Tiere nutzen die Zweige als Versteck.")
         ),
         listOf(
             "Suche an Ufern, in Parks und auf feuchten Wiesen."
@@ -479,14 +480,14 @@ val speciesList = listOf(
     SpeciesEntry(
         14, "Walnuss", Gender.FEMININE,
         listOf(
-            bas { append("Der Walnussbaum ist groß.") },
-            bas { append("Seine Blätter bestehen aus mehreren kleinen Blättern.") },
-            bas { append("Wenn du ein Blatt vorsichtig zwischen den Fingern reibst, riecht es kräftig.") },
-            bas { append("Die Walnüsse reifen meistens im September und Oktober.") },
-            bas { append("Ihre äußere Hülle ist zuerst grün.") },
-            bas { append("Später wird sie braun und platzt auf.") },
-            bas { append("Dann fällt die Walnuss heraus.") },
-            bas { append("Ein Walnussbaum kann bis zu 200 Jahre alt werden.") }
+            text("Der Walnussbaum ist groß."),
+            text("Seine Blätter bestehen aus mehreren kleinen Blättern."),
+            text("Wenn du ein Blatt vorsichtig zwischen den Fingern reibst, riecht es kräftig."),
+            text("Die Walnüsse reifen meistens im September und Oktober."),
+            text("Ihre äußere Hülle ist zuerst grün."),
+            text("Später wird sie braun und platzt auf."),
+            text("Dann fällt die Walnuss heraus."),
+            text("Ein Walnussbaum kann bis zu 200 Jahre alt werden.")
         ),
         listOf(
             "Suche in Gärten und Parks.",
@@ -510,13 +511,13 @@ val speciesList = listOf(
     SpeciesEntry(
         15, "Rosskastanie", Gender.FEMININE,
         listOf(
-            bas { append("Die Rosskastanie ist ein großer Baum.") },
-            bas { append("Ihre Blätter sind groß.") },
-            bas { append("Ein Blatt besteht aus mehreren kleineren Teilen.") },
-            bas { append("Im Herbst fallen braune Kastanien auf den Boden.") },
-            bas { append("Sie stecken zuerst in einer grünen Hülle mit Stacheln.") },
-            bas { append("Die Früchte reifen meistens im September und Oktober.") },
-            bas { append("Man kann die Kastanien nicht essen.") }
+            text("Die Rosskastanie ist ein großer Baum."),
+            text("Ihre Blätter sind groß."),
+            text("Ein Blatt besteht aus mehreren kleineren Teilen."),
+            text("Im Herbst fallen braune Kastanien auf den Boden."),
+            text("Sie stecken zuerst in einer grünen Hülle mit Stacheln."),
+            text("Die Früchte reifen meistens im September und Oktober."),
+            text("Man kann die Kastanien nicht essen.")
         ),
         listOf(
             "Suche in Parks und auf Spiel-Plätzen.",
@@ -539,16 +540,16 @@ val speciesList = listOf(
     SpeciesEntry(
         16, "Rotkehlchen", Gender.FEMININE,
         listOf(
-            bas { append("Das Rotkehlchen ist ein kleiner Vogel.") },
-            bas { append("Seine Brust und seine Kehle sind orange-rot.") },
-            bas { append("Sein Rücken ist braun. Sein Bauch ist hell.") },
-            bas { append("Sie fressen kleine Tiere.") },
-            bas { append("Dazu gehören Insekten, Spinnen, Würmer und Schnecken.") },
-            bas { append("Einige Rotkehlchen ziehen im Herbst in wärmere Gebiete.") },
-            bas { append("Andere bleiben hier.") },
-            bas { append("Ihr Gesang ist fast das ganze Jahr zu hören.") },
-            bas { append("Manchmal singen sie sogar nachts.") },
-            bas { append("Das passiert besonders oft in der Nähe von Straßen-Laternen.") }
+            text("Das Rotkehlchen ist ein kleiner Vogel."),
+            text("Seine Brust und seine Kehle sind orange-rot."),
+            text("Sein Rücken ist braun. Sein Bauch ist hell."),
+            text("Sie fressen kleine Tiere."),
+            text("Dazu gehören Insekten, Spinnen, Würmer und Schnecken."),
+            text("Einige Rotkehlchen ziehen im Herbst in wärmere Gebiete."),
+            text("Andere bleiben hier."),
+            text("Ihr Gesang ist fast das ganze Jahr zu hören."),
+            text("Manchmal singen sie sogar nachts."),
+            text("Das passiert besonders oft in der Nähe von Straßen-Laternen.")
         ),
         listOf(
             "Suche in Gärten, Parks und auf Friedhöfen.",
@@ -582,15 +583,15 @@ val speciesList = listOf(
     SpeciesEntry(
         17, "Eichhörnchen", Gender.NEUTRUM,
         listOf(
-            bas { append("Das Eichhörnchen hat einen langen, buschigen Schwanz.") },
-            bas { append("Sein Fell kann rot, braun oder fast schwarz sein.") },
-            bas { append("Sein Bauch ist weiß oder cremefarben.") },
-            bas { append("Im Herbst sammelt es Nüsse und Samen.") },
-            bas { append("Es versteckt einen Teil seiner Nahrung im Boden.") },
-            bas { append("So hat es im Winter etwas zu fressen.") },
-            bas { append("Manche versteckten Samen wachsen später zu neuen Pflanzen.") },
-            bas { append("Ihre Zähne wachsen das ganze Leben lang.") },
-            bas { append("Deshalb müssen sie regelmäßig harte Nahrung nagen.") }
+            text("Das Eichhörnchen hat einen langen, buschigen Schwanz."),
+            text("Sein Fell kann rot, braun oder fast schwarz sein."),
+            text("Sein Bauch ist weiß oder cremefarben."),
+            text("Im Herbst sammelt es Nüsse und Samen."),
+            text("Es versteckt einen Teil seiner Nahrung im Boden."),
+            text("So hat es im Winter etwas zu fressen."),
+            text("Manche versteckten Samen wachsen später zu neuen Pflanzen."),
+            text("Ihre Zähne wachsen das ganze Leben lang."),
+            text("Deshalb müssen sie regelmäßig harte Nahrung nagen.")
         ),
         listOf(
             "Suche in Parks mit vielen Bäumen.",
@@ -625,16 +626,16 @@ val speciesList = listOf(
     SpeciesEntry(
         18, "Rotfuchs", Gender.FEMININE,
         listOf(
-            bas { append("Der Rotfuchs hat meistens rotbraunes Fell.") },
-            bas { append("Sein Bauch ist heller.") },
-            bas { append("Sein Schwanz ist lang und buschig.") },
-            bas { append("Die Spitze ist oft weiß.") },
-            bas { append("Füchse leben auch in Städten.") },
-            bas { append("Sie finden Nahrung und Verstecke in Gärten, Parks und auf Friedhöfen.") },
-            bas { append("Sie fressen zum Beispiel kleine Tiere und Regenwürmer.") },
-            bas { append("Ein Rotfuchs kann ungefähr 40 verschiedene Laute machen.") },
-            bas { append("Manche Laute klingen wie ein heiserer Schrei.") },
-            bas { append("Andere klingen wie Hunde-Bellen.") }
+            text("Der Rotfuchs hat meistens rotbraunes Fell."),
+            text("Sein Bauch ist heller."),
+            text("Sein Schwanz ist lang und buschig."),
+            text("Die Spitze ist oft weiß."),
+            text("Füchse leben auch in Städten."),
+            text("Sie finden Nahrung und Verstecke in Gärten, Parks und auf Friedhöfen."),
+            text("Sie fressen zum Beispiel kleine Tiere und Regenwürmer."),
+            text("Ein Rotfuchs kann ungefähr 40 verschiedene Laute machen."),
+            text("Manche Laute klingen wie ein heiserer Schrei."),
+            text("Andere klingen wie Hunde-Bellen.")
         ),
         listOf(
             "Suche früh am Morgen oder am Abend in ruhigen Parks.",
@@ -668,15 +669,15 @@ val speciesList = listOf(
     SpeciesEntry(
         19, "Igel", Gender.MASCULINE,
         listOf(
-            bas { append("Der Igel hat viele harte Stacheln.") },
-            bas { append("Die Stacheln sind auf seinem Rücken und auf seinem Kopf.") },
-            bas { append("Die Stacheln sind besondere Haare.") },
-            bas { append("Bei Gefahr rollt der Igel sich zu einer Kugel zusammen.") },
-            bas { append("Im Herbst sucht der Igel einen sicheren Platz für den Winter.") },
-            bas { append("Von Oktober bis März macht er meistens Winterschlaf.") },
-            bas { append("Igel schlafen in Laub-Haufen.") },
-            bas { append("Ein Laub-Haufen ist aber kein Beweis dafür, dass dort ein Igel lebt.") },
-            bas { append("Lass Laub-Haufen liegen und störe sie nicht.") }
+            text("Der Igel hat viele harte Stacheln."),
+            text("Die Stacheln sind auf seinem Rücken und auf seinem Kopf."),
+            text("Die Stacheln sind besondere Haare."),
+            text("Bei Gefahr rollt der Igel sich zu einer Kugel zusammen."),
+            text("Im Herbst sucht der Igel einen sicheren Platz für den Winter."),
+            text("Von Oktober bis März macht er meistens Winterschlaf."),
+            text("Igel schlafen in Laub-Haufen."),
+            text("Ein Laub-Haufen ist aber kein Beweis dafür, dass dort ein Igel lebt."),
+            text("Lass Laub-Haufen liegen und störe sie nicht.")
         ),
         listOf(
             "Igel sind nachts unterwegs.",
@@ -708,14 +709,14 @@ val speciesList = listOf(
     SpeciesEntry(
         20, "Amsel", Gender.FEMININE,
         listOf(
-            bas { append("Das Männchen ist schwarz und hat einen gelben Schnabel.") },
-            bas { append("Das Weibchen ist braun.") },
-            bas { append("Amseln hüpfen oft über den Boden.") },
-            bas { append("Dort suchen sie nach Futter.") },
-            bas { append("Sie fressen Würmer, Insekten und Beeren.") },
-            bas { append("Junge Amseln sehen anders aus als ihre Eltern.") },
-            bas { append("Sie haben braune Federn mit hellen Flecken.") },
-            bas { append("Amseln erkennen gute Futterplätze. Sie suchen oft an denselben Stellen nach Würmern.") }
+            text("Das Männchen ist schwarz und hat einen gelben Schnabel."),
+            text("Das Weibchen ist braun."),
+            text("Amseln hüpfen oft über den Boden."),
+            text("Dort suchen sie nach Futter."),
+            text("Sie fressen Würmer, Insekten und Beeren."),
+            text("Junge Amseln sehen anders aus als ihre Eltern."),
+            text("Sie haben braune Federn mit hellen Flecken."),
+            text("Amseln erkennen gute Futterplätze. Sie suchen oft an denselben Stellen nach Würmern.")
         ),
         listOf(
             "Suche im Garten oder Park.",
@@ -745,13 +746,13 @@ val speciesList = listOf(
     SpeciesEntry(
         21, "Teichfrosch", Gender.MASCULINE,
         listOf(
-            bas { append("Er ist meistens grün und hat dunkle Flecken auf dem Rücken.") },
-            bas { append("Er hat lange Hinterbeine.") },
-            bas { append("Damit kann er weit springen.") },
-            bas { append("Seine Füße helfen ihm beim Schwimmen.") },
-            bas { append("Bei Gefahr springt er schnell ins Wasser.") },
-            bas { append("Teichfrösche fressen Insekten und andere kleine Tiere.") },
-            bas { append("Die Männchen quaken und rufen im Sommer die Weibchen.") }
+            text("Er ist meistens grün und hat dunkle Flecken auf dem Rücken."),
+            text("Er hat lange Hinterbeine."),
+            text("Damit kann er weit springen."),
+            text("Seine Füße helfen ihm beim Schwimmen."),
+            text("Bei Gefahr springt er schnell ins Wasser."),
+            text("Teichfrösche fressen Insekten und andere kleine Tiere."),
+            text("Die Männchen quaken und rufen im Sommer die Weibchen.")
         ),
         listOf(
             "Suche an Teichen und Seen.",
@@ -782,14 +783,14 @@ val speciesList = listOf(
     SpeciesEntry(
         22, "Tagpfauenauge", Gender.NEUTRUM,
         listOf(
-            bas { append("Das Tagpfauenauge ist ein auffälliger Schmetterling.") },
-            bas { append("Seine Flügel sind orange, braun und schwarz.") },
-            bas { append("Auf jedem Flügel hat es einen großen Fleck.") },
-            bas { append("Der Fleck sieht wie ein Auge aus.") },
-            bas { append("Bei Gefahr öffnet es schnell seine Flügel.") },
-            bas { append("Die großen Augen-Flecken können Feinde erschrecken.") },
-            bas { append("Seine Raupen fressen Brennnesselblätter.") },
-            bas { append("Es überwintert an geschützten Orten.") }
+            text("Das Tagpfauenauge ist ein auffälliger Schmetterling."),
+            text("Seine Flügel sind orange, braun und schwarz."),
+            text("Auf jedem Flügel hat es einen großen Fleck."),
+            text("Der Fleck sieht wie ein Auge aus."),
+            text("Bei Gefahr öffnet es schnell seine Flügel."),
+            text("Die großen Augen-Flecken können Feinde erschrecken."),
+            text("Seine Raupen fressen Brennnesselblätter."),
+            text("Es überwintert an geschützten Orten.")
         ),
         listOf(
             "Es fliegt im Sommer durch Gärten, über Wiesen und an Wegrändern.",
