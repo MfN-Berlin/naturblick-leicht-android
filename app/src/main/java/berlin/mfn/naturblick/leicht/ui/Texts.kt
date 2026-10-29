@@ -23,6 +23,9 @@ import berlin.mfn.naturblick.leicht.ui.theme.lineHeight
 fun bas(builder: AnnotatedString.Builder.() -> Unit): AnnotatedString =
     buildAnnotatedString(builder)
 
+// Kurzform für Text ohne Formatierung
+fun text(text: String): AnnotatedString = AnnotatedString(text)
+
 @Composable
 fun Headline(
     text: String,

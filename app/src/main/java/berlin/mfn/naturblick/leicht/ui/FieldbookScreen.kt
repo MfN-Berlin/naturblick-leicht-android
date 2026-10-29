@@ -66,7 +66,7 @@ val fieldbookSubTitle = "Hier sind alle Tiere und Pflanzen, die du entdeckt hast
 val emptyFieldbookText = "Dein Natur-Buch ist noch leer."
 
 val emptyFieldbookBody = listOf(
-    bas { append("Mach dich auf den Weg.") },
+    text("Mach dich auf den Weg."),
     bas {
         append("Fülle dein")
         withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
