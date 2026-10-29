@@ -80,7 +80,6 @@ dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     implementation(libs.androidx.lifecycle.compose)
-    implementation(libs.androidx.datastore)
     implementation(libs.androidx.navigation)
     implementation(libs.kotlinx.datetime)
     implementation(libs.allegro.tradukisto)
