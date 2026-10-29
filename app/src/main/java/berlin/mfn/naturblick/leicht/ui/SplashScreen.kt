@@ -55,8 +55,6 @@ import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
-import java.time.LocalDate
-import java.time.Month
 
 val headline = "Schön, dass du da bist."
 
@@ -106,8 +104,6 @@ fun tts(todaySeason: Season, currentSeason: Season): String {
 fun SeasonButton(
     season: Season,
     seasonViewModel: SeasonViewModel,
-    todaySeason: Season,
-    currentSeason: Season,
     onNavigateToSpeciesList: (Season) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -116,7 +112,6 @@ fun SeasonButton(
             seasonViewModel.setSeason(season)
             onNavigateToSpeciesList(season)
         },
-        colors = if (currentSeason == season) buttonColors(containerColor = feature) else buttonColors(),
         modifier = modifier
     ) {
         Row(
@@ -126,7 +121,6 @@ fun SeasonButton(
         ) {
             Text(
                 season.gername,
-                fontWeight = if (season == todaySeason) FontWeight.Black else null,
                 modifier = Modifier.weight(1f, fill = false)
             )
             Icon(
@@ -152,13 +146,7 @@ fun SplashScreen(
     val orientation = LocalConfiguration.current.orientation
     val layoutConfig = LocalLayoutConfig.current
 
-    val today = LocalDate.now()
-    val todaySeason = when (today.month.value) {
-        in Month.MARCH.value..Month.MAY.value -> Season.SPRING
-        in Month.JUNE.value..Month.AUGUST.value -> Season.SUMMER
-        in Month.SEPTEMBER.value..Month.NOVEMBER.value -> Season.AUTUMN
-        else -> Season.WINTER
-    }
+    val todaySeason = Season.today()
 
     val season = seasonViewModel.season.collectAsStateWithLifecycle()
 
@@ -217,7 +205,7 @@ fun SplashScreen(
                 onClick = { onNavigateToSpeciesList(season.value) },
                 colors = buttonColors(containerColor = customColorButton)
             )
-            Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
+            Spacer(modifier = Modifier.height(layoutConfig.doublePadding))
             BodyText(
                 text = otherSeasons
             )
@@ -240,8 +228,6 @@ fun SplashScreen(
                             SeasonButton(
                                 s,
                                 seasonViewModel,
-                                todaySeason,
-                                season.value,
                                 onNavigateToSpeciesList,
                                 modifier = Modifier
                                     .weight(1f)

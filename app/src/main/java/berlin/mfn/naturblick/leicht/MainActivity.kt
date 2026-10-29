@@ -40,8 +40,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -53,7 +51,6 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
-import berlin.mfn.naturblick.leicht.data.seasondatastore.SeasonDataStore
 import berlin.mfn.naturblick.leicht.ui.AboutScreen
 import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
 import berlin.mfn.naturblick.leicht.ui.DensityScaledContent
@@ -73,6 +70,8 @@ import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import java.time.LocalDate
+import java.time.Month
 
 const val fieldbookNavTitle = "Natur-Buch"
 const val speciesListNavTitle = "Entdecken"
@@ -84,7 +83,16 @@ enum class Season(val gername: String, val iconId: Int) {
     WINTER("Winter", R.drawable.winter_24px),
     SPRING("Frühling", R.drawable.spring_24px),
     SUMMER("Sommer", R.drawable.sunny_24px),
-    AUTUMN("Herbst", R.drawable.autumn_24px)
+    AUTUMN("Herbst", R.drawable.autumn_24px);
+
+    companion object {
+        fun today(): Season = when (LocalDate.now().month.value) {
+            in Month.MARCH.value..Month.MAY.value -> SPRING
+            in Month.JUNE.value..Month.AUGUST.value -> SUMMER
+            in Month.SEPTEMBER.value..Month.NOVEMBER.value -> AUTUMN
+            else -> WINTER
+        }
+    }
 }
 
 @Serializable
@@ -142,13 +150,7 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
                 val navController = rememberNavController()
                 val fieldbookViewModel: FieldbookViewModel by viewModels()
-                val seasonViewModel: SeasonViewModel by viewModels {
-                    viewModelFactory {
-                        initializer {
-                            SeasonViewModel(SeasonDataStore(application.applicationContext))
-                        }
-                    }
-                }
+                val seasonViewModel: SeasonViewModel by viewModels()
 
                 val ttsModel: TTSViewModel by viewModels()
 

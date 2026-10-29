@@ -6,27 +6,17 @@
 package berlin.mfn.naturblick.leicht.viewmodel
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import berlin.mfn.naturblick.leicht.Season
-import berlin.mfn.naturblick.leicht.data.seasondatastore.SeasonDataStore
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.asStateFlow
 
-class SeasonViewModel(private val seasonDataStore: SeasonDataStore) : ViewModel() {
+class SeasonViewModel : ViewModel() {
 
-    val season: StateFlow<Season> = seasonDataStore.seasonFlow()
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = seasonDataStore.todaysSeason
-        )
-
+    private val _season = MutableStateFlow(Season.today())
+    val season: StateFlow<Season> = _season.asStateFlow()
 
     fun setSeason(season: Season) {
-        viewModelScope.launch {
-            seasonDataStore.setSeason(season)
-        }
+        _season.value = season
     }
 }
