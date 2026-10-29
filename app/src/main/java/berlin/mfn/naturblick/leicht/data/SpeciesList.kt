@@ -337,27 +337,6 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Quercus_Robur_031.jpg".toUri(),
                 license = "CC BY-SA 2.5",
                 authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.stieleiche_baum_pan,
-                author = "Jean-Pol GRANDMONT",
-                url = "https://commons.wikimedia.org/wiki/File:Quercus_robur_JPG_(d1).jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.roteiche_crop_pan,
-                author = "Botaurus",
-                url = "https://commons.wikimedia.org/wiki/File:Quercus-rubra-fruits-11-10-2007-080.jpg".toUri(),
-                license = "PD",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.stieleiche_jung_pan,
-                author = "Dimìtar Nàydenov",
-                url = "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD_%D0%B4%D1%8A%D0%B1_-_%D1%84%D0%B8%D0%B4%D0%B0%D0%BD%D0%BA%D0%B0.jpg".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = null
             )
         ),
         audioAsset = null,
@@ -491,20 +470,6 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri()
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.silberweide_leaf_pan,
-                author = "Alice Kracht",
-                url = null,
-                license = "CC BY-SA 4.0",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.silberweide_crop_pan,
-                author = "Alice Kracht",
-                url = null,
-                license = "CC BY-SA 4.0",
-                authorUrl = null
             )
         ),
         audioAsset = null,
@@ -536,27 +501,6 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Broadview.jpg".toUri(),
                 license = "GFDL 1.2",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Rasbak".toUri()
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.walnuss_crop_pan,
-                author = "Böhringer Friedrich",
-                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_1.jpg".toUri(),
-                license = "CC BY-SA 2.5",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.walnuss_leaf_pan,
-                author = "Alice Kracht",
-                url = null,
-                license = "CC BY-SA 4.0",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.walnuss_seed_pan,
-                author = "Kruczy89",
-                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_male_inflorescences.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = null
             )
         ),
         audioAsset = null,
@@ -585,20 +529,6 @@ val speciesList = listOf(
                 author = "Alice Kracht",
                 url = null,
                 license = "CC BY-SA 4.0",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.rosskastanie_leaf_pan,
-                author = "Alina Zienowicz Ala z",
-                url = "https://commons.wikimedia.org/wiki/File:Kasztan_oo003.JPG".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = null
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.rosskastanie_crop_pan,
-                author = "Solipsist",
-                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_(jha).jpg".toUri(),
-                license = "CC BY-SA 2.0",
                 authorUrl = null
             )
         ),
