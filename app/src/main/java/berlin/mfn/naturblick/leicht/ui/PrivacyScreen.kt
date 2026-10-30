@@ -35,7 +35,7 @@ val privacyText = buildAnnotatedString {
     appendLine("Die Daten werden nur auf deinem Gerät gespeichert.")
     appendLine("\nDie App speichert:\n")
     appendLine("Welche Entdeckungen du gemacht hast.")
-    appendLine("Wann du die Entdeckungen gemacht haben.")
+    appendLine("Wann du die Entdeckungen gemacht hast.")
     appendLineWithBold("\nDie App speichert", "keine", "persönlichen Daten von dir.\n");
 
     appendLineWithBold("Die Daten werden", "nicht", "an uns geschickt.")
