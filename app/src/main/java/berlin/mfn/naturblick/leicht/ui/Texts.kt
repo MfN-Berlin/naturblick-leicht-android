@@ -55,14 +55,19 @@ fun HeadlineSmall(
 }
 
 @Composable
-fun EasyText(text: String) {
-    EasyText(buildAnnotatedString { append(text) })
+fun EasyText(text: String, modifier: Modifier = Modifier) {
+    EasyText(buildAnnotatedString { append(text) }, modifier = modifier)
 }
 
 @Composable
-fun EasyText(text: AnnotatedString, inlineContent: Map<String, InlineTextContent>? = null) {
+fun EasyText(
+    text: AnnotatedString,
+    inlineContent: Map<String, InlineTextContent>? = null,
+    modifier: Modifier = Modifier
+) {
     Text(
         text = text,
+        modifier = modifier,
         style = MaterialTheme.typography.bodyLarge,
         lineHeight = MaterialTheme.typography.bodyLarge.lineHeight * lineHeight,
         inlineContent = inlineContent ?: mapOf()
