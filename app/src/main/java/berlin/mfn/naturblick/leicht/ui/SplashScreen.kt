@@ -157,6 +157,7 @@ fun SplashScreen(
         modifier = Modifier
             .fillMaxHeight()
             .verticalScroll(rememberScrollState())
+            .padding(bottom = layoutConfig.defaultPadding)
     ) {
         Box {
             Image(
