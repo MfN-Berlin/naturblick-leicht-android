@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +45,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
@@ -190,30 +193,31 @@ fun SplashScreen(
                 .padding(
                     horizontal = layoutConfig.edgePadding,
                 ),
-            verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
+            verticalArrangement = Arrangement.spacedBy(layoutConfig.doublePadding),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Headline(text = headline)
-            EasyText(t1)
-            EasyText(t2)
-            Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
-            EasyText(t3(todaySeason = todaySeason))
+            Section(layoutConfig.halfPadding) {
+                Headline(text = headline)
+                EasyText(t1)
+                EasyText(t2)
+            }
+
+            Section(layoutConfig.halfPadding) {
+                EasyText(t3(todaySeason = todaySeason))
+                Spacer(Modifier.height(flowRowVerticalPadding))
+                IconButton(
+                    "Starte deine Entdeckung im ${season.value.gername}",
+                    R.drawable.bird24,
+                    onClick = { onNavigateToSpeciesList(season.value) },
+                    colors = buttonColors(containerColor = customColorButton)
+                )
+            }
+
             Spacer(Modifier.height(flowRowVerticalPadding))
-            IconButton(
-                "Starte deine Entdeckung im ${season.value.gername}",
-                R.drawable.bird24,
-                onClick = { onNavigateToSpeciesList(season.value) },
-                colors = buttonColors(containerColor = customColorButton)
-            )
-            Spacer(modifier = Modifier.height(layoutConfig.doublePadding))
-            BodyText(
-                text = otherSeasons
-            )
-            Spacer(modifier = Modifier.height(flowRowVerticalPadding))
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
-            ) {
+            Section(spacing = layoutConfig.defaultPadding) {
+                BodyText(
+                    text = otherSeasons
+                )
                 listOf(
                     Season.SPRING to Season.SUMMER,
                     Season.AUTUMN to Season.WINTER
@@ -237,8 +241,7 @@ fun SplashScreen(
                     }
                 }
             }
-            Spacer(Modifier.height(flowRowVerticalPadding))
-            Column {
+            Section(spacing = layoutConfig.halfPadding) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -254,9 +257,18 @@ fun SplashScreen(
                     FooterLink("Über", onNavigateToAbout)
                 }
             }
-            Spacer(Modifier.height(flowRowVerticalPadding))
         }
     }
+}
+
+@Composable
+private fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(spacing),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content
+    )
 }
 
 @Composable
