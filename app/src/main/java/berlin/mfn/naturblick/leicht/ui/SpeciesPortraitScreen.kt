@@ -54,7 +54,7 @@ fun PortraitContent(
             verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(
-                text = "${s.article.capitalized()} ${s.name}"
+                text = s.name
             )
             s.description.forEach { s ->
                EasyText(s)
