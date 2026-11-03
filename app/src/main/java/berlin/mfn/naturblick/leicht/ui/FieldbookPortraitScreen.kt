@@ -120,7 +120,7 @@ private fun Content(
 ) {
     var isPlaying by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)) {
-        Div("${species.article.capitalized()} ${species.name}", species.description, layoutConfig)
+        Div(species.name, species.description, layoutConfig)
         AudioButton(isPlaying, species) { playing ->
             isPlaying = playing
         }

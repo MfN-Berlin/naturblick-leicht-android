@@ -30,12 +30,11 @@ data class AudioAsset(
 enum class Gender(
     val nominative: String,
     val accusative: String,
-    val indefiniteNominative: String,
     val indefiniteAccusative: String
 ) {
-    MASCULINE("der", "den", "ein", "einen"),
-    FEMININE("die", "die", "eine", "eine"),
-    NEUTRUM("das", "dem", "ein", "ein")
+    MASCULINE("der", "den",  "einen"),
+    FEMININE("die", "die",  "eine"),
+    NEUTRUM("das", "dem",  "ein")
 }
 
 data class Copyright(
@@ -75,8 +74,6 @@ data class SpeciesEntry(
 ) {
     val article = gender.nominative
     val articleAccusative = gender.accusative
-
-    val indefiniteArticle = gender.indefiniteNominative
     val indefiniteArticleAccusative = gender.indefiniteAccusative
 }
 
@@ -346,7 +343,7 @@ val speciesList = listOf(
     SpeciesEntry(
         10, "Wanze", Gender.FEMININE,
         listOf(
-            text("Die Wanze ist ein kleines Tier mit sechs Beinen."),
+            text("Wanzen sind kleine Tiere mit sechs Beinen."),
             text("Es gibt verschiedene Wanzen."),
             text("Viele haben einen breiten, flachen Körper."),
             text("Es gibt Wanzen in vielen Farben."),
@@ -371,7 +368,29 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_(aka).jpg".toUri(),
                 license = "CC BY-SA 2.5",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.pentatomidae_halyomorpha_halys,
+                author = "Hectonichus",
+                url = "https://commons.wikimedia.org/wiki/File:Pentatomidae_-_Halyomorpha_halys-001.JPG".toUri(),
+                license = "CC-BY-SA-4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Hectonichus".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.pentatomidae_8676,
+                author = "Vengolis",
+                url = "https://commons.wikimedia.org/wiki/File:Pentatomidae_8676.jpg".toUri(),
+                license = "CC-BY-SA-4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Vengolis".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.codophila_maculicollis_pentatomidae,
+                author = "Sarusscape",
+                url = "https://commons.wikimedia.org/wiki/File:Codophila_maculicollis_(Pentatomidae).jpg".toUri(),
+                license = "CC-BY-SA-4.0",
+                authorUrl = null
             )
+
         ),
         audioAsset = null,
         season = Season.AUTUMN

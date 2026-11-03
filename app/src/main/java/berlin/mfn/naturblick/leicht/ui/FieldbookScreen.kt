@@ -42,6 +42,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
@@ -88,22 +89,18 @@ fun animalsAndPlants(count: Int): String {
     return if (count == 1) "Tier oder Pflanze entdeckt" else "Tiere und Pflanzen entdeckt."
 }
 
-fun observation(species: SpeciesEntry, count: Int, isTts: Boolean = false): String {
-    return buildString {
+fun observation(species: SpeciesEntry, count: Int, isTts: Boolean = false): AnnotatedString {
+    return buildAnnotatedString {
         appendLine(
             if (isTts) {
                 "Deine ${germanCount(count)} Entdeckung"
             } else {
-                "Deine $count. Entdeckung."
+                "Deine $count. Entdeckung:"
             }
         )
-        append(
-            species.indefiniteArticle.replaceFirstChar {
-                if (it.isLowerCase()) it.titlecase(
-                    Locale.GERMAN
-                ) else it.toString()
-            })
-        append(" ${species.name}.")
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+            append(species.name)
+        }
     }
 }
 
