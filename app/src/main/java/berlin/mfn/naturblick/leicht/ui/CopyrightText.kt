@@ -15,6 +15,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
+import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.data.Copyright
 import berlin.mfn.naturblick.leicht.ui.theme.sleep50
 import berlin.mfn.naturblick.leicht.ui.theme.sleep500
@@ -33,6 +34,11 @@ val OnBlueLinkStyle: TextLinkStyles
             textDecoration = TextDecoration.Underline
         ),
     )
+
+private const val OFFLINE_SOURCE = "offene-naturfuehrer.de"
+
+val Copyright.sourceName: String
+    get() = url.toUri().host?.removePrefix("www.") ?: url
 
 private fun licenceToLink(licence: String, linkStyles: TextLinkStyles): AnnotatedString {
 
@@ -94,15 +100,8 @@ fun CopyrightText(
     val linkStyles = if (isOnCard) OnWhiteLinkStyle else OnBlueLinkStyle
     Text(
         text = buildAnnotatedString {
-            val source = if (audio) "Aufnahme" else "Foto"
-            if (copyright.url != null) {
-                withLink(LinkAnnotation.Url(copyright.url, linkStyles)) {
-                    append(source)
-                }
-            } else {
-                append(source)
-            }
-            append(" von ")
+            val type = if (audio) "Aufnahme" else "Foto"
+            append("$type: ")
             if (copyright.authorUrl != null) {
                 withLink(LinkAnnotation.Url(copyright.authorUrl, linkStyles)) {
                     append(copyright.author)
@@ -110,9 +109,17 @@ fun CopyrightText(
             } else {
                 append(copyright.author)
             }
-            append(" ")
+            append("\nQuelle: ")
+            if (copyright.url.contains(OFFLINE_SOURCE)) {
+                append("${copyright.sourceName} (dauerhaft offline)")
+            } else {
+                withLink(LinkAnnotation.Url(copyright.url, linkStyles)) {
+                    append(copyright.sourceName)
+                }
+            }
+            append("\nLizenz: ")
             append(licenceToLink(copyright.license, linkStyles))
-
+            append(".")
         },
         style = MaterialTheme.typography.labelSmall.copy(
             color = if (isOnCard) {

@@ -96,7 +96,7 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(copyrightAudio)
                 for (species in speciesList) {
                     species.audioAsset?.let {
-                        appendLine("${species.name}: Aufnahme von ${it.author} ${it.license}")
+                        appendLine("${species.name}: Aufnahme: ${it.author}, Quelle: ${it.copyright.sourceName}, Lizenz: ${it.license}.")
                     }
                 }
                 appendLine()
@@ -110,7 +110,7 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             for (species in speciesList) {
                 species.audioAsset?.let {
                     Text("${species.name}:")
-                    CopyrightText(it.copyright, false)
+                    CopyrightText(it.copyright, false, audio = true)
                 }
             }
         }
