@@ -40,7 +40,7 @@ enum class Gender(
 data class Copyright(
     val license: String,
     val author: String,
-    val url: String?,
+    val url: String,
     val authorUrl: String?
 )
 
@@ -48,14 +48,14 @@ data class SpeciesImage(
     val resourceId: Int,
     val license: String,
     val author: String,
-    val url: Uri?,
+    val url: Uri,
     val authorUrl: Uri?
 ) {
     val copyright: Copyright
         get() = Copyright(
             license,
             author,
-            url?.toString(),
+            url.toString(),
             authorUrl?.toString()
         )
 }
@@ -272,7 +272,7 @@ val speciesList = listOf(
             SpeciesImage(
                 resourceId = R.drawable.feldahorn_pan,
                 author = "Alice Kracht",
-                url = null,
+                url = "https://offene-naturfuehrer.de/web/Datei:Acer_campestre7.JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null
             )
@@ -547,7 +547,7 @@ val speciesList = listOf(
             SpeciesImage(
                 resourceId = R.drawable.kastanie_pan,
                 author = "Alice Kracht",
-                url = null,
+                url = "https://offene-naturfuehrer.de/web/Datei:Aesculus_hippocastanum_(14).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null
             )
