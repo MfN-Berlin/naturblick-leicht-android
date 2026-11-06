@@ -34,7 +34,7 @@ enum class Gender(
 ) {
     MASCULINE("der", "den",  "einen"),
     FEMININE("die", "die",  "eine"),
-    NEUTRUM("das", "dem",  "ein")
+    NEUTRUM("das", "das",  "ein")
 }
 
 data class Copyright(
@@ -49,7 +49,8 @@ data class SpeciesImage(
     val license: String,
     val author: String,
     val url: Uri,
-    val authorUrl: Uri?
+    val authorUrl: Uri?,
+    val caption: String? = null
 ) {
     val copyright: Copyright
         get() = Copyright(
@@ -80,246 +81,674 @@ data class SpeciesEntry(
 
 val speciesList = listOf(
     SpeciesEntry(
-        1, "Hummel", Gender.FEMININE,
+        23, "Ameise", Gender.FEMININE,
         listOf(
-            text("Hummeln sind rund und dicht behaart."),
-            text("Sie haben 2 durchsichtige Flügel."),
-            text("Sie besuchen viele Blüten."),
-            text("Sie fliegen auch an kühlen Tagen."),
-            text("Es gibt viele verschiedene Hummeln."),
-            text("Hummeln sind Insekten."),
-            text("Insekten haben 6 Beine.")
+            text("Es gibt verschiedene Ameisen."),
+            text("Ameisen haben 6 Beine."),
+            text("Sie sind Insekten."),
+            text("Ihr Körper besteht aus 3 Teilen."),
+            text("Sie haben 2 Fühler am Kopf."),
+            text("Mit den Fühlern können sie riechen und fühlen."),
+            text("Viele Ameisen leben in großen Gruppen zusammen."),
+            text("Eine solche Gruppe heißt Ameisen-Staat."),
+            text("Oft laufen viele Ameisen hintereinander."),
+            text("So entstehen richtige Ameisen-Straßen.")
         ),
         listOf(
-            "Suche auf Blumen im Garten oder am Weg-Rand.",
-            "Warte ruhig an einer Blüte."
+            "An warmen Tagen sind besonders viele Ameisen unterwegs.",
+            "Suche auf Wegen, an Bäumen und auf dem Boden."
         ),
-        imageResourceIdSq = R.drawable.hummel_sq,
+        imageResourceIdSq = R.drawable.ameise_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.hummel_pan,
-                author = "Mike Duchstein",
-                url = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris_Dunkle_Erdhummel_buff-tailed_bumblebee_MD285.jpg".toUri(),
-                license = "CC BY-SA 4.0 - Wikimedia",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Mike_Duchstein".toUri()
-            )
-        ),
-        audioAsset = AudioAsset(
-            "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
-            "Flug-Geräusche",
-            "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
-            null
-        ),
-        season = Season.SUMMER
-    ),
-    SpeciesEntry(
-        2, "Libelle", Gender.FEMININE,
-        listOf(
-            text("Libellen haben 4 durchsichtige Flügel."),
-            text("Sie haben einen langen Körper."),
-            text("Sie haben große Augen."),
-            text("Sie fliegen sehr schnell."),
-            text("Die Jungen leben im Wasser."),
-            text("Es gibt viele verschiedene Libellen."),
-            text("Libellen sind Insekten."),
-            text("Insekten haben 6 Beine.")
-        ),
-        listOf(
-            "Suche am Teich oder am Bach.",
-            "Warte am Ufer.",
-            "Libellen fliegen hin und her."
-        ),
-        imageResourceIdSq = R.drawable.libelle_sq,
-        images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.libelle_pan,
-                author = "Loz (L. B. Tettenborn)",
-                url = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = null
-            )
-        ),
-        season = Season.SUMMER
-    ),
-    SpeciesEntry(
-        3, "Schmetterling", Gender.MASCULINE,
-        listOf(
-            text("Schmetterlinge haben 4 Flügel."),
-            text("Sie trinken Nektar aus Blüten."),
-            text("Sie leben zuerst als Raupen."),
-            text("Später wird aus der Raupe der Schmetterling."),
-            text("Es gibt viele verschiedene Schmetterlinge."),
-            text("Sie können viele verschiedene Farben und Muster haben."),
-            text("Schmetterlinge sind Insekten."),
-            text("Insekten haben 6 Beine.")
-        ),
-        listOf(
-            "Suche Schmetterlinge auf einer Wiese oder im Garten.",
-            "Sie fliegen bei Sonne."
-        ),
-        imageResourceIdSq = R.drawable.kl_kohlweissling_sq,
-        images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.kl_kohlweissling_pan,
-                author = "Darkone",
-                url = "https://commons.wikimedia.org/wiki/File:Kleiner_Kohlweissling_Pieris_rapae_Profil.jpg?uselang=de".toUri(),
+                resourceId = R.drawable.ameise_1,
+                author = "Richard Bartz",
+                url = "https://commons.wikimedia.org/wiki/File:Camponotus_sideview_2.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Makro_Freak".toUri(),
+                caption = "Holzameise"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.ameise_2,
+                author = "Gary Alpert",
+                url = "https://commons.wikimedia.org/wiki/File:Myrmica-rubra-workers.jpg".toUri(),
+                license = "CC BY 2.5",
+                authorUrl = "https://en.wikipedia.org/wiki/User:Gary_Alpert".toUri(),
+                caption = "Rote Gartenameise"
             )
         ),
-        season = Season.SUMMER
+        season = Season.SPRING
     ),
     SpeciesEntry(
-        4, "Brennnessel", Gender.FEMININE,
+        24, "Regenwurm", Gender.MASCULINE,
         listOf(
-            text("Brennnesseln sind grüne Pflanzen."),
-            text("Sie haben gezackte Blätter."),
-            text("Sie können auf der Haut brennen."),
-            bas {
-                appendLineWithBold("Es ist", "nicht", "gefährlich.")
-            },
-            bas {
-                appendLineWithBold("Fasse sie trotzdem besser", "nicht", "an.")
-            },
-            text("Viele Raupen von Schmetterlingen fressen Brennnesseln."),
-            text("Menschen nutzen die Blätter für Tee.")
+            text("Es gibt verschiedene Regenwürmer."),
+            text("Regenwürmer haben keine Beine."),
+            text("Ihr Körper besteht aus vielen kleinen Ringen."),
+            text("Sie leben im Boden."),
+            text("Sie fressen abgestorbene Pflanzen."),
+            text("Sie lockern die Erde auf."),
+            text("Das ist gut für viele Pflanzen."),
+            text("Regenwürmer brauchen Feuchtigkeit."),
+            text("Bei Trockenheit kriechen sie tiefer in den Boden.")
         ),
         listOf(
-            "Suche Brennnesseln am Weg-Rand oder am Zaun."
+            "Suche nach Regen auf Wegen und auf feuchter Erde.",
+            "Manchmal liegen kleine Erd-Häufchen auf dem Boden.",
+            "Sie können von Regenwürmern stammen."
         ),
-        imageResourceIdSq = R.drawable.brennnessel_sq,
+        imageResourceIdSq = R.drawable.regenwurm_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.brennnessel_pan,
-                author = "Krzysztof Ziarnek Kenraiz",
-                url = "https://commons.wikimedia.org/wiki/File:Urtica_urens_kz1.jpg".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Kenraiz".toUri()
+                resourceId = R.drawable.regenwurm_1,
+                author = "James S.W., Porco D., Decaëns T., Richard B., Rougerie R., Erséus C.",
+                url = "https://commons.wikimedia.org/wiki/File:Lumbricus_herculeus_(left)_and_Lumbricus_terrestris_(right).png".toUri(),
+                license = "CC BY 4.0",
+                authorUrl = null,
+                caption = "Auf dem Bild sind zwei verschiedene Regenwurm-Arten."
             )
         ),
-        season = Season.SUMMER
+        season = Season.SPRING
     ),
     SpeciesEntry(
-        5, "Klee", Gender.MASCULINE,
+        25, "Gehäuse-Schnecke", Gender.FEMININE,
         listOf(
-            text("Klee ist eine Pflanze."),
-            text("Er hat meist 3 Blätter."),
-            text("Die Blüten sind weiß oder rosa."),
-            text("Es gibt meistens sehr viel Klee an einem Ort."),
-            text("Er gibt Nahrung für viele Hummeln."),
-            text("Viele Tiere fressen Klee."),
-            text("Klee mit 4 Blättern soll Glück bringen.")
+            text("Gehäuse-Schnecken haben auf ihrem Rücken ein Haus."),
+            text("Es gibt verschiedene Gehäuse-Schnecken."),
+            text("Manche haben ein braunes Haus."),
+            text("Andere haben ein gelbes Haus oder dunkle Streifen."),
+            text("Bei Gefahr ziehen sie sich in ihr Haus zurück."),
+            text("Gehäuse-Schnecken haben einen weichen Körper."),
+            text("Auf ihrem Kopf sind Fühler."),
+            text("Mit den oberen Fühlern können viele Gehäuse-Schnecken sehen."),
+            text("Schnecken bewegen sich auf einer Schleimspur fort."),
+            text("Der Schleim hilft ihnen beim Kriechen.")
         ),
         listOf(
-            "Suche Klee auf einer Wiese, im Rasen oder am Weg-Rand."
+            "Suche nach Regen oder am frühen Morgen.",
+            "Schau auf feuchtem Boden und an Pflanzen.",
+            "Manchmal findest du leere Schnecken-Häuser."
         ),
-        imageResourceIdSq = R.drawable.klee_sq,
+        imageResourceIdSq = R.drawable.gehaeuseschnecke_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.klee_pan,
-                author = "Algirdas",
-                url = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
+                resourceId = R.drawable.gehaeuseschnecke_1,
+                author = "Arnstein Rønning",
+                url = "https://commons.wikimedia.org/wiki/File:Cepaea_hortensis.JPG".toUri(),
+                license = "CC BY 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Eaglestein".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.gehaeuseschnecke_2,
+                author = "Jürgen Schoner",
+                url = "https://commons.wikimedia.org/wiki/File:Grapevinesnail_01.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://lt.wikipedia.org/wiki/Naudotojas:Algirdas".toUri()
+                authorUrl = "https://de.wikipedia.org/wiki/User:Heliodor".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.gehaeuseschnecke_3,
+                author = "Francisco Welter Schultes",
+                url = "https://commons.wikimedia.org/wiki/File:Ena_montana.jpg".toUri(),
+                license = "Gemeinfrei",
+                authorUrl = "http://www.animalbase.uni-goettingen.de/zooweb/servlet/AnimalBase/home/collaborator?id=7".toUri()
             )
         ),
-        season = Season.SUMMER
+        season = Season.SPRING
     ),
     SpeciesEntry(
-        6, "Distel", Gender.FEMININE,
+        26, "Assel", Gender.FEMININE,
         listOf(
-            text("Disteln sind Pflanzen."),
-            text("Sie haben einen runden Blüten-Kopf."),
-            text("Er ist lila oder rosa."),
-            text("Die Blätter haben spitze Stacheln."),
-            text("Sie geben Nahrung für viele Hummeln und Schmetterlinge."),
-            text("Vögel fressen die Samen.")
+            text("Es gibt verschiedene Asseln."),
+            text("Ihr Körper ist flach und länglich."),
+            text("Auf dem Rücken haben sie einen harten Panzer."),
+            text("Der Panzer besteht aus mehreren Teilen."),
+            text("Asseln haben 14 Beine."),
+            text("Viele Asseln sind grau oder braun."),
+            text("Manche Asseln können sich bei Gefahr zu einer Kugel zusammenrollen."),
+            text("Asseln mögen feuchte und dunkle Orte."),
+            text("Sie fressen abgestorbene Pflanzen."),
+            text("So helfen sie alte Blätter zu zersetzen."),
+            text("Asseln gehören zu den Krebs-Tieren.")
         ),
         listOf(
-            "Suche Disteln auf einer sonnigen Wiese."
+            "Suche unter feuchtem Laub und an morschem Holz.",
+            "Auch unter Steinen können Asseln leben."
         ),
-        imageResourceIdSq = R.drawable.kratzdistel_sq,
+        imageResourceIdSq = R.drawable.assel_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.kratzdistel_pan,
-                author = "Ivar Leidus",
-                url = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri()
+                resourceId = R.drawable.assel_1,
+                author = "Arnim Littek",
+                url = "https://commons.wikimedia.org/wiki/File:Porcellio_scaber_102014894.jpg".toUri(),
+                license = "CC BY 4.0",
+                authorUrl = "https://www.inaturalist.org/users/59241".toUri()
             )
         ),
-        season = Season.SUMMER
+        season = Season.SPRING
     ),
     SpeciesEntry(
-        7, "Ahorn", Gender.MASCULINE,
+        27, "Schwalbe", Gender.FEMININE,
         listOf(
-            text("Der Ahorn ist ein Baum."),
-            text("Seine Blätter haben 5 Spitzen."),
-            text("Sie sehen fast wie eine Hand aus."),
-            text("Die Früchte haben zwei Flügel."),
-            text("Sie drehen sich beim Fallen durch die Luft."),
-            text("Im Herbst sind die Blätter gelb oder rot."),
-            text("Er gibt im Frühling vielen Insekten Nahrung."),
-            text("Es gibt verschiedene Ahorn Bäume.")
+            text("Schwalben sind kleine Vögel."),
+            text("Sie haben lange, schmale Flügel."),
+            text("Damit können sie schnell fliegen."),
+            text("Es gibt verschiedene Schwalben."),
+            text("Viele Schwalben haben einen gegabelten Schwanz."),
+            text("Schwalben fangen kleine Insekten in der Luft."),
+            text("Oft fliegen sie dicht über Wiesen oder Wasser."),
+            text("Viele Schwalben sind im Winter in Afrika."),
+            text("Im Frühling kommen sie nach Deutschland zurück."),
+            text("Dann bauen sie ihre Nester."),
+            text("Manche Schwalben bauen ihre Nester aus kleinen Lehm-Klumpen."),
+            text("Die Nester hängen oft an Gebäuden.")
         ),
         listOf(
-            "Suche einen Ahorn im Park oder am Straßenrand."
+            "Suche ab April.",
+            "Schwalben fliegen oft schnell hin und her.",
+            "Manchmal fliegen sie dicht über dem Boden.",
+            "An Gebäuden kannst du ihre Nester sehen."
         ),
-        imageResourceIdSq = R.drawable.feldahorn_sq,
+        imageResourceIdSq = R.drawable.schwalbe_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.feldahorn_pan,
+                resourceId = R.drawable.schwalbe_1,
+                author = "Andreas Trepte",
+                url = "https://commons.wikimedia.org/wiki/File:Mehlschwalbe_Delichon_urbicum.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "http://photo-natur.de".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.schwalbe_2,
+                author = "Andreas Trepte",
+                url = "https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "http://photo-natur.de".toUri()
+            )
+        ),
+        season = Season.SPRING
+    ),
+    SpeciesEntry(
+        37, "Gänseblümchen", Gender.NEUTRUM,
+        listOf(
+            text("Das Gänseblümchen ist eine kleine Pflanze."),
+            text("Es wächst auf Wiesen."),
+            text("Die Mitte der Blüte ist gelb."),
+            text("Außen sind viele weiße Blüten-Blätter."),
+            text("Manchmal sind die Spitzen rosa."),
+            text("Die grünen Blätter wachsen dicht am Boden."),
+            text("Sie bilden einen kleinen Kreis."),
+            text("Das nennt man Blatt-Rosette."),
+            text("An sonnigen Tagen öffnen sich die Blüten."),
+            text("Bei Dunkelheit und Regen schließen sie sich häufig."),
+            text("Gänseblümchen bieten kleinen Insekten Nahrung.")
+        ),
+        listOf(
+            "Suche auf Wiesen, im Rasen und in Parks.",
+            "Gänseblümchen wachsen oft in großen Gruppen."
+        ),
+        imageResourceIdSq = R.drawable.gaensebluemchen_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.gaensebluemchen_1,
                 author = "Alice Kracht",
-                url = "https://offene-naturfuehrer.de/web/Datei:Acer_campestre7.JPG".toUri(),
+                url = "https://offene-naturfuehrer.de/web/Datei:Bellis_perennis_(8).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null
             )
         ),
-        season = Season.SUMMER
+        season = Season.SPRING,
+        isDifficult = true
     ),
     SpeciesEntry(
-        8, "Meise", Gender.FEMININE,
+        28, "Huflattich", Gender.MASCULINE,
         listOf(
-            text("Meisen sind kleine Vögel."),
-            text("Sie hüpfen schnell durch Bäume und Sträucher."),
-            text("Sie können mit dem Kopf nach unten an Ästen hängen."),
-            text("Sie haben einen kurzen Schnabel."),
-            text("Im Frühling füttern sie ihre Jungen mit Raupen.")
+            text("Der Huflattich ist eine kleine Pflanze."),
+            text("Seine Blüten sind leuchtend gelb."),
+            text("Sie sehen ein bisschen wie kleine Sonnen aus."),
+            text("Die Blüten wachsen auf kurzen Stängeln."),
+            text("Die Stängel haben kleine Schuppen."),
+            text("Das Besondere ist:"),
+            text("Die Blüten erscheinen vor den großen Blättern."),
+            text("Erst später wachsen die Blätter."),
+            text("Die Blätter sind breit."),
+            text("Die Form erinnert an einen Pferde-Huf."),
+            text("Daher kommt der Name Huflattich."),
+            text("Frühe Insekten finden an den Blüten Nahrung.")
         ),
         listOf(
-            "Schau in Bäume und Sträucher.",
-            "Höre auf ihren Gesang."
+            "Huflattich blüht oft schon im März.",
+            "Manchmal blüht er sogar früher.",
+            "Suche an Wegrändern und auf Erd-Flächen.",
+            "Auch an Böschungen kannst du Huflattich entdecken."
         ),
-        imageResourceIdSq = R.drawable.blaumeise_sq,
+        imageResourceIdSq = R.drawable.huflattich_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.blaumeise_pan,
-                author = "Francis Franklin",
-                url = "https://commons.wikimedia.org/wiki/File:Eurasian_blue_tit_Lancashire.jpg".toUri(),
+                resourceId = R.drawable.huflattich_1,
+                author = "Nordschitz",
+                url = "https://commons.wikimedia.org/wiki/File:Tussilago_farfara,_group_of_flowering_plants.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Baresi_franco".toUri()
+                authorUrl = null
             )
         ),
+        season = Season.SPRING,
+        isDifficult = true
+    ),
+    SpeciesEntry(
+        29, "Star", Gender.MASCULINE,
+        listOf(
+            text("Der Star ist ein Vogel."),
+            text("Seine Federn sehen oft schwarz aus."),
+            text("Im Sonnenlicht glänzen die Federn grün und lila."),
+            text("Besonders im Winter hat er viele helle Punkte auf den Federn."),
+            text("Im Frühling werden diese Punkte oft weniger auffällig."),
+            text("Der Star hat einen langen, spitzen Schnabel."),
+            text("Im Frühling ist der Schnabel meistens gelb."),
+            text("Stare können viele verschiedene Laute machen."),
+            text("Sie können sogar andere Vögel nachahmen."),
+            text("Stare fressen Insekten, Würmer und Früchte."),
+            text("Sie bauen ihre Nester oft in Baum-Höhlen.")
+        ),
+        listOf(
+            "Suche auf Wiesen, in Parks und in Gärten.",
+            "Stare laufen oft über den Boden."
+        ),
+        imageResourceIdSq = R.drawable.star_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.star_1,
+                author = "Ian Stannard",
+                url = "https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_-Southsea,_Portsmouth,_England-8.jpg".toUri(),
+                license = "CC BY-SA 2.0",
+                authorUrl = "https://www.flickr.com/photos/44036847@N05".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.star_2,
+                author = "Garry Knight",
+                url = "https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_-Kensington_Gardens,_London,_England_-juvenile-8.jpg".toUri(),
+                license = "CC BY-SA 2.0",
+                authorUrl = "https://www.flickr.com/people/8176740@N05".toUri()
+            )
+        ),
+        season = Season.SPRING,
+        isDifficult = true
+    ),
+    SpeciesEntry(
+        30, "Bachstelze", Gender.FEMININE,
+        listOf(
+            text("Die Bachstelze ist ein schlanker Vogel."),
+            text("Ihre Federn sind schwarz, weiß und grau."),
+            text("Sie hat einen langen, schmalen Schwanz."),
+            text("Den Schwanz bewegt sie oft auf und ab."),
+            text("Bachstelzen laufen schnell über den Boden."),
+            text("Dabei suchen sie nach kleinen Insekten."),
+            text("Viele Bachstelzen sind im Winter in wärmeren Ländern."),
+            text("Im Frühling kommen sie zurück."),
+            text("Manche Bachstelzen bleiben auch im Winter in Deutschland.")
+        ),
+        listOf(
+            "Suche auf Wegen, Wiesen und an Gewässern.",
+            "Häufig sieht man sie auch auf Parkplätzen."
+        ),
+        imageResourceIdSq = R.drawable.bachstelze_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.bachstelze_1,
+                author = "Andreas Trepte",
+                url = "https://commons.wikimedia.org/wiki/File:Bachstelze_Motacilla_alba.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "http://foto.andreas-trepte.de".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.bachstelze_2,
+                author = "Andreas Nilsson",
+                url = "https://commons.wikimedia.org/wiki/File:IMG_2687_filtered.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            )
+        ),
+        season = Season.SPRING,
+        isDifficult = true
+    ),
+    SpeciesEntry(
+        31, "Specht", Gender.MASCULINE,
+        listOf(
+            text("Spechte sind Vögel."),
+            text("Es gibt verschiedene Spechte."),
+            text("Sie haben einen kräftigen Schnabel."),
+            text("Damit können sie gegen Holz klopfen."),
+            text("Spechte haben starke Füße mit scharfen Krallen."),
+            text("So können sie gut an Bäumen klettern."),
+            text("Ihr Schwanz hilft ihnen dabei."),
+            text("Manche Spechte sind schwarz, weiß und rot."),
+            text("Andere haben grüne Federn."),
+            text("Spechte suchen an Bäumen nach Nahrung."),
+            text("Sie fressen zum Beispiel Insekten und ihre Larven."),
+            text("Im Winter fressen manche Spechte auch Samen und Nüsse."),
+            text("Manchmal klopfen Spechte sehr schnell gegen Holz."),
+            text("Das nennt man Trommeln.")
+        ),
+        listOf(
+            "Suche in Parks und Wäldern mit alten Bäumen.",
+            "Höre auf das Klopfen und Trommeln.",
+            "Manchmal findest du auch Löcher in Baum-Stämmen.",
+            "Diese Löcher können von Spechten stammen."
+        ),
+        imageResourceIdSq = R.drawable.specht_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.specht_1,
+                author = "Andreas Eichler",
+                url = "https://commons.wikimedia.org/wiki/File:2015.05.08.-03-Kaefertaler_Wald-Mannheim--Buntspecht-Weibchen.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.specht_2,
+                author = "OhWeh",
+                url = "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnspecht_Picus_viridis_Weibchen-006.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:OhWeh".toUri()
+            )
+        ),
+        season = Season.WINTER
+    ),
+    SpeciesEntry(
+        32, "Ente", Gender.FEMININE,
+        listOf(
+            text("Enten sind Vögel."),
+            text("Es gibt verschiedene Enten."),
+            text("Sie haben einen breiten, flachen Schnabel."),
+            text("Zwischen ihren Zehen haben sie Haut."),
+            text("Damit können sie gut schwimmen."),
+            text("Ihr Gefieder schützt sie vor Nässe."),
+            text("Manche Enten sind braun."),
+            text("Andere haben grüne, blaue oder weiße Federn."),
+            text("Manche Enten schlafen auf dem Wasser."),
+            text("Manche Enten tauchen ganz unter Wasser."),
+            text("Andere strecken nur den Kopf ins Wasser."),
+            text("Dabei ragt ihr Hinterteil aus dem Wasser."),
+            text("Füttere Enten nicht mit Brot."),
+            text("Das ist nicht gut für sie und das Gewässer.")
+        ),
+        listOf(
+            "Suche an Seen, Flüssen und Teichen.",
+            "Im Winter sammeln sich Enten oft auf offenen Wasser-Flächen."
+        ),
+        imageResourceIdSq = R.drawable.ente_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.ente_1,
+                author = "ViseMoD",
+                url = "https://commons.wikimedia.org/wiki/File:Male_mallard_standing.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:ViseMoD".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.ente_2,
+                author = "Andreas Trepte",
+                url = "https://commons.wikimedia.org/wiki/File:Eurasian_teal.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "http://photo-natur.de".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.ente_3,
+                author = "Dr. Raju Kasambe",
+                url = "https://commons.wikimedia.org/wiki/File:Tufted_Duck_Aythya_fuligula_Male_by_Dr._Raju_Kasambe_DSCN9795_(17).jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Dr._Raju_Kasambe".toUri()
+            )
+        ),
+        season = Season.WINTER
+    ),
+    SpeciesEntry(
+        33, "Krähe", Gender.FEMININE,
+        listOf(
+            text("Krähen sind Vögel."),
+            text("Es gibt verschiedene Krähen."),
+            text("Sie haben einen kräftigen Schnabel."),
+            text("Manche Krähen sind ganz schwarz."),
+            text("Andere Krähen haben einen grauen Körper."),
+            text("Sie sind eng miteinander verwandt."),
+            text("Krähen sind sehr kluge Tiere."),
+            text("Sie können sich Gesichter merken."),
+            text("Sie fressen Insekten, Samen, Früchte und kleine Tiere."),
+            text("Krähen können Werkzeuge benutzen."),
+            text("Im Winter treffen sich viele Krähen an gemeinsamen Schlaf-Plätzen.")
+        ),
+        listOf(
+            "Suche in Parks, auf Wiesen und auf Feldern."
+        ),
+        imageResourceIdSq = R.drawable.kraehe_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.kraehe_1,
+                author = "Francisco M. Marzoa",
+                url = "https://commons.wikimedia.org/wiki/File:CrowHelsinki.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.kraehe_2,
+                author = "Loz",
+                url = "https://commons.wikimedia.org/wiki/File:Kr%C3%A4he_65(loz).JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri()
+            )
+        ),
+        season = Season.WINTER
+    ),
+    SpeciesEntry(
+        38, "Erle", Gender.FEMININE,
+        listOf(
+            text("Erlen sind Bäume."),
+            text("Es gibt verschiedene Erlen."),
+            text("Sie wachsen oft an Flüssen, Bächen und Seen."),
+            text("Viele Erlen haben eine dunkle Rinde."),
+            text("Ihre Blätter fallen im Herbst ab."),
+            text("Im Winter kann man Erlen gut erkennen."),
+            text("An ihren Zweigen hängen kleine dunkle Zapfen."),
+            text("Sie sehen aus wie winzige Tannen-Zapfen."),
+            text("Eigentlich sind es verholzte Frucht-Stände."),
+            text("Darin wachsen die Samen."),
+            text("Die Samen werden durch Wind und Wasser verbreitet."),
+            text("An den Zweigen hängen im Winter oft auch lange Kätzchen."),
+            text("Das sind die männlichen Blüten-Stände."),
+            text("Im Frühling werden sie länger und geben Blüten-Staub ab.")
+        ),
+        listOf(
+            "Suche an Flüssen, Bächen und Teichen."
+        ),
+        imageResourceIdSq = R.drawable.erle_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.erle_1,
+                author = "Alice Kracht",
+                url = "http://species-id.net/openmedia/File:Alnus_glutinosa_%289%29.JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            )
+        ),
+        season = Season.WINTER
+    ),
+    SpeciesEntry(
+        34, "Mistel", Gender.FEMININE,
+        listOf(
+            text("Die Mistel ist eine Pflanze."),
+            text("Sie wächst auf den Ästen anderer Bäume."),
+            text("Ihre Zweige sind grün und verzweigen sich oft wie ein Y."),
+            text("Die Blätter sind länglich und fest."),
+            text("Auch im Winter bleiben sie grün."),
+            text("Die Mistel hat weiße, runde Beeren."),
+            text("Die Beeren sind für Menschen giftig."),
+            text("Die Mistel holt Wasser und Nähr-Stoffe aus dem Baum."),
+            text("Sie kann aber auch selbst Nahrung mit Sonnen-Licht herstellen."),
+            text("Viele Vögel fressen die Beeren."),
+            text("So helfen sie dabei, die Samen zu verbreiten.")
+        ),
+        listOf(
+            "Suche in Parks, an Straßen und an Wald-Rändern.",
+            "Schau in die Kronen von Bäumen ohne Blätter.",
+            "Misteln wachsen oft weit oben.",
+            "Sie sieht oft aus wie eine grüne Kugel."
+        ),
+        imageResourceIdSq = R.drawable.mistel_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.mistel_1,
+                author = "H. Zell",
+                url = "https://commons.wikimedia.org/wiki/File:Viscum_album_004.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.mistel_2,
+                author = "Andrew Dunn",
+                url = "https://commons.wikimedia.org/wiki/File:Mistletoe_in_White_Poplar_1.jpg".toUri(),
+                license = "CC BY-SA 2.0",
+                authorUrl = "http://www.andrewdunnphoto.com/".toUri()
+            )
+        ),
+        season = Season.WINTER
+    ),
+    SpeciesEntry(
+        20, "Amsel", Gender.FEMININE,
+        listOf(
+            text("Die Amsel ist ein Vogel."),
+            text("Das Männchen hat schwarze Federn."),
+            text("Sein Schnabel ist meistens gelb oder orange."),
+            text("Um seine Augen hat er einen gelben Ring."),
+            text("Das Weibchen ist braun."),
+            text("Ihr Schnabel ist eher dunkel."),
+            text("Amseln fressen Würmer, Insekten und Früchte."),
+            text("Im Winter fressen sie oft Beeren."),
+            text("Manchmal suchen sie unter Laub nach Nahrung."),
+            text("Dabei werfen sie Blätter mit dem Schnabel zur Seite."),
+            text("Viele Amseln bleiben das ganze Jahr in Deutschland."),
+            text("Andere ziehen im Herbst in wärmere Länder.")
+        ),
+        listOf(
+            "Suche in Gärten, Parks und auf Friedhöfen.",
+            "Schau auf den Boden und unter Sträucher."
+        ),
+        imageResourceIdSq = R.drawable.amsel_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.amsel_1,
+                author = "Wald1siedel",
+                url = "https://commons.wikimedia.org/wiki/File:Turdus_merula,_Common_Blackbird,_Amsel.JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Wald1siedel".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.amsel_pan,
+                author = "Romate",
+                url = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri()
+            )
+        ),
+        season = Season.WINTER,
+        isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
+            "asset:///amsel.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
+            "Günter Tembrock",
+            "https://suche.tierstimmenarchiv.de".toUri(),
             null
+        )
+    ),
+    SpeciesEntry(
+        35, "Rotbuche", Gender.FEMININE,
+        listOf(
+            text("Die Rotbuche ist ein großer Laub-Baum."),
+            text("Sie kann über 30 Meter hoch werden."),
+            text("Ihre Rinde ist glatt und grau."),
+            text("Daran kann man sie oft gut erkennen."),
+            text("Im Winter hat die Rotbuche meistens keine Blätter mehr."),
+            text("Junge Rotbuchen behalten manchmal ihre braunen Blätter bis zum Frühling."),
+            text("Die Knospen sind lang, schmal und spitz."),
+            text("Sie sind an den Zweigen."),
+            text("Im Frühling wachsen daraus neue Blätter."),
+            text("Die Früchte der Rotbuche heißen Bucheckern."),
+            text("Viele Tiere fressen Bucheckern."),
+            text("Dazu gehören Mäuse, Eichhörnchen und Vögel."),
+            text("Rotbuchen können mehrere hundert Jahre alt werden.")
         ),
-        season = Season.SUMMER
+        listOf(
+            "Suche in Wäldern und großen Parks."
+        ),
+        imageResourceIdSq = R.drawable.rotbuche_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.rotbuche_2,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Fagus_sylvatica_%60purpurea_(14).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.rotbuche_1,
+                author = "Dominicus Johannes Bergsma",
+                url = "https://commons.wikimedia.org/wiki/File:Opengebarsten_lege_vrucht_(nap)_van_beuk_(Fagus_sylvatica)_18-12-2020_(d.j.b.)_01.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Famberhorst".toUri()
+            )
+        ),
+        season = Season.WINTER,
+        isDifficult = true
+    ),
+    SpeciesEntry(
+        36, "Waldkiefer", Gender.FEMININE,
+        listOf(
+            text("Die Waldkiefer ist ein Nadel-Baum."),
+            text("Sie bleibt das ganze Jahr grün."),
+            text("Ihre Nadeln sind lang und schmal."),
+            text("Immer zwei Nadeln wachsen zusammen."),
+            text("Die Nadeln sind oft leicht gedreht."),
+            text("Die Waldkiefer hat eine besondere Rinde."),
+            text("Unten am Stamm ist sie meist grau und rissig."),
+            text("Weiter oben ist sie oft orange-braun."),
+            text("An den Zweigen wachsen Zapfen."),
+            text("In den Zapfen entwickeln sich die Samen."),
+            text("Wenn die Zapfen trocken sind, öffnen sie sich."),
+            text("Dann können die Samen herausfallen."),
+            text("Die Samen haben kleine Flügel."),
+            text("So kann der Wind sie verbreiten."),
+            text("Waldkiefern können mehrere hundert Jahre alt werden.")
+        ),
+        listOf(
+            "Suche in Wäldern, Parks und auf sandigen Böden."
+        ),
+        imageResourceIdSq = R.drawable.waldkiefer_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.waldkiefer_1,
+                author = "Ramin Nakisa",
+                url = "https://commons.wikimedia.org/wiki/File:PinusSylvestris.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://en.wikipedia.org/wiki/User:Ramin_Nakisa".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.waldkiefer_2,
+                author = "Hans Kadereit",
+                url = "https://commons.wikimedia.org/wiki/File:Kieferbl%C3%BCte.JPG".toUri(),
+                license = "GFDL 1.3",
+                authorUrl = "https://de.wikipedia.org/wiki/Benutzer:Hans_Kadereit".toUri()
+            )
+        ),
+        season = Season.WINTER,
+        isDifficult = true
     ),
     SpeciesEntry(
         9, "Eiche", Gender.FEMININE,
         listOf(
-            text("Die Eiche ist ein großer Baum."),
+            text("Die Eiche ist ein großer Laub-Baum."),
             text("Ihre Blätter haben runde Ausbuchtungen."),
             text("Die Früchte heißen Eicheln."),
             text("Die Eicheln reifen im September und Oktober."),
-            text("Viele Tiere suchen Eicheln als Nahrung. "),
+            text("Viele Tiere suchen Eicheln als Nahrung."),
             text("Alte Eichen bieten vielen Tieren einen Lebens-Raum."),
             text("Manche Eichen werden über 500 Jahre alt."),
             text("Es gibt verschiedene Eichen.")
@@ -330,6 +759,13 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.eiche_sq,
         images = listOf(
             SpeciesImage(
+                resourceId = R.drawable.eiche_1,
+                author = "Dimìtar Nàydenov",
+                url = "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD_%D0%B4%D1%8A%D0%B1_-_%D1%84%D0%B8%D0%B4%D0%B0%D0%BD%D0%BA%D0%B0.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Utar_Sigmal".toUri()
+            ),
+            SpeciesImage(
                 resourceId = R.drawable.eiche_pan,
                 author = "Nikanos",
                 url = "https://commons.wikimedia.org/wiki/File:Quercus_Robur_031.jpg".toUri(),
@@ -337,17 +773,17 @@ val speciesList = listOf(
                 authorUrl = null
             )
         ),
-        audioAsset = null,
         season = Season.AUTUMN
     ),
     SpeciesEntry(
         10, "Wanze", Gender.FEMININE,
         listOf(
-            text("Wanzen sind kleine Tiere mit sechs Beinen."),
+            text("Wanzen haben 6 Beine."),
             text("Es gibt verschiedene Wanzen."),
             text("Viele haben einen breiten, flachen Körper."),
             text("Es gibt Wanzen in vielen Farben."),
-            text("Manche sind grün, andere braun oder rot-schwarz."),
+            text("Manche sind grün."),
+            text("Andere braun oder rot-schwarz."),
             text("Wanzen sind Insekten."),
             text("Viele Wanzen saugen Pflanzensaft."),
             text("Manche Wanzen können einen starken Geruch abgeben."),
@@ -363,81 +799,83 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.wanze_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.wanze_pan,
-                author = "André Karwath",
-                url = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_(aka).jpg".toUri(),
-                license = "CC BY-SA 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri()
+                resourceId = R.drawable.codophila_maculicollis_pentatomidae,
+                author = "Sarusscape",
+                url = "https://commons.wikimedia.org/wiki/File:Codophila_maculicollis_(Pentatomidae).jpg".toUri(),
+                license = "CC BY 4.0",
+                authorUrl = null
             ),
             SpeciesImage(
                 resourceId = R.drawable.pentatomidae_halyomorpha_halys,
                 author = "Hectonichus",
                 url = "https://commons.wikimedia.org/wiki/File:Pentatomidae_-_Halyomorpha_halys-001.JPG".toUri(),
-                license = "CC-BY-SA-4.0",
+                license = "CC BY-SA 4.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Hectonichus".toUri()
             ),
             SpeciesImage(
                 resourceId = R.drawable.pentatomidae_8676,
                 author = "Vengolis",
                 url = "https://commons.wikimedia.org/wiki/File:Pentatomidae_8676.jpg".toUri(),
-                license = "CC-BY-SA-4.0",
+                license = "CC BY-SA 4.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Vengolis".toUri()
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.codophila_maculicollis_pentatomidae,
-                author = "Sarusscape",
-                url = "https://commons.wikimedia.org/wiki/File:Codophila_maculicollis_(Pentatomidae).jpg".toUri(),
-                license = "CC-BY-SA-4.0",
-                authorUrl = null
             )
-
         ),
-        audioAsset = null,
         season = Season.AUTUMN
     ),
     SpeciesEntry(
-        11, "Nacktschnecke", Gender.FEMININE,
+        11, "Nackt-Schnecke", Gender.FEMININE,
         listOf(
-            text("Es gibt verschiedene Nacktschnecken."),
-            text("Nacktschnecken haben kein sichtbares Schneckenhaus."),
+            text("Es gibt verschiedene Nackt-Schnecken."),
+            text("Nackt-Schnecken haben kein sichtbares Haus."),
             text("Ihr Körper ist weich und länglich."),
-            text("Sie bewegen sich langsam auf einer Schleimspur fort."),
-            text("Auf ihrem Kopf sitzen Fühler."),
-            text("Mit den oberen Fühlern können sie sehen und fühlen."),
             text("Ihr Schleim hilft ihnen, über den Boden zu gleiten."),
+            text("Auf ihrem Kopf sind Fühler."),
+            text("Mit den oberen Fühlern können sie sehen und fühlen."),
             text("Nach Regen sind Nacktschnecken oft besonders aktiv.")
         ),
         listOf(
             "Suche am besten morgens oder nach Regen.",
             "Auf dem Boden oder auf Blättern können glänzende Schleimspuren zu sehen sein.",
-            "Schau auf feuchtem Laub, unter Büschen und an morschem Holz.",
             "Bei Trockenheit verstecken sie sich."
         ),
-        imageResourceIdSq = R.drawable.schnecke_sq,
+        imageResourceIdSq = R.drawable.nacktschnecke_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.schnecke_pan,
-                author = "Aiwok",
-                url = "https://commons.wikimedia.org/wiki/File:Arion_vulgaris_1.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Aiwok".toUri()
+                resourceId = R.drawable.nacktschnecke_1,
+                author = "Syrio",
+                url = "https://commons.wikimedia.org/wiki/File:Arion_sp._Culloden_02.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Syrio".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.nacktschnecke_2,
+                author = "Donald Hobern",
+                url = "https://commons.wikimedia.org/wiki/File:Arion_distinctus_(26732813176).jpg".toUri(),
+                license = "CC BY 2.0",
+                authorUrl = "https://www.flickr.com/people/25401497@N02".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.nacktschnecke_3,
+                author = "H. Krisp",
+                url = "https://commons.wikimedia.org/wiki/File:Genetzte_Ackerschnecke_Deroceras_reticulatum.jpg".toUri(),
+                license = "CC BY 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Holleday".toUri()
             )
         ),
-        audioAsset = null,
         season = Season.AUTUMN
     ),
     SpeciesEntry(
         12, "Gans", Gender.FEMININE,
         listOf(
-            text("Die Gans ist ein großer Vogel mit einem langen Hals und kräftigem Körper."),
-            text("Sie hat Schwimmhäute zwischen den Zehen."),
-            text("Damit kann sie gut schwimmen."),
+            text("Gänse sind große Vögel."),
             text("Es gibt verschiedene Gänse."),
-            text("Viele Wildgänse leben an Seen, Flüssen und auf Wiesen."),
-            text("Viele Gänse ziehen im Herbst in wärmere Gegenden."),
+            text("Sie haben einen langen Hals."),
+            text("Sie haben Haut zwischen den Zehen."),
+            text("Damit können sie gut schwimmen."),
+            text("Viele Gänse leben an Seen, Flüssen und auf Wiesen."),
+            text("Viele Gänse ziehen im Herbst in wärmere Länder."),
             text("Manche Gänse kommen aus dem Norden zu uns."),
             text("Sie ruhen sich hier aus und fressen."),
-            text("Andere Gänse bleiben das ganze Jahr über in der Gegend."),
             text("Auf ihrem Flug rufen sie laut.")
         ),
         listOf(
@@ -455,6 +893,13 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Acabashi".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.gans_2,
+                author = "Pedalito",
+                url = "https://commons.wikimedia.org/wiki/File:Deutsche_Legegans_Portr%C3%A4t_(6).jpg".toUri(),
+                license = "CC0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri()
             )
         ),
         season = Season.AUTUMN,
@@ -474,9 +919,9 @@ val speciesList = listOf(
             text("Es gibt verschiedene Weiden."),
             text("Viele Weiden wachsen an Flüssen, Bächen und Seen."),
             text("Ihre Zweige sind oft lang und biegsam."),
-            text("Die Blätter sind bei vielen Arten schmal und länglich."),
+            text("Die Blätter sind meistens schmal und länglich."),
             text("Im Herbst werden die Blätter gelb und fallen ab."),
-            text("Einige Schmetterlings-Raupen fressen Weidenblätter."),
+            text("Einige Schmetterlings-Raupen fressen die Blätter."),
             text("Andere Tiere nutzen die Zweige als Versteck.")
         ),
         listOf(
@@ -485,205 +930,28 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.weide_sq,
         images = listOf(
             SpeciesImage(
+                resourceId = R.drawable.weide_1,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(7).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
                 resourceId = R.drawable.weide_pan,
                 author = "Liné1",
                 url = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri()
-            )
-        ),
-        audioAsset = null,
-        season = Season.AUTUMN
-    ),
-    // SCHWER
-    SpeciesEntry(
-        14, "Walnuss", Gender.FEMININE,
-        listOf(
-            text("Der Walnussbaum ist groß."),
-            text("Seine Blätter bestehen aus mehreren kleinen Blättern."),
-            text("Wenn du ein Blatt vorsichtig zwischen den Fingern reibst, riecht es kräftig."),
-            text("Die Walnüsse reifen meistens im September und Oktober."),
-            text("Ihre äußere Hülle ist zuerst grün."),
-            text("Später wird sie braun und platzt auf."),
-            text("Dann fällt die Walnuss heraus."),
-            text("Ein Walnussbaum kann bis zu 200 Jahre alt werden.")
-        ),
-        listOf(
-            "Suche in Gärten und Parks.",
-            "Schau nach großen Bäumen und ihren Früchten.",
-            "Walnussbäume stehen nicht überall."
-        ),
-        imageResourceIdSq = R.drawable.walnuss_sq,
-        images = listOf(
+            ),
             SpeciesImage(
-                resourceId = R.drawable.walnuss_pan,
-                author = "Rasbak",
-                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Broadview.jpg".toUri(),
-                license = "GFDL 1.2",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Rasbak".toUri()
-            )
-        ),
-        audioAsset = null,
-        season = Season.AUTUMN,
-        isDifficult = true
-    ),
-    SpeciesEntry(
-        15, "Rosskastanie", Gender.FEMININE,
-        listOf(
-            text("Die Rosskastanie ist ein großer Baum."),
-            text("Ihre Blätter sind groß."),
-            text("Ein Blatt besteht aus mehreren kleineren Teilen."),
-            text("Im Herbst fallen braune Kastanien auf den Boden."),
-            text("Sie stecken zuerst in einer grünen Hülle mit Stacheln."),
-            text("Die Früchte reifen meistens im September und Oktober."),
-            text("Man kann die Kastanien nicht essen.")
-        ),
-        listOf(
-            "Suche in Parks und auf Spiel-Plätzen.",
-            "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
-        ),
-        imageResourceIdSq = R.drawable.kastanie_sq,
-        images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.kastanie_pan,
+                resourceId = R.drawable.weide_2,
                 author = "Alice Kracht",
-                url = "https://offene-naturfuehrer.de/web/Datei:Aesculus_hippocastanum_(14).JPG".toUri(),
+                url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(6).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null
             )
         ),
-        audioAsset = null,
-        season = Season.AUTUMN,
-        isDifficult = true
-    ),
-    SpeciesEntry(
-        16, "Rotkehlchen", Gender.FEMININE,
-        listOf(
-            text("Das Rotkehlchen ist ein kleiner Vogel."),
-            text("Seine Brust und seine Kehle sind orange-rot."),
-            text("Sein Rücken ist braun. Sein Bauch ist hell."),
-            text("Sie fressen kleine Tiere."),
-            text("Dazu gehören Insekten, Spinnen, Würmer und Schnecken."),
-            text("Einige Rotkehlchen ziehen im Herbst in wärmere Gebiete."),
-            text("Andere bleiben hier."),
-            text("Ihr Gesang ist fast das ganze Jahr zu hören."),
-            text("Manchmal singen sie sogar nachts."),
-            text("Das passiert besonders oft in der Nähe von Straßen-Laternen.")
-        ),
-        listOf(
-            "Suche in Gärten, Parks und auf Friedhöfen.",
-            "Bleib ruhig stehen und lausche.",
-            "Du kannst das Rotkehlchen oft hören, bevor du es siehst.",
-            "Besonders nach Regen kann das Rotkehlchen gut zu hören sein.",
-            "Es hüpft auf dem Boden und sucht zwischen den Blättern nach Nahrung.",
-            "Manchmal siehst du es in einer Hecke sitzen."
-        ),
-        imageResourceIdSq = R.drawable.rotkehlchen_sq,
-        images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.rotkehlchen_pan,
-                author = "Diego Delso",
-                url = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://www.wikidata.org/wiki/Q28147777".toUri()
-            )
-        ),
-        audioAsset = AudioAsset(
-            "asset:///rotkehlchen.mp3".toUri(),
-            "Gesang",
-            "CC BY-SA 3.0",
-            "Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
-        ),
-        season = Season.AUTUMN,
-        isDifficult = true
-    ),
-    SpeciesEntry(
-        17, "Eichhörnchen", Gender.NEUTRUM,
-        listOf(
-            text("Das Eichhörnchen hat einen langen, buschigen Schwanz."),
-            text("Sein Fell kann rot, braun oder fast schwarz sein."),
-            text("Sein Bauch ist weiß oder cremefarben."),
-            text("Im Herbst sammelt es Nüsse und Samen."),
-            text("Es versteckt einen Teil seiner Nahrung im Boden."),
-            text("So hat es im Winter etwas zu fressen."),
-            text("Manche versteckten Samen wachsen später zu neuen Pflanzen."),
-            text("Ihre Zähne wachsen das ganze Leben lang."),
-            text("Deshalb müssen sie regelmäßig harte Nahrung nagen.")
-        ),
-        listOf(
-            "Suche in Parks mit vielen Bäumen.",
-            "Schau auf die Baum-Stämme und in die Äste.",
-            "Bleib eine Weile ruhig stehen.",
-            "Du kannst auch angeknabberte Nüsse finde",
-            "Du kannst kleine Pfoten-Abdrücke im feuchten Boden sehen.",
-            "Hoch oben in Bäumen gibt es manchmal ein rundes Nest.",
-            "Es heißt Kobel."
-        ),
-        imageResourceIdSq = R.drawable.eichhoernchen_sq,
-        images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.eichhoernchen_pan,
-                author = "Petra Taenzer",
-                url = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://500px.com/p/PetraTaenzer".toUri()
-            )
-        ),
-        audioAsset = AudioAsset(
-            "asset:///eichhoernchen.mp3".toUri(),
-            "Keckern",
-            "CC BY-SA 3.0",
-            "Gnensch",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
-        ),
-        season = Season.AUTUMN,
-        isDifficult = true
-    ),
-    SpeciesEntry(
-        18, "Rotfuchs", Gender.FEMININE,
-        listOf(
-            text("Der Rotfuchs hat meistens rotbraunes Fell."),
-            text("Sein Bauch ist heller."),
-            text("Sein Schwanz ist lang und buschig."),
-            text("Die Spitze ist oft weiß."),
-            text("Füchse leben auch in Städten."),
-            text("Sie finden Nahrung und Verstecke in Gärten, Parks und auf Friedhöfen."),
-            text("Sie fressen zum Beispiel kleine Tiere und Regenwürmer."),
-            text("Ein Rotfuchs kann ungefähr 40 verschiedene Laute machen."),
-            text("Manche Laute klingen wie ein heiserer Schrei."),
-            text("Andere klingen wie Hunde-Bellen.")
-        ),
-        listOf(
-            "Suche früh am Morgen oder am Abend in ruhigen Parks.",
-            "Füchse sind vorsichtig und oft schnell wieder weg.",
-            "Ihre Spuren zu finden ist manchmal leichter.",
-            "Im weichen Boden kannst du Pfoten-Abdrücke finden.",
-            "Oft liegen sie fast wie an einer Schnur hintereinander.",
-            "Die Spuren können auch von einem Hund stammen."
-        ),
-        imageResourceIdSq = R.drawable.fuchs_sq,
-        images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.fuchs_pan,
-                author = "Martin Mecnarowski",
-                url = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_%28Martin_Mecnarowski%29.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri()
-            )
-        ),
-        audioAsset = AudioAsset(
-            "asset:///fuchs.mp3".toUri(),
-            "Fuchsruf",
-            "CC BY-SA 3.0",
-            "Gnensch",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
-        ),
-        season = Season.AUTUMN,
-        isDifficult = true
+        season = Season.AUTUMN
     ),
     SpeciesEntry(
         19, "Igel", Gender.MASCULINE,
@@ -710,10 +978,19 @@ val speciesList = listOf(
                 resourceId = R.drawable.igel_pan,
                 author = "Jörg Hempel",
                 url = "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg".toUri(),
-                license = "CC BY-SA 2.0",
+                license = "CC BY-SA 2.0 DE",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.igel_2,
+                author = "James K. Lindsey",
+                url = "https://commons.wikimedia.org/wiki/File:Erinaceus.europaeus.-.lindsey.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "http://popgen.unimaas.nl/~jlindsey/commanster.html".toUri()
             )
         ),
+        season = Season.AUTUMN,
+        isDifficult = true,
         audioAsset = AudioAsset(
             "asset:///igel.mp3".toUri(),
             "Schnaufen und Boxen",
@@ -721,44 +998,570 @@ val speciesList = listOf(
             "Tembrock",
             "https://suche.tierstimmenarchiv.de".toUri(),
             null
+        )
+    ),
+    SpeciesEntry(
+        18, "Rotfuchs", Gender.MASCULINE,
+        listOf(
+            text("Der Rotfuchs hat meistens rotbraunes Fell."),
+            text("Sein Bauch ist heller."),
+            text("Sein Schwanz ist lang und buschig."),
+            text("Die Spitze ist oft weiß."),
+            text("Füchse leben auch in Städten."),
+            text("Sie finden Nahrung und Verstecke in Gärten, Parks und auf Friedhöfen."),
+            text("Sie fressen zum Beispiel kleine Tiere und Regenwürmer."),
+            text("Ein Rotfuchs kann ungefähr 40 verschiedene Laute machen."),
+            text("Manche Laute klingen wie ein heiserer Schrei."),
+            text("Andere klingen wie Hunde-Bellen.")
+        ),
+        listOf(
+            "Suche früh am Morgen oder am Abend in ruhigen Parks.",
+            "Füchse sind vorsichtig und oft schnell wieder weg.",
+            "Ihre Spuren zu finden ist manchmal leichter.",
+            "Im weichen Boden kannst du Pfoten-Abdrücke finden.",
+            "Oft liegen sie fast wie an einer Schnur hintereinander.",
+            "Die Spuren können auch von einem Hund stammen."
+        ),
+        imageResourceIdSq = R.drawable.fuchs_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.fuchs_pan,
+                author = "Martin Mecnarowski",
+                url = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_(Martin_Mecnarowski).jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.fuchs_2,
+                author = "Malene Thyssen",
+                url = "https://commons.wikimedia.org/wiki/File:R%C3%B8d_r%C3%A6v_(Vulpes_vulpes).jpg".toUri(),
+                license = "CC BY 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Malene".toUri()
+            )
+        ),
+        season = Season.AUTUMN,
+        isDifficult = true,
+        audioAsset = AudioAsset(
+            "asset:///fuchs.mp3".toUri(),
+            "Fuchsruf",
+            "CC BY-SA 3.0",
+            "Gnensch",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
+    ),
+    SpeciesEntry(
+        17, "Eichhörnchen", Gender.NEUTRUM,
+        listOf(
+            text("Das Eichhörnchen hat einen langen, buschigen Schwanz."),
+            text("Sein Fell kann rot, braun oder fast schwarz sein."),
+            text("Sein Bauch ist weiß oder cremefarben."),
+            text("Im Herbst sammelt es Nüsse und Samen."),
+            text("Es versteckt einen Teil seiner Nahrung im Boden."),
+            text("So hat es im Winter etwas zu fressen."),
+            text("Manche versteckten Samen wachsen später zu neuen Pflanzen."),
+            text("Ihre Zähne wachsen das ganze Leben lang."),
+            text("Deshalb müssen sie regelmäßig harte Nahrung nagen."),
+            text("Ihr Nest heißt Kobel.")
+        ),
+        listOf(
+            "Suche in Parks mit vielen Bäumen.",
+            "Schau auf die Stämme und in die Äste.",
+            "Bleib eine Weile ruhig stehen.",
+            "Du kannst auch angeknabberte Nüsse finden.",
+            "Du kannst kleine Pfoten-Abdrücke im feuchten Boden sehen.",
+            "Hoch oben in Bäumen gibt es manchmal ein rundes Nest."
+        ),
+        imageResourceIdSq = R.drawable.eichhoernchen_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.eichhoernchen_pan,
+                author = "Petra Taenzer",
+                url = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
+                license = "CC BY 3.0",
+                authorUrl = "https://500px.com/PetraTaenzer".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.eichhoernchen_2,
+                author = "Darkone",
+                url = "https://commons.wikimedia.org/wiki/File:Red_squirrel_(Sciurus_vulgaris).jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.eichhoernchen_3,
+                author = "Crusier",
+                url = "https://commons.wikimedia.org/wiki/File:Sciurus_vulgaris_Park_Skaryszewski_3.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Crusier".toUri()
+            )
+        ),
+        season = Season.AUTUMN,
+        isDifficult = true,
+        audioAsset = AudioAsset(
+            "asset:///eichhoernchen.mp3".toUri(),
+            "Keckern",
+            "CC BY-SA 3.0",
+            "Gnensch",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
+    ),
+    SpeciesEntry(
+        16, "Rotkehlchen", Gender.NEUTRUM,
+        listOf(
+            text("Das Rotkehlchen ist ein kleiner Vogel."),
+            text("Seine Brust und seine Kehle sind orange-rot."),
+            text("Sein Rücken ist braun."),
+            text("Sein Bauch ist hell."),
+            text("Es frisst kleine Tiere."),
+            text("Dazu gehören Insekten, Spinnen, Würmer und Schnecken."),
+            text("Einige Rotkehlchen ziehen im Herbst in wärmere Gebiete."),
+            text("Andere bleiben hier."),
+            text("Ihr Gesang ist fast das ganze Jahr zu hören."),
+            text("Manchmal singt es sogar nachts."),
+            text("Das passiert besonders oft in der Nähe von Straßen-Laternen.")
+        ),
+        listOf(
+            "Suche in Gärten, Parks und auf Friedhöfen.",
+            "Bleib ruhig stehen und lausche.",
+            "Du kannst das Rotkehlchen oft hören, bevor du es siehst.",
+            "Besonders nach Regen kann das Rotkehlchen gut zu hören sein.",
+            "Es hüpft auf dem Boden und sucht zwischen den Blättern nach Nahrung.",
+            "Manchmal siehst du es in einer Hecke sitzen."
+        ),
+        imageResourceIdSq = R.drawable.rotkehlchen_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.rotkehlchen_1,
+                author = "Joefrei",
+                url = "https://commons.wikimedia.org/wiki/File:Rotkehlchenportrait_aus_ca._1_Meter_Entfernung.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.rotkehlchen_2,
+                author = "Charlesjsharp",
+                url = "https://commons.wikimedia.org/wiki/File:European_robin_(Erithacus_rubecula)_juvenile.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.rotkehlchen_pan,
+                author = "Diego Delso",
+                url = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            )
+        ),
+        season = Season.AUTUMN,
+        isDifficult = true,
+        audioAsset = AudioAsset(
+            "asset:///rotkehlchen.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
+    ),
+    SpeciesEntry(
+        15, "Rosskastanie", Gender.FEMININE,
+        listOf(
+            text("Die Rosskastanie ist ein großer Baum."),
+            text("Ihre Blätter sind groß."),
+            text("Ein Blatt besteht aus mehreren kleineren Teilen."),
+            text("Im Herbst fallen braune Kastanien auf den Boden."),
+            text("Sie stecken zuerst in einer grünen Hülle mit Stacheln."),
+            text("Die Früchte reifen meistens im September und Oktober."),
+            text("Man kann die Kastanien nicht essen.")
+        ),
+        listOf(
+            "Suche in Parks und auf Spiel-Plätzen.",
+            "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
+        ),
+        imageResourceIdSq = R.drawable.kastanie_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.kastanie_pan,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Aesculus_hippocastanum_(14).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.kastanie_2,
+                author = "Alina Zienowicz Ala z",
+                url = "https://commons.wikimedia.org/wiki/File:Kasztan_oo003.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://pl.wikipedia.org/wiki/User:Ala_z".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.kastanie_3,
+                author = "Solipsist",
+                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_(jha).jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://en.wikipedia.org/wiki/User:Solipsist".toUri()
+            )
         ),
         season = Season.AUTUMN,
         isDifficult = true
     ),
     SpeciesEntry(
-        20, "Amsel", Gender.FEMININE,
+        14, "Walnuss", Gender.FEMININE,
         listOf(
-            text("Das Männchen ist schwarz und hat einen gelben Schnabel."),
-            text("Das Weibchen ist braun."),
-            text("Amseln hüpfen oft über den Boden."),
-            text("Dort suchen sie nach Futter."),
-            text("Sie fressen Würmer, Insekten und Beeren."),
-            text("Junge Amseln sehen anders aus als ihre Eltern."),
-            text("Sie haben braune Federn mit hellen Flecken."),
-            text("Amseln erkennen gute Futterplätze. Sie suchen oft an denselben Stellen nach Würmern.")
+            text("Der Walnuss-Baum ist groß."),
+            text("Seine Blätter bestehen aus mehreren kleinen Blättern."),
+            text("Wenn du ein Blatt vorsichtig zwischen den Fingern reibst, riecht es kräftig."),
+            text("Die Walnüsse reifen meistens im September und Oktober."),
+            text("Ihre äußere Hülle ist zuerst grün."),
+            text("Später wird sie braun und platzt auf."),
+            text("Dann fällt die Walnuss heraus."),
+            text("Ein Walnuss-Baum kann bis zu 200 Jahre alt werden.")
         ),
         listOf(
-            "Suche im Garten oder Park.",
-            "Amseln leben oft in der Nähe von Menschen. Man kann sie gut hören und sehen."
+            "Suche in Gärten und Parks.",
+            "Walnussbäume stehen nicht überall."
         ),
-        imageResourceIdSq = R.drawable.amsel_sq,
+        imageResourceIdSq = R.drawable.walnuss_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.amsel_pan,
-                author = "Romate",
-                url = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
+                resourceId = R.drawable.walnuss_3,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Juglans_regia_(10).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.walnuss_1,
+                author = "Kruczy89",
+                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_male_inflorescences.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Kruczy89".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.walnuss_2,
+                author = "Böhringer Friedrich",
+                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_1.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri()
+            )
+        ),
+        season = Season.AUTUMN,
+        isDifficult = true
+    ),
+    SpeciesEntry(
+        1, "Hummel", Gender.FEMININE,
+        listOf(
+            text("Hummeln sind rund und dicht behaart."),
+            text("Sie besuchen viele Blüten."),
+            text("Dabei helfen sie vielen Pflanzen."),
+            text("Sie fliegen auch an kühlen Tagen."),
+            text("Es gibt viele verschiedene Hummeln."),
+            text("Hummeln sind Insekten."),
+            text("Insekten haben sechs Beine.")
+        ),
+        listOf(
+            "Suche auf Blumen im Garten oder am Wegrand.",
+            "Warte ruhig an einer Blüte."
+        ),
+        imageResourceIdSq = R.drawable.hummel_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.hummel_1,
+                author = "M. Betley",
+                url = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris1_trzmiel_ziemny_small.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.hummel_2,
+                author = "Ivar Leidus",
+                url = "https://commons.wikimedia.org/wiki/File:Bombus_lapidarius_(male)_-_Centaurea_scabiosa_-_Keila.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri()
             )
         ),
         season = Season.SUMMER,
-        isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///amsel.mp3".toUri(),
-            "Gesang",
+            "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
+            "Flug-Geräusche",
             "CC BY-SA 3.0",
             "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
+            "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
+            null
+        )
+    ),
+    SpeciesEntry(
+        2, "Libelle", Gender.FEMININE,
+        listOf(
+            text("Libellen haben vier durchsichtige Flügel."),
+            text("Sie haben einen langen Körper."),
+            text("Sie haben große Augen."),
+            text("Sie fliegen sehr schnell."),
+            text("Die Jungen leben im Wasser."),
+            text("Es gibt viele verschiedene Libellen."),
+            text("Libellen sind Insekten."),
+            text("Insekten haben sechs Beine.")
+        ),
+        listOf(
+            "Suche am Teich oder am Bach.",
+            "Warte am Ufer.",
+            "Libellen kommen oft zurück."
+        ),
+        imageResourceIdSq = R.drawable.libelle_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.libelle_1,
+                author = "FK1954",
+                url = "https://commons.wikimedia.org/wiki/File:Calopteryx_splendens,_male.jpg".toUri(),
+                license = "CC0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:FK1954".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.libelle_2,
+                author = "Andreas Eichler",
+                url = "https://commons.wikimedia.org/wiki/File:2013.08.04.-15-Ladenburg-Gebaenderte_Prachtlibelle-Weibchen.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri()
+            )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        3, "Schmetterling", Gender.MASCULINE,
+        listOf(
+            text("Schmetterlinge haben vier bunte Flügel."),
+            text("Sie trinken Nektar aus Blüten."),
+            text("Sie leben zuerst als Raupen."),
+            text("Später wird aus der Raupe der Schmetterling."),
+            text("Es gibt viele verschiedene Schmetterlinge."),
+            text("Schmetterlinge sind Insekten."),
+            text("Insekten haben sechs Beine.")
+        ),
+        listOf(
+            "Suche Schmetterlinge auf einer Wiese oder im Garten.",
+            "Sie fliegen bei Sonne."
+        ),
+        imageResourceIdSq = R.drawable.schmetterling_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.schmetterling_1,
+                author = "Jörg Hempel",
+                url = "https://commons.wikimedia.org/w/iki/File:Aglais_urticae_LC0310.jpg".toUri(),
+                license = "CC BY-SA 3.0 DE",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.schmetterling_2,
+                author = "Xulescu g",
+                url = "https://commons.wikimedia.org/wiki/File:Apatura_iris_female.jpg".toUri(),
+                license = "CC BY-SA 2.0",
+                authorUrl = "https://www.flickr.com/people/59161444@N05".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.schmetterling_3,
+                author = "Böhringer Friedrich",
+                url = "https://commons.wikimedia.org/wiki/File:Colias_hyale,_Goldene_Acht_04.JPG".toUri(),
+                license = "CC BY-SA 3.0 AT",
+                authorUrl = "mailto:rufre@lenz-nenning.at".toUri()
+            )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        4, "Brennnessel", Gender.FEMININE,
+        listOf(
+            text("Brennnesseln sind grüne Pflanzen mit Blättern."),
+            text("Sie haben gezackte Blätter."),
+            text("Sie können auf der Haut brennen."),
+            bas {
+                appendLineWithBold("Es ist", "nicht", "gefährlich.")
+            },
+            bas {
+                appendLineWithBold("Fasse sie trotzdem besser", "nicht", "an.")
+            },
+            text("Viele Raupen fressen Brennnesseln."),
+            text("Darum sind sie wichtig für viele Tiere."),
+            text("Menschen nutzen die Blätter für Tee.")
+        ),
+        listOf(
+            "Suche Brennnesseln am Wegrand oder am Zaun."
+        ),
+        imageResourceIdSq = R.drawable.brennnessel_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.brennnessel_2,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Urtica_dioica_(16).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.brennnessel_1,
+                author = "Jerome Prohaska",
+                url = "https://commons.wikimedia.org/wiki/File:Urtica_dioica_stinging_hair.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.brennnessel_3,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Urtica_dioica_(2).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        5, "Klee", Gender.MASCULINE,
+        listOf(
+            text("Klee hat meist drei Blätter."),
+            text("Die Blüten sind weiß oder rosa."),
+            text("Es gibt meistens sehr viel Klee an einem Ort."),
+            text("Er gibt Nahrung für viele Hummeln."),
+            text("Viele Tiere fressen Klee."),
+            text("Klee mit vier Blättern soll Glück bringen.")
+        ),
+        listOf(
+            "Suche Klee auf einer Wiese, im Rasen oder am Wegrand."
+        ),
+        imageResourceIdSq = R.drawable.klee_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.klee_pan,
+                author = "Algirdas",
+                url = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://lt.wikipedia.org/wiki/User:Algirdas".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.klee_2,
+                author = "Sanja565658",
+                url = "https://commons.wikimedia.org/wiki/File:Trifolium_medium_01.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Sanja565658".toUri()
+            )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        6, "Distel", Gender.FEMININE,
+        listOf(
+            text("Disteln haben einen runden Blütenkopf."),
+            text("Er ist lila oder rosa."),
+            text("Die Blätter haben spitze Stacheln."),
+            text("Sie geben Nahrung für viele Hummeln und Schmetterlinge."),
+            text("Vögel fressen die Samen.")
+        ),
+        listOf(
+            "Suche Disteln auf einer sonnigen Wiese."
+        ),
+        imageResourceIdSq = R.drawable.distel_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.distel_1,
+                author = "Robert Flogaus-Faust",
+                url = "https://commons.wikimedia.org/wiki/File:Carduus_crispus_RF.jpg".toUri(),
+                license = "CC BY 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Robert_Flogaus-Faust".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.distel_2,
+                author = "Georg Slickers",
+                url = "https://commons.wikimedia.org/wiki/File:Echinops_sphaerocephalus_20050705_565.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Georg_Slickers".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.distel_3,
+                author = "David Bauer",
+                url = "https://commons.wikimedia.org/wiki/File:Weg-Distel,_Carduus_acanthoides.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Cerana".toUri()
+            )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        7, "Ahorn", Gender.MASCULINE,
+        listOf(
+            text("Seine Blätter sehen fast wie eine Hand aus."),
+            text("Sie haben fünf Spitzen."),
+            text("Die Früchte haben zwei Flügel."),
+            text("Sie drehen sich beim Fallen durch die Luft."),
+            text("Im Herbst sind die Blätter gelb oder rot."),
+            text("Die Blüten geben im Frühling vielen Insekten Nahrung."),
+            text("Ahorn ist ein Laub-Baum."),
+            text("Es gibt verschiedene Ahorn-Bäume.")
+        ),
+        listOf(
+            "Suche Ahorn im Park oder am Straßenrand."
+        ),
+        imageResourceIdSq = R.drawable.ahorn_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.ahorn_1,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Acer_pseudoplatanus_(32).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.ahorn_2,
+                author = "Alice Kracht",
+                url = "http://species-id.net/openmedia/File:Acer_platanoides_%286%29.JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null
+            )
+        ),
+        season = Season.SUMMER
+    ),
+    SpeciesEntry(
+        8, "Meise", Gender.FEMININE,
+        listOf(
+            text("Meisen hängen oft mit dem Kopf nach unten an Ästen."),
+            text("Sie hüpfen schnell durch Bäume und Sträucher."),
+            text("Sie haben einen kurzen Schnabel."),
+            text("Im Frühling füttern sie ihre Jungen mit Raupen."),
+            text("Meisen sind Vögel.")
+        ),
+        listOf(
+            "Schau in Bäume und Sträucher.",
+            "Höre auf ihren Gesang."
+        ),
+        imageResourceIdSq = R.drawable.meise_sq,
+        images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.meise_1,
+                author = "Andreas Trepte",
+                url = "https://commons.wikimedia.org/wiki/File:Great-Tit.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "http://photo-natur.de".toUri()
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.meise_2,
+                author = "Maximilian Dorsch",
+                url = "https://commons.wikimedia.org/wiki/File:ParusCaeruleus.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.meise_3,
+                author = "Aviceda",
+                url = "https://commons.wikimedia.org/wiki/File:Coal_tit_UK09.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Aviceda".toUri()
+            )
+        ),
+        season = Season.SUMMER,
+        audioAsset = AudioAsset(
+            "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Frommolt",
+            "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
             null
         )
     ),
