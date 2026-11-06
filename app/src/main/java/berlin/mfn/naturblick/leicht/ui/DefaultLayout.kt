@@ -285,8 +285,17 @@ fun ImageGallery(
             onDismiss = { fullscreen = false }
         )
     }
-    LeftImage(images, pagerState, modifier) {
-        fullscreen = true
+    val caption = images[pagerState.currentPage].caption
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(LocalLayoutConfig.current.halfPadding)
+    ) {
+        LeftImage(images, pagerState) {
+            fullscreen = true
+        }
+        if (caption != null) {
+            Text(caption, style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 
