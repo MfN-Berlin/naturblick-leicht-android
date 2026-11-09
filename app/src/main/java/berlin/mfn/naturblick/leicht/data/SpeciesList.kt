@@ -6,6 +6,7 @@
 package berlin.mfn.naturblick.leicht.data
 
 import android.net.Uri
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.AnnotatedString
 import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
@@ -50,7 +51,8 @@ data class SpeciesImage(
     val author: String,
     val url: Uri,
     val authorUrl: Uri?,
-    val caption: String? = null
+    val caption: String? = null,
+    val alignment: Alignment = Alignment.Center
 ) {
     val copyright: Copyright
         get() = Copyright(
@@ -1462,6 +1464,7 @@ val speciesList = listOf(
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.distel_1,
+                alignment = Alignment.TopCenter,
                 author = "Robert Flogaus-Faust",
                 url = "https://commons.wikimedia.org/wiki/File:Carduus_crispus_RF.jpg".toUri(),
                 license = "CC BY 4.0",

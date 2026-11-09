@@ -120,6 +120,7 @@ private fun LeftImage(
                 painterResource(images[page].resourceId),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                alignment = images[page].alignment,
                 modifier = Modifier.fillMaxSize()
             )
         }
