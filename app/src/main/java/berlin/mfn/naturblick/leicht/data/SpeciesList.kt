@@ -34,9 +34,9 @@ enum class Gender(
     val accusative: String,
     val indefiniteAccusative: String
 ) {
-    MASCULINE("der", "den",  "einen"),
-    FEMININE("die", "die",  "eine"),
-    NEUTRUM("das", "das",  "ein")
+    MASCULINE("der", "den", "einen"),
+    FEMININE("die", "die", "eine"),
+    NEUTRUM("das", "das", "ein")
 }
 
 data class Copyright(
@@ -269,7 +269,15 @@ val speciesList = listOf(
                 authorUrl = "http://photo-natur.de".toUri()
             )
         ),
-        season = Season.SPRING
+        season = Season.SPRING,
+        audioAsset = AudioAsset(
+            "asset:///schwalbe.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Dr. Karl Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         37, "Gänseblümchen", Gender.NEUTRUM,
@@ -375,7 +383,16 @@ val speciesList = listOf(
             )
         ),
         season = Season.SPRING,
-        isDifficult = true
+        isDifficult = true,
+        audioAsset =
+            AudioAsset(
+                "asset:///star.mp3".toUri(),
+                "Schwarm-Laute",
+                "CC BY-SA 3.0",
+                "Günter Tembrock",
+                "https://suche.tierstimmenarchiv.de".toUri(),
+                null
+            )
     ),
     SpeciesEntry(
         30, "Bachstelze", Gender.FEMININE,
@@ -412,7 +429,15 @@ val speciesList = listOf(
             )
         ),
         season = Season.SPRING,
-        isDifficult = true
+        isDifficult = true,
+        audioAsset = AudioAsset(
+            "asset:///bachstelze.mp3".toUri(),
+            "Gesang und Flugrufe",
+            "CC BY-SA 3.0",
+            "Tembrock und Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         31, "Specht", Gender.MASCULINE,
@@ -455,7 +480,15 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:OhWeh".toUri()
             )
         ),
-        season = Season.WINTER
+        season = Season.WINTER,
+        audioAsset = AudioAsset(
+            "asset:///specht.mp3".toUri(),
+            "Rufe und Trommeln",
+            "CC BY-SA 3.0",
+            "Gnensch/Conrads",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         32, "Ente", Gender.FEMININE,
@@ -503,7 +536,15 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Dr._Raju_Kasambe".toUri()
             )
         ),
-        season = Season.WINTER
+        season = Season.WINTER,
+        audioAsset = AudioAsset(
+            "asset:///ente.mp3".toUri(),
+            "Schnattern",
+            "CC BY-SA 3.0",
+            "Günter Tembrock",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         33, "Krähe", Gender.FEMININE,
@@ -540,7 +581,15 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri()
             )
         ),
-        season = Season.WINTER
+        season = Season.WINTER,
+        audioAsset = AudioAsset(
+            "asset:///kraehe.mp3".toUri(),
+            "Rufe",
+            "CC BY-SA 3.0",
+            "Dr. Karl Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         38, "Erle", Gender.FEMININE,
@@ -909,7 +958,7 @@ val speciesList = listOf(
         ),
         season = Season.AUTUMN,
         audioAsset = AudioAsset(
-            "asset:///graugans.mp3".toUri(),
+            "asset:///gans.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
             "Frommolt",
@@ -1292,7 +1341,7 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
+            "asset:///hummel.mp3".toUri(),
             "Flug-Geräusche",
             "CC BY-SA 3.0",
             "Günter Tembrock",
@@ -1567,7 +1616,7 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
+            "asset:///meise.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
             "Frommolt",
