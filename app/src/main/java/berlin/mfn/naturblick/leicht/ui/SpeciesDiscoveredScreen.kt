@@ -31,6 +31,8 @@ import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.util.capitalized
 import berlin.mfn.naturblick.leicht.viewmodel.FieldbookViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import kotlinx.coroutines.flow.count
+import kotlinx.coroutines.flow.map
 import pl.allegro.finance.tradukisto.ValueConverters
 
 fun germanCount(count: Int): String {
@@ -70,6 +72,7 @@ fun fieldbook(s: SpeciesEntry, count: Int): AnnotatedString {
 fun Content(
     s: SpeciesEntry,
     count: Int,
+    total: Int,
     layoutConfig: LayoutConfig,
     onReturn: () -> Unit,
     onUndo: () -> Unit
@@ -79,7 +82,7 @@ fun Content(
             verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)
         ) {
             Headline(
-                text = nThDiscovery(count)
+                text = nThDiscovery(total)
             )
             BodyText(text = fieldbook(s, count))
         }
@@ -105,6 +108,7 @@ fun SpeciesDiscoveredScreen(
 ) {
     val species = speciesList.find { it.id == speciesId }!!
     val count by viewModel.obsCount(currentSeason).collectAsState(initial = null)
+    val countTotal by viewModel.obsCount().collectAsState(initial = null)
     val layoutConfig = LocalLayoutConfig.current
     Box(contentAlignment = Alignment.Center) {
         Column(
@@ -137,7 +141,7 @@ fun SpeciesDiscoveredScreen(
                     image = species.images.first(),
                     ttsModel = ttsModel
                 ) {
-                    Content(species, count ?: 0, layoutConfig, onReturn, onUndo)
+                    Content(species, count ?: 0, countTotal ?: 0, layoutConfig, onReturn, onUndo)
                 }
             }
         }

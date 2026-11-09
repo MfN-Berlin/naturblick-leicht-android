@@ -35,4 +35,8 @@ class FieldbookViewModel(app: Application) : AndroidViewModel(app) {
             }
         }.map { it.size }
     }
+
+    fun obsCount(): Flow<Int> {
+        return observations.map { it.size }
+    }
 }
