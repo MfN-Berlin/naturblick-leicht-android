@@ -1,6 +1,6 @@
-# Naturblick - Entdecker-Spiel
+# Entdecker-Spiel Naturblick
 
-This project contains the code for the Android app Naturblick - Entdecker-Spiel. The project is
+This project contains the code for the Android app Entdecker-Spiel Naturblick. The project is
 hosted at the [Museum für Naturkunde
 Berlin](https://www.museumfuernaturkunde.berlin/en). The code is
 licensed under MIT license (see [LICENSE.txt](LICENSE.txt) for
