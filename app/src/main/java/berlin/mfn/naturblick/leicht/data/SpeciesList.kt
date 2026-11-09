@@ -148,7 +148,7 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Lumbricus_herculeus_(left)_and_Lumbricus_terrestris_(right).png".toUri(),
                 license = "CC BY 4.0",
                 authorUrl = null,
-                caption = "Auf dem Bild sind zwei verschiedene Regenwurm-Arten."
+                caption = "Auf dem Bild sind 2 verschiedene Regenwurm-Arten."
             )
         ),
         season = Season.SPRING
@@ -1267,7 +1267,7 @@ val speciesList = listOf(
             text("Sie fliegen auch an kühlen Tagen."),
             text("Es gibt viele verschiedene Hummeln."),
             text("Hummeln sind Insekten."),
-            text("Insekten haben sechs Beine.")
+            text("Insekten haben 6 Beine.")
         ),
         listOf(
             "Suche auf Blumen im Garten oder am Wegrand.",
@@ -1303,14 +1303,14 @@ val speciesList = listOf(
     SpeciesEntry(
         2, "Libelle", Gender.FEMININE,
         listOf(
-            text("Libellen haben vier durchsichtige Flügel."),
+            text("Libellen haben 4 durchsichtige Flügel."),
             text("Sie haben einen langen Körper."),
             text("Sie haben große Augen."),
             text("Sie fliegen sehr schnell."),
             text("Die Jungen leben im Wasser."),
             text("Es gibt viele verschiedene Libellen."),
             text("Libellen sind Insekten."),
-            text("Insekten haben sechs Beine.")
+            text("Insekten haben 6 Beine.")
         ),
         listOf(
             "Suche am Teich oder am Bach.",
@@ -1340,13 +1340,13 @@ val speciesList = listOf(
     SpeciesEntry(
         3, "Schmetterling", Gender.MASCULINE,
         listOf(
-            text("Schmetterlinge haben vier bunte Flügel."),
+            text("Schmetterlinge haben 4 bunte Flügel."),
             text("Sie trinken Nektar aus Blüten."),
             text("Sie leben zuerst als Raupen."),
             text("Später wird aus der Raupe der Schmetterling."),
             text("Es gibt viele verschiedene Schmetterlinge."),
             text("Schmetterlinge sind Insekten."),
-            text("Insekten haben sechs Beine.")
+            text("Insekten haben 6 Beine.")
         ),
         listOf(
             "Suche Schmetterlinge auf einer Wiese oder im Garten.",
@@ -1426,12 +1426,12 @@ val speciesList = listOf(
     SpeciesEntry(
         5, "Klee", Gender.MASCULINE,
         listOf(
-            text("Klee hat meist drei Blätter."),
+            text("Klee hat meist 3 Blätter."),
             text("Die Blüten sind weiß oder rosa."),
             text("Es gibt meistens sehr viel Klee an einem Ort."),
             text("Er gibt Nahrung für viele Hummeln."),
             text("Viele Tiere fressen Klee."),
-            text("Klee mit vier Blättern soll Glück bringen.")
+            text("Klee mit 4 Blättern soll Glück bringen.")
         ),
         listOf(
             "Suche Klee auf einer Wiese, im Rasen oder am Wegrand."
@@ -1498,8 +1498,8 @@ val speciesList = listOf(
         7, "Ahorn", Gender.MASCULINE,
         listOf(
             text("Seine Blätter sehen fast wie eine Hand aus."),
-            text("Sie haben fünf Spitzen."),
-            text("Die Früchte haben zwei Flügel."),
+            text("Sie haben 5 Spitzen."),
+            text("Die Früchte haben 2 Flügel."),
             text("Sie drehen sich beim Fallen durch die Luft."),
             text("Im Herbst sind die Blätter gelb oder rot."),
             text("Die Blüten geben im Frühling vielen Insekten Nahrung."),
