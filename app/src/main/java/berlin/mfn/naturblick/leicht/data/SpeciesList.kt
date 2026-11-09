@@ -6,6 +6,8 @@
 package berlin.mfn.naturblick.leicht.data
 
 import android.net.Uri
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.text.AnnotatedString
 import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
@@ -50,7 +52,8 @@ data class SpeciesImage(
     val author: String,
     val url: Uri,
     val authorUrl: Uri?,
-    val caption: String? = null
+    val caption: String? = null,
+    val alignment: Alignment = Alignment.Center
 ) {
     val copyright: Copyright
         get() = Copyright(
@@ -190,7 +193,8 @@ val speciesList = listOf(
                 author = "Francisco Welter Schultes",
                 url = "https://commons.wikimedia.org/wiki/File:Ena_montana.jpg".toUri(),
                 license = "Gemeinfrei",
-                authorUrl = "http://www.animalbase.uni-goettingen.de/zooweb/servlet/AnimalBase/home/collaborator?id=7".toUri()
+                authorUrl = "http://www.animalbase.uni-goettingen.de/zooweb/servlet/AnimalBase/home/collaborator?id=7".toUri(),
+                alignment = BiasAlignment(-0.8f, 0f)
             )
         ),
         season = Season.SPRING
@@ -899,7 +903,8 @@ val speciesList = listOf(
                 author = "Pedalito",
                 url = "https://commons.wikimedia.org/wiki/File:Deutsche_Legegans_Portr%C3%A4t_(6).jpg".toUri(),
                 license = "CC0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri(),
+                alignment = BiasAlignment(0.0f, -0.4f)
             )
         ),
         season = Season.AUTUMN,
@@ -930,23 +935,25 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.weide_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.weide_1,
-                author = "Alice Kracht",
-                url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(7).JPG".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = null
-            ),
-            SpeciesImage(
                 resourceId = R.drawable.weide_pan,
                 author = "Liné1",
                 url = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri(),
+                alignment = Alignment.TopCenter
             ),
             SpeciesImage(
                 resourceId = R.drawable.weide_2,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(6).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null,
+                alignment = BiasAlignment(0.0f, -0.3f)
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.weide_1,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(7).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null
             )
@@ -1093,7 +1100,8 @@ val speciesList = listOf(
                 author = "Crusier",
                 url = "https://commons.wikimedia.org/wiki/File:Sciurus_vulgaris_Park_Skaryszewski_3.JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Crusier".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Crusier".toUri(),
+                alignment = BiasAlignment(0f, 0.6f)
             )
         ),
         season = Season.AUTUMN,
@@ -1316,7 +1324,8 @@ val speciesList = listOf(
                 author = "FK1954",
                 url = "https://commons.wikimedia.org/wiki/File:Calopteryx_splendens,_male.jpg".toUri(),
                 license = "CC0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:FK1954".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:FK1954".toUri(),
+                alignment = Alignment.BottomCenter
             ),
             SpeciesImage(
                 resourceId = R.drawable.libelle_2,
@@ -1462,6 +1471,7 @@ val speciesList = listOf(
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.distel_1,
+                alignment = Alignment.TopCenter,
                 author = "Robert Flogaus-Faust",
                 url = "https://commons.wikimedia.org/wiki/File:Carduus_crispus_RF.jpg".toUri(),
                 license = "CC BY 4.0",
