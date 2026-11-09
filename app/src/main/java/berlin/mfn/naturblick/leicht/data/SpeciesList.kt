@@ -34,9 +34,9 @@ enum class Gender(
     val accusative: String,
     val indefiniteAccusative: String
 ) {
-    MASCULINE("der", "den",  "einen"),
-    FEMININE("die", "die",  "eine"),
-    NEUTRUM("das", "das",  "ein")
+    MASCULINE("der", "den", "einen"),
+    FEMININE("die", "die", "eine"),
+    NEUTRUM("das", "das", "ein")
 }
 
 data class Copyright(
@@ -269,7 +269,15 @@ val speciesList = listOf(
                 authorUrl = "http://photo-natur.de".toUri()
             )
         ),
-        season = Season.SPRING
+        season = Season.SPRING,
+        audioAsset = AudioAsset(
+            "asset:///bird_b4bd36b1_b589a5ca2f.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Dr. Karl Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         37, "Gänseblümchen", Gender.NEUTRUM,
@@ -375,7 +383,16 @@ val speciesList = listOf(
             )
         ),
         season = Season.SPRING,
-        isDifficult = true
+        isDifficult = true,
+        audioAsset =
+            AudioAsset(
+                "asset:///bird_33905da8_c19adc870e.mp3".toUri(),
+                "Schwarm-Laute",
+                "CC BY-SA 3.0",
+                "Günter Tembrock",
+                "https://suche.tierstimmenarchiv.de".toUri(),
+                null
+            )
     ),
     SpeciesEntry(
         30, "Bachstelze", Gender.FEMININE,
@@ -412,7 +429,15 @@ val speciesList = listOf(
             )
         ),
         season = Season.SPRING,
-        isDifficult = true
+        isDifficult = true,
+        audioAsset = AudioAsset(
+            "asset:///bird_7c55cfb3_ff29b483fc.mp3".toUri(),
+            "Gesang und Flugrufe",
+            "CC BY-SA 3.0",
+            "Tembrock und Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         31, "Specht", Gender.MASCULINE,
@@ -455,7 +480,15 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:OhWeh".toUri()
             )
         ),
-        season = Season.WINTER
+        season = Season.WINTER,
+        audioAsset = AudioAsset(
+            "asset:///amsel.mp3".toUri(),
+            "Rufe und Trommeln",
+            "CC BY-SA 3.0",
+            "Gnensch/Conrads",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         32, "Ente", Gender.FEMININE,
@@ -503,7 +536,15 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Dr._Raju_Kasambe".toUri()
             )
         ),
-        season = Season.WINTER
+        season = Season.WINTER,
+        audioAsset = AudioAsset(
+            "asset:///bird_256abe19_f10bfb2ead.mp3".toUri(),
+            "Gesang",
+            "CC BY-SA 3.0",
+            "Günter Tembrock",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         33, "Krähe", Gender.FEMININE,
@@ -540,7 +581,15 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri()
             )
         ),
-        season = Season.WINTER
+        season = Season.WINTER,
+        audioAsset = AudioAsset(
+            "asset:///bird_a3b9de46_201af0c596.mp3".toUri(),
+            "Rufe",
+            "CC BY-SA 3.0",
+            "Dr. Karl Frommolt",
+            "https://suche.tierstimmenarchiv.de".toUri(),
+            null
+        )
     ),
     SpeciesEntry(
         38, "Erle", Gender.FEMININE,
