@@ -466,6 +466,13 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.specht_sq,
         images = listOf(
             SpeciesImage(
+                resourceId = R.drawable.specht_winter,
+                author = "Herwig Winter",
+                url = "https://commons.wikimedia.org/wiki/File:Buntspecht_an_Spechtschmiede_im_Geo-Naturpark_Bergstra%C3%9Fe-Odenwald.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Herwig_Winter".toUri()
+            ),
+            SpeciesImage(
                 resourceId = R.drawable.specht_1,
                 author = "Andreas Eichler",
                 url = "https://commons.wikimedia.org/wiki/File:2015.05.08.-03-Kaefertaler_Wald-Mannheim--Buntspecht-Weibchen.jpg".toUri(),
@@ -614,6 +621,13 @@ val speciesList = listOf(
         ),
         imageResourceIdSq = R.drawable.erle_sq,
         images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.erle_winter,
+                author = "Böhringer Friedrich",
+                url = "https://commons.wikimedia.org/wiki/File:Fruchtstand_der_Schwarzerle,_Alnus_glutinosa_4.JPG".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri()
+            ),
             SpeciesImage(
                 resourceId = R.drawable.erle_1,
                 author = "Alice Kracht",
@@ -812,6 +826,13 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.eiche_sq,
         images = listOf(
             SpeciesImage(
+                resourceId = R.drawable.eiche_herbst,
+                author = "Dimìtar Nàydenov",
+                url = "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD_%D0%B4%D1%8A%D0%B1_(Quercus_robur_s.l.)_%E2%80%93_%D0%BB%D0%B8%D1%81%D1%82%D0%B0_3.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Utar_Sigmal".toUri()
+            ),
+            SpeciesImage(
                 resourceId = R.drawable.eiche_1,
                 author = "Dimìtar Nàydenov",
                 url = "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD_%D0%B4%D1%8A%D0%B1_-_%D1%84%D0%B8%D0%B4%D0%B0%D0%BD%D0%BA%D0%B0.jpg".toUri(),
@@ -983,6 +1004,13 @@ val speciesList = listOf(
         ),
         imageResourceIdSq = R.drawable.weide_sq,
         images = listOf(
+            SpeciesImage(
+                resourceId = R.drawable.weide_herbst,
+                author = "Famartin",
+                url = "https://commons.wikimedia.org/wiki/File:2025-11-20_11_40_35_Weeping_Willow_changing_color_in_autumn_along_Willis_Drive_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Famartin".toUri()
+            ),
             SpeciesImage(
                 resourceId = R.drawable.weide_pan,
                 author = "Liné1",
@@ -1240,6 +1268,13 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.kastanie_sq,
         images = listOf(
             SpeciesImage(
+                resourceId = R.drawable.kastanie_3,
+                author = "Solipsist",
+                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_(jha).jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://en.wikipedia.org/wiki/User:Solipsist".toUri()
+            ),
+            SpeciesImage(
                 resourceId = R.drawable.kastanie_pan,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Aesculus_hippocastanum_(14).JPG".toUri(),
@@ -1252,13 +1287,6 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Kasztan_oo003.JPG".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://pl.wikipedia.org/wiki/User:Ala_z".toUri()
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.kastanie_3,
-                author = "Solipsist",
-                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_(jha).jpg".toUri(),
-                license = "CC BY-SA 2.5",
-                authorUrl = "https://en.wikipedia.org/wiki/User:Solipsist".toUri()
             )
         ),
         season = Season.AUTUMN,
@@ -1283,6 +1311,13 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.walnuss_sq,
         images = listOf(
             SpeciesImage(
+                resourceId = R.drawable.walnuss_2,
+                author = "Böhringer Friedrich",
+                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_1.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri()
+            ),
+            SpeciesImage(
                 resourceId = R.drawable.walnuss_3,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Juglans_regia_(10).JPG".toUri(),
@@ -1295,13 +1330,6 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_male_inflorescences.jpg".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Kruczy89".toUri()
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.walnuss_2,
-                author = "Böhringer Friedrich",
-                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_1.jpg".toUri(),
-                license = "CC BY-SA 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri()
             )
         ),
         season = Season.AUTUMN,
