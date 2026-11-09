@@ -271,7 +271,7 @@ val speciesList = listOf(
         ),
         season = Season.SPRING,
         audioAsset = AudioAsset(
-            "asset:///bird_b4bd36b1_b589a5ca2f.mp3".toUri(),
+            "asset:///schwalbe.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
             "Dr. Karl Frommolt",
@@ -386,7 +386,7 @@ val speciesList = listOf(
         isDifficult = true,
         audioAsset =
             AudioAsset(
-                "asset:///bird_33905da8_c19adc870e.mp3".toUri(),
+                "asset:///star.mp3".toUri(),
                 "Schwarm-Laute",
                 "CC BY-SA 3.0",
                 "Günter Tembrock",
@@ -431,7 +431,7 @@ val speciesList = listOf(
         season = Season.SPRING,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///bird_7c55cfb3_ff29b483fc.mp3".toUri(),
+            "asset:///bachstelze.mp3".toUri(),
             "Gesang und Flugrufe",
             "CC BY-SA 3.0",
             "Tembrock und Frommolt",
@@ -482,7 +482,7 @@ val speciesList = listOf(
         ),
         season = Season.WINTER,
         audioAsset = AudioAsset(
-            "asset:///amsel.mp3".toUri(),
+            "asset:///specht.mp3".toUri(),
             "Rufe und Trommeln",
             "CC BY-SA 3.0",
             "Gnensch/Conrads",
@@ -538,8 +538,8 @@ val speciesList = listOf(
         ),
         season = Season.WINTER,
         audioAsset = AudioAsset(
-            "asset:///bird_256abe19_f10bfb2ead.mp3".toUri(),
-            "Gesang",
+            "asset:///ente.mp3".toUri(),
+            "Schnattern",
             "CC BY-SA 3.0",
             "Günter Tembrock",
             "https://suche.tierstimmenarchiv.de".toUri(),
@@ -583,7 +583,7 @@ val speciesList = listOf(
         ),
         season = Season.WINTER,
         audioAsset = AudioAsset(
-            "asset:///bird_a3b9de46_201af0c596.mp3".toUri(),
+            "asset:///kraehe.mp3".toUri(),
             "Rufe",
             "CC BY-SA 3.0",
             "Dr. Karl Frommolt",
@@ -958,7 +958,7 @@ val speciesList = listOf(
         ),
         season = Season.AUTUMN,
         audioAsset = AudioAsset(
-            "asset:///graugans.mp3".toUri(),
+            "asset:///gans.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
             "Frommolt",
@@ -1341,7 +1341,7 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///0594_Hummel_Fluggeraeusche.mp3".toUri(),
+            "asset:///hummel.mp3".toUri(),
             "Flug-Geräusche",
             "CC BY-SA 3.0",
             "Günter Tembrock",
@@ -1616,7 +1616,7 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///bird_e6dc8d1f_631fc92e15.mp3".toUri(),
+            "asset:///meise.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
             "Frommolt",
