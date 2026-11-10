@@ -45,85 +45,85 @@ fun NaturblickTheme(
         else -> lightScheme
     }
 
-    val Lato = Font(R.font.lato_regular, FontWeight.Normal)
-    val LatoBlack = Font(R.font.lato_black, weight = FontWeight.Black)
-    val LatoItalic = Font(R.font.lato_italic, style = FontStyle.Italic)
-    val FamilyLato = FontFamily(Lato, LatoBlack, LatoItalic)
+    val FiraGO = Font(R.font.firago_regular, FontWeight.Normal)
+    val FiraGOBold = Font(R.font.firago_bold, weight = FontWeight.Bold)
+    val FiraGOItalic = Font(R.font.firago_italic, style = FontStyle.Italic)
+    val FamilyFiraGO = FontFamily(FiraGO, FiraGOBold, FiraGOItalic)
 
     val AppTypography = Typography().run {
         copy(
             displayLarge = displayLarge.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             displayMedium = displayMedium.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             displaySmall = displaySmall.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             headlineLarge = headlineLarge.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             headlineMedium = headlineMedium.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             headlineSmall = headlineSmall.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             titleLarge = titleLarge.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             titleMedium = titleMedium.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             titleSmall = titleSmall.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             bodyLarge = bodyLarge.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Paragraph
             ),
             bodyMedium = bodyMedium.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Paragraph
             ),
             bodySmall = bodySmall.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Paragraph
             ),
             labelLarge = labelLarge.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             labelMedium = labelMedium.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             ),
             labelSmall = labelSmall.bigger().copy(
-                fontFamily = FamilyLato,
+                fontFamily = FamilyFiraGO,
                 hyphens = Hyphens.Auto,
                 lineBreak = LineBreak.Heading
             )

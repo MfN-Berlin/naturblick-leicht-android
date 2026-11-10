@@ -127,7 +127,7 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 EasyText(
                     buildAnnotatedString {
                         appendLine(cooperationIntro)
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
                             append("$cooperationOffice ")
                         }
                         appendInlineContent(lebenshilfeLink, "[link]")
@@ -143,7 +143,7 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                         appendInlineContent(naturblickAppLink, "[link]")
                         appendLine(appDownloadEnd)
                         append("$appNotEasyLanguageStart ")
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
                             append(appNotEasyLanguageNot)
                         }
                         append(" $appNotEasyLanguageEnd")

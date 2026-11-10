@@ -20,7 +20,7 @@ fun String.capitalized(): String =
 fun AnnotatedString.Builder.appendLineWithBold(prefix: String, bold: String, postfix: String) {
     append(prefix)
     withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
+        style = SpanStyle(fontWeight = FontWeight.Bold)
     ) {
         append(" $bold ")
     }

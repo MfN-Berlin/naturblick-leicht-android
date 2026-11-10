@@ -37,7 +37,7 @@ private val accessibilityText = buildAnnotatedString {
     )
 
     withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
+        style = SpanStyle(fontWeight = FontWeight.Bold)
     ) {
         appendLine("Feedback und Kontakt\n")
     }
@@ -56,7 +56,7 @@ private val accessibilityText = buildAnnotatedString {
         appendLine("naturblick@mfn.berlin\n")
     }
 
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
         appendLine("Schlichtung\n")
     }
     appendLine(
@@ -74,7 +74,7 @@ private val accessibilityText = buildAnnotatedString {
                 "Sie versucht, gemeinsam mit allen Beteiligten eine gute Lösung zu finden.\n"
     )
 
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
         appendLine("So erreichst du die Schlichtungsstelle\n")
     }
     append(
@@ -98,7 +98,7 @@ private val accessibilityText = buildAnnotatedString {
     appendLine()
 
 
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
         appendLine("Du möchtest Hilfe von der Schlichtungsstelle\n")
     }
     appendLine(
@@ -110,7 +110,7 @@ private val accessibilityText = buildAnnotatedString {
                 "• Du gehst persönlich zur Schlichtungsstelle.\n\n" +
                 "Die Schlichtungsstelle erklärt dir, wie das geht.\n\n"
     )
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
         appendLine("Datum der Erklärung\n")
     }
     appendLine("Die Erklärung wurde am 21.08.2026 erstellt.")
