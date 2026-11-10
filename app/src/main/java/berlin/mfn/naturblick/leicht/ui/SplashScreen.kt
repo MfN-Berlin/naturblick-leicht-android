@@ -64,7 +64,7 @@ val headline = "Schön, dass du da bist."
 
 val t1 = buildAnnotatedString {
     withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
+        style = SpanStyle(fontWeight = FontWeight.Bold)
     ) {
         append("Entdecke ")
     }
@@ -75,7 +75,7 @@ val t2 = buildAnnotatedString {
     appendLine("Wenn du ein Tier oder eine Pflanze entdeckt hast,")
     append("wird deine Entdeckung im ")
     withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Black)
+        style = SpanStyle(fontWeight = FontWeight.Bold)
     ) {
         append("Natur-Buch ")
     }

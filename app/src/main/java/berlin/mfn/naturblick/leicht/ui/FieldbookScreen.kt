@@ -70,14 +70,14 @@ val emptyFieldbookBody = listOf(
     text("Mach dich auf den Weg."),
     bas {
         append("Fülle dein")
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
             append(" Natur-Buch ")
         }
         append("mit Tieren und Pflanzen.")
     },
     bas {
         append("Jede")
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
             append(" Entdeckung ")
         }
         append("zählt.")
@@ -98,7 +98,7 @@ fun observation(species: SpeciesEntry, count: Int, isTts: Boolean = false): Anno
                 "Deine $count. Entdeckung:"
             }
         )
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Black)) {
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
             append(species.name)
         }
     }

@@ -62,7 +62,7 @@ fun summerText(season: Season): AnnotatedString {
     return buildAnnotatedString {
         append("Hier sind Tiere und Pflanzen, die du im")
         withStyle(
-            style = SpanStyle(fontWeight = FontWeight.Black)
+            style = SpanStyle(fontWeight = FontWeight.Bold)
         ) {
             append(" ${season.gername} ")
         }
@@ -119,7 +119,6 @@ fun SpeciesCard(
         }
         Text(
             species.name,
-            color = if (isObserved) signalDarkFun else white,
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics {
                 contentDescription =
