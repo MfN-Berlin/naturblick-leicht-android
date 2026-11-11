@@ -1336,7 +1336,7 @@ val speciesList = listOf(
             "Suche in Parks und auf Spiel-Plätzen.",
             "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
         ),
-        imageResourceIdSq = R.drawable.kastanie_sq,
+        imageResourceIdSq = R.drawable.kastanie_pan,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.kastanie_pan,
@@ -1368,7 +1368,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_20.jpg".toUri(),
                 license = "CC BY-SA 2.5",
                 authorUrl = null,
-                caption = "Baum"
+                caption = "Baum",
+                alignment = BiasAlignment(0.0f, -0.1f)
             )
         ),
         season = Season.AUTUMN,
@@ -1390,7 +1391,7 @@ val speciesList = listOf(
             "Suche in Gärten und Parks.",
             "Walnussbäume findet man nur an wenigen Orten."
         ),
-        imageResourceIdSq = R.drawable.walnuss_sq,
+        imageResourceIdSq = R.drawable.walnuss_3,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.walnuss_3,
