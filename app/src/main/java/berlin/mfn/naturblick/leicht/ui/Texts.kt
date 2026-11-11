@@ -11,10 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.withStyle
 import berlin.mfn.naturblick.leicht.ui.theme.buttonLineHeight
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.lineHeight
@@ -22,6 +24,12 @@ import berlin.mfn.naturblick.leicht.ui.theme.lineHeight
 
 fun bas(builder: AnnotatedString.Builder.() -> Unit): AnnotatedString =
     buildAnnotatedString(builder)
+
+fun AnnotatedString.Builder.boldAppend(text: String) {
+    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+        append(text)
+    }
+}
 
 // Kurzform für Text ohne Formatierung
 fun text(text: String): AnnotatedString = AnnotatedString(text)

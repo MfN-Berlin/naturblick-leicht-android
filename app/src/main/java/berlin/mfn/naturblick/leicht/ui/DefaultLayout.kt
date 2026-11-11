@@ -43,6 +43,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -289,13 +290,13 @@ fun ImageGallery(
     val caption = images[pagerState.currentPage].caption
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(LocalLayoutConfig.current.halfPadding)
+        verticalArrangement = Arrangement.spacedBy(LocalLayoutConfig.current.halfPadding / 2)
     ) {
         LeftImage(images, pagerState) {
             fullscreen = true
         }
         if (caption != null) {
-            Text(caption, style = MaterialTheme.typography.bodyMedium)
+            Text(caption, style = MaterialTheme.typography.bodyMediumEmphasized)
         }
     }
 }
