@@ -13,6 +13,7 @@ import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
 import berlin.mfn.naturblick.leicht.ui.bas
+import berlin.mfn.naturblick.leicht.ui.boldAppend
 import berlin.mfn.naturblick.leicht.ui.text
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 
@@ -86,7 +87,7 @@ val speciesList = listOf(
     SpeciesEntry(
         23, "Ameise", Gender.FEMININE,
         listOf(
-            text("Es gibt verschiedene Ameisen."),
+            text("Es gibt verschiedene Ameisen-Arten."),
             text("Ameisen haben 6 Beine."),
             text("Sie sind Insekten."),
             text("Ihr Körper besteht aus 3 Teilen."),
@@ -123,10 +124,12 @@ val speciesList = listOf(
         season = Season.SPRING
     ),
     SpeciesEntry(
-        24, "Regenwurm", Gender.MASCULINE,
+        24, "Regenwürmer", Gender.MASCULINE,
         listOf(
-            text("Es gibt verschiedene Regenwürmer."),
-            text("Regenwürmer haben keine Beine."),
+            text("Es gibt verschiedene Regenwürmer-Arten."),
+            bas {
+                appendLineWithBold("Regenwürmer haben", "keine", "Beine")
+            },
             text("Ihr Körper besteht aus vielen kleinen Ringen."),
             text("Sie leben im Boden."),
             text("Sie fressen abgestorbene Pflanzen."),
@@ -211,7 +214,7 @@ val speciesList = listOf(
             text("Manche Asseln können sich bei Gefahr zu einer Kugel zusammenrollen."),
             text("Asseln mögen feuchte und dunkle Orte."),
             text("Sie fressen abgestorbene Pflanzen."),
-            text("So helfen sie alte Blätter zu zersetzen."),
+            text("So helfen sie dabei, alte Blätter zu zersetzen."),
             text("Asseln gehören zu den Krebs-Tieren.")
         ),
         listOf(
@@ -225,7 +228,8 @@ val speciesList = listOf(
                 author = "Arnim Littek",
                 url = "https://commons.wikimedia.org/wiki/File:Porcellio_scaber_102014894.jpg".toUri(),
                 license = "CC BY 4.0",
-                authorUrl = "https://www.inaturalist.org/users/59241".toUri()
+                authorUrl = "https://www.inaturalist.org/users/59241".toUri(),
+                caption = "Kellerassel"
             )
         ),
         season = Season.SPRING
@@ -236,18 +240,17 @@ val speciesList = listOf(
             text("Schwalben sind kleine Vögel."),
             text("Sie haben lange, schmale Flügel."),
             text("Damit können sie schnell fliegen."),
-            text("Es gibt verschiedene Schwalben."),
+            text("Es gibt verschiedene Schwalben-Arten."),
             text("Viele Schwalben haben einen gegabelten Schwanz."),
             text("Schwalben fangen kleine Insekten in der Luft."),
             text("Oft fliegen sie dicht über Wiesen oder Wasser."),
             text("Viele Schwalben sind im Winter in Afrika."),
             text("Im Frühling kommen sie nach Deutschland zurück."),
             text("Dann bauen sie ihre Nester."),
-            text("Manche Schwalben bauen ihre Nester aus kleinen Lehm-Klumpen."),
+            text("Manche Schwalben bauen ihre Nester aus Lehm."),
             text("Die Nester hängen oft an Gebäuden.")
         ),
         listOf(
-            "Suche ab April.",
             "Schwalben fliegen oft schnell hin und her.",
             "Manchmal fliegen sie dicht über dem Boden.",
             "An Gebäuden kannst du ihre Nester sehen."
@@ -259,14 +262,16 @@ val speciesList = listOf(
                 author = "Andreas Trepte",
                 url = "https://commons.wikimedia.org/wiki/File:Mehlschwalbe_Delichon_urbicum.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "http://photo-natur.de".toUri()
+                authorUrl = "http://photo-natur.de".toUri(),
+                caption = "Mehlschwalbe"
             ),
             SpeciesImage(
                 resourceId = R.drawable.schwalbe_2,
                 author = "Andreas Trepte",
                 url = "https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "http://photo-natur.de".toUri()
+                authorUrl = "http://photo-natur.de".toUri(),
+                caption = "Rauchschwalbe"
             )
         ),
         season = Season.SPRING,
@@ -292,7 +297,7 @@ val speciesList = listOf(
             text("Das nennt man Blatt-Rosette."),
             text("An sonnigen Tagen öffnen sich die Blüten."),
             text("Bei Dunkelheit und Regen schließen sie sich häufig."),
-            text("Gänseblümchen bieten kleinen Insekten Nahrung.")
+            text("Gänseblümchen bieten Insekten Nahrung.")
         ),
         listOf(
             "Suche auf Wiesen, im Rasen und in Parks.",
@@ -305,7 +310,8 @@ val speciesList = listOf(
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Bellis_perennis_(8).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Gänseblümchen mit weißer Blüte"
             )
         ),
         season = Season.SPRING,
@@ -325,12 +331,12 @@ val speciesList = listOf(
             text("Die Blätter sind breit."),
             text("Die Form erinnert an einen Pferde-Huf."),
             text("Daher kommt der Name Huflattich."),
-            text("Frühe Insekten finden an den Blüten Nahrung.")
+            text("Insekten finden an den Blüten Nahrung.")
         ),
         listOf(
             "Huflattich blüht oft schon im März.",
             "Manchmal blüht er sogar früher.",
-            "Suche an Wegrändern und auf Erd-Flächen.",
+            "Suche an Weg-Rändern und auf Erd-Flächen.",
             "Auch an Böschungen kannst du Huflattich entdecken."
         ),
         imageResourceIdSq = R.drawable.huflattich_sq,
@@ -340,7 +346,8 @@ val speciesList = listOf(
                 author = "Nordschitz",
                 url = "https://commons.wikimedia.org/wiki/File:Tussilago_farfara,_group_of_flowering_plants.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Mehrere Huflattich-Pflanzen mit Blüten"
             )
         ),
         season = Season.SPRING,
@@ -351,7 +358,7 @@ val speciesList = listOf(
         listOf(
             text("Der Star ist ein Vogel."),
             text("Seine Federn sehen oft schwarz aus."),
-            text("Im Sonnenlicht glänzen die Federn grün und lila."),
+            text("Im Sonnen-Licht glänzen die Federn grün und lila."),
             text("Besonders im Winter hat er viele helle Punkte auf den Federn."),
             text("Im Frühling werden diese Punkte oft weniger auffällig."),
             text("Der Star hat einen langen, spitzen Schnabel."),
@@ -372,14 +379,16 @@ val speciesList = listOf(
                 author = "Ian Stannard",
                 url = "https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_-Southsea,_Portsmouth,_England-8.jpg".toUri(),
                 license = "CC BY-SA 2.0",
-                authorUrl = "https://www.flickr.com/photos/44036847@N05".toUri()
+                authorUrl = "https://www.flickr.com/photos/44036847@N05".toUri(),
+                caption = "Erwachsener Star"
             ),
             SpeciesImage(
                 resourceId = R.drawable.star_2,
                 author = "Garry Knight",
                 url = "https://commons.wikimedia.org/wiki/File:Sturnus_vulgaris_-Kensington_Gardens,_London,_England_-juvenile-8.jpg".toUri(),
                 license = "CC BY-SA 2.0",
-                authorUrl = "https://www.flickr.com/people/8176740@N05".toUri()
+                authorUrl = "https://www.flickr.com/people/8176740@N05".toUri(),
+                caption = "Junger Star"
             )
         ),
         season = Season.SPRING,
@@ -418,14 +427,16 @@ val speciesList = listOf(
                 author = "Andreas Trepte",
                 url = "https://commons.wikimedia.org/wiki/File:Bachstelze_Motacilla_alba.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "http://foto.andreas-trepte.de".toUri()
+                authorUrl = "http://foto.andreas-trepte.de".toUri(),
+                caption = "Bachstelze Männchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.bachstelze_2,
                 author = "Andreas Nilsson",
                 url = "https://commons.wikimedia.org/wiki/File:IMG_2687_filtered.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Bachstelze Weibchen"
             )
         ),
         season = Season.SPRING,
@@ -443,7 +454,7 @@ val speciesList = listOf(
         31, "Specht", Gender.MASCULINE,
         listOf(
             text("Spechte sind Vögel."),
-            text("Es gibt verschiedene Spechte."),
+            text("Es gibt verschiedene Specht-Arten."),
             text("Sie haben einen kräftigen Schnabel."),
             text("Damit können sie gegen Holz klopfen."),
             text("Spechte haben starke Füße mit scharfen Krallen."),
@@ -477,14 +488,16 @@ val speciesList = listOf(
                 author = "Andreas Eichler",
                 url = "https://commons.wikimedia.org/wiki/File:2015.05.08.-03-Kaefertaler_Wald-Mannheim--Buntspecht-Weibchen.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri(),
+                caption = "Buntspecht Weibchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.specht_2,
                 author = "OhWeh",
                 url = "https://commons.wikimedia.org/wiki/File:Gr%C3%BCnspecht_Picus_viridis_Weibchen-006.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:OhWeh".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:OhWeh".toUri(),
+                caption = "Grünspecht Weibchen"
             )
         ),
         season = Season.WINTER,
@@ -501,7 +514,7 @@ val speciesList = listOf(
         32, "Ente", Gender.FEMININE,
         listOf(
             text("Enten sind Vögel."),
-            text("Es gibt verschiedene Enten."),
+            text("Es gibt verschiedene Enten-Arten."),
             text("Sie haben einen breiten, flachen Schnabel."),
             text("Zwischen ihren Zehen haben sie Haut."),
             text("Damit können sie gut schwimmen."),
@@ -511,9 +524,17 @@ val speciesList = listOf(
             text("Manche Enten schlafen auf dem Wasser."),
             text("Manche Enten tauchen ganz unter Wasser."),
             text("Andere strecken nur den Kopf ins Wasser."),
-            text("Dabei ragt ihr Hinterteil aus dem Wasser."),
-            text("Füttere Enten nicht mit Brot."),
-            text("Das ist nicht gut für sie und das Gewässer.")
+            text("Dabei ragt ihr Hinter-Teil aus dem Wasser."),
+            bas {
+                append("Füttere Enten ")
+                boldAppend("nicht")
+                append(" mit Brot.")
+            },
+            bas {
+                append("Das ist ")
+                boldAppend("nicht")
+                append(" gut für sie und das Gewässer.")
+            }
         ),
         listOf(
             "Suche an Seen, Flüssen und Teichen.",
@@ -526,21 +547,24 @@ val speciesList = listOf(
                 author = "ViseMoD",
                 url = "https://commons.wikimedia.org/wiki/File:Male_mallard_standing.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:ViseMoD".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:ViseMoD".toUri(),
+                caption = "Stockente Männchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.ente_2,
                 author = "Andreas Trepte",
                 url = "https://commons.wikimedia.org/wiki/File:Eurasian_teal.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "http://photo-natur.de".toUri()
+                authorUrl = "http://photo-natur.de".toUri(),
+                caption = "Krickente Männchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.ente_3,
                 author = "Dr. Raju Kasambe",
                 url = "https://commons.wikimedia.org/wiki/File:Tufted_Duck_Aythya_fuligula_Male_by_Dr._Raju_Kasambe_DSCN9795_(17).jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Dr._Raju_Kasambe".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Dr._Raju_Kasambe".toUri(),
+                caption = "Reiherente Männchen"
             )
         ),
         season = Season.WINTER,
@@ -557,11 +581,10 @@ val speciesList = listOf(
         33, "Krähe", Gender.FEMININE,
         listOf(
             text("Krähen sind Vögel."),
-            text("Es gibt verschiedene Krähen."),
+            text("Es gibt verschiedene Krähen-Arten."),
             text("Sie haben einen kräftigen Schnabel."),
             text("Manche Krähen sind ganz schwarz."),
             text("Andere Krähen haben einen grauen Körper."),
-            text("Sie sind eng miteinander verwandt."),
             text("Krähen sind sehr kluge Tiere."),
             text("Sie können sich Gesichter merken."),
             text("Sie fressen Insekten, Samen, Früchte und kleine Tiere."),
@@ -578,14 +601,16 @@ val speciesList = listOf(
                 author = "Francisco M. Marzoa",
                 url = "https://commons.wikimedia.org/wiki/File:CrowHelsinki.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Nebelkrähe"
             ),
             SpeciesImage(
                 resourceId = R.drawable.kraehe_2,
                 author = "Loz",
                 url = "https://commons.wikimedia.org/wiki/File:Kr%C3%A4he_65(loz).JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri(),
+                caption = "Rabenkrähe"
             )
         ),
         season = Season.WINTER,
@@ -602,7 +627,7 @@ val speciesList = listOf(
         38, "Erle", Gender.FEMININE,
         listOf(
             text("Erlen sind Bäume."),
-            text("Es gibt verschiedene Erlen."),
+            text("Es gibt verschiedene Erlen-Arten."),
             text("Sie wachsen oft an Flüssen, Bächen und Seen."),
             text("Viele Erlen haben eine dunkle Rinde."),
             text("Ihre Blätter fallen im Herbst ab."),
@@ -622,42 +647,49 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.erle_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.erle_winter,
-                author = "Böhringer Friedrich",
-                url = "https://commons.wikimedia.org/wiki/File:Fruchtstand_der_Schwarzerle,_Alnus_glutinosa_4.JPG".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri()
-            ),
-            SpeciesImage(
                 resourceId = R.drawable.erle_1,
                 author = "Alice Kracht",
                 url = "http://species-id.net/openmedia/File:Alnus_glutinosa_%289%29.JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
-            )
-        ),
+                authorUrl = null,
+                caption = "Schwarz-Erle Blätter und Zapfen"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.erle_2,
+                author = "Nikanos",
+                url = "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_003.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = null,
+                caption = "Schwarz-Erle Rinde"
+            ),
+
+            ),
         season = Season.WINTER
     ),
     SpeciesEntry(
         34, "Mistel", Gender.FEMININE,
         listOf(
-            text("Die Mistel ist eine Pflanze."),
-            text("Sie wächst auf den Ästen anderer Bäume."),
+            text("Misteln sind Pflanzen."),
+            text("Sie wachsen auf den Ästen anderer Bäume."),
             text("Ihre Zweige sind grün und verzweigen sich oft wie ein Y."),
             text("Die Blätter sind länglich und fest."),
             text("Auch im Winter bleiben sie grün."),
-            text("Die Mistel hat weiße, runde Beeren."),
-            text("Die Beeren sind für Menschen giftig."),
-            text("Die Mistel holt Wasser und Nähr-Stoffe aus dem Baum."),
-            text("Sie kann aber auch selbst Nahrung mit Sonnen-Licht herstellen."),
+            text("Misteln haben weiße, runde Beeren."),
+            bas {
+                append("Die Beeren sind für Menschen ")
+                boldAppend("giftig")
+            },
             text("Viele Vögel fressen die Beeren."),
-            text("So helfen sie dabei, die Samen zu verbreiten.")
+            text("So helfen sie dabei, die Samen zu verbreiten."),
+            text("Misteln holen Wasser und Nähr-Stoffe aus dem Baum."),
+            text("Misteln brauchen Licht von der Sonne."),
+            text("Mit dem Licht machen Misteln ihre Nahrung selbst.")
         ),
         listOf(
             "Suche in Parks, an Straßen und an Wald-Rändern.",
             "Schau in die Kronen von Bäumen ohne Blätter.",
             "Misteln wachsen oft weit oben.",
-            "Sie sieht oft aus wie eine grüne Kugel."
+            "Sie sehen aus wie grüne Kugeln."
         ),
         imageResourceIdSq = R.drawable.mistel_sq,
         images = listOf(
@@ -666,14 +698,16 @@ val speciesList = listOf(
                 author = "H. Zell",
                 url = "https://commons.wikimedia.org/wiki/File:Viscum_album_004.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Weißbeerige Mistel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.mistel_2,
                 author = "Andrew Dunn",
                 url = "https://commons.wikimedia.org/wiki/File:Mistletoe_in_White_Poplar_1.jpg".toUri(),
                 license = "CC BY-SA 2.0",
-                authorUrl = "http://www.andrewdunnphoto.com/".toUri()
+                authorUrl = "http://www.andrewdunnphoto.com/".toUri(),
+                caption = "Weißbeerige Mistel"
             )
         ),
         season = Season.WINTER
@@ -705,14 +739,16 @@ val speciesList = listOf(
                 author = "Wald1siedel",
                 url = "https://commons.wikimedia.org/wiki/File:Turdus_merula,_Common_Blackbird,_Amsel.JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Wald1siedel".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Wald1siedel".toUri(),
+                caption = "Amsel Männchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.amsel_pan,
                 author = "Romate",
                 url = "https://commons.wikimedia.org/wiki/File:Amsel_weiblich_g.JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Romate".toUri(),
+                caption = "Amsel Weibchen"
             )
         ),
         season = Season.WINTER,
@@ -733,7 +769,9 @@ val speciesList = listOf(
             text("Sie kann über 30 Meter hoch werden."),
             text("Ihre Rinde ist glatt und grau."),
             text("Daran kann man sie oft gut erkennen."),
-            text("Im Winter hat die Rotbuche meistens keine Blätter mehr."),
+            bas {
+                appendLineWithBold("Im Winter hat die Rotbuche meistens", "keine", "Blätter mehr.")
+            },
             text("Junge Rotbuchen behalten manchmal ihre braunen Blätter bis zum Frühling."),
             text("Die Knospen sind lang, schmal und spitz."),
             text("Sie sind an den Zweigen."),
@@ -741,7 +779,7 @@ val speciesList = listOf(
             text("Die Früchte der Rotbuche heißen Bucheckern."),
             text("Viele Tiere fressen Bucheckern."),
             text("Dazu gehören Mäuse, Eichhörnchen und Vögel."),
-            text("Rotbuchen können mehrere hundert Jahre alt werden.")
+            text("Rotbuchen können mehrere 100 Jahre alt werden.")
         ),
         listOf(
             "Suche in Wäldern und großen Parks."
@@ -760,7 +798,8 @@ val speciesList = listOf(
                 author = "Dominicus Johannes Bergsma",
                 url = "https://commons.wikimedia.org/wiki/File:Opengebarsten_lege_vrucht_(nap)_van_beuk_(Fagus_sylvatica)_18-12-2020_(d.j.b.)_01.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Famberhorst".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Famberhorst".toUri(),
+                caption = "Aufgebrochene, leere Frucht"
             )
         ),
         season = Season.WINTER,
@@ -772,7 +811,7 @@ val speciesList = listOf(
             text("Die Waldkiefer ist ein Nadel-Baum."),
             text("Sie bleibt das ganze Jahr grün."),
             text("Ihre Nadeln sind lang und schmal."),
-            text("Immer zwei Nadeln wachsen zusammen."),
+            text("Immer 2 Nadeln wachsen zusammen."),
             text("Die Nadeln sind oft leicht gedreht."),
             text("Die Waldkiefer hat eine besondere Rinde."),
             text("Unten am Stamm ist sie meist grau und rissig."),
@@ -783,7 +822,7 @@ val speciesList = listOf(
             text("Dann können die Samen herausfallen."),
             text("Die Samen haben kleine Flügel."),
             text("So kann der Wind sie verbreiten."),
-            text("Waldkiefern können mehrere hundert Jahre alt werden.")
+            text("Waldkiefern können mehrere 100 Jahre alt werden.")
         ),
         listOf(
             "Suche in Wäldern, Parks und auf sandigen Böden."
@@ -795,14 +834,16 @@ val speciesList = listOf(
                 author = "Ramin Nakisa",
                 url = "https://commons.wikimedia.org/wiki/File:PinusSylvestris.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://en.wikipedia.org/wiki/User:Ramin_Nakisa".toUri()
+                authorUrl = "https://en.wikipedia.org/wiki/User:Ramin_Nakisa".toUri(),
+                caption = "Waldkiefer"
             ),
             SpeciesImage(
                 resourceId = R.drawable.waldkiefer_2,
                 author = "Hans Kadereit",
                 url = "https://commons.wikimedia.org/wiki/File:Kieferbl%C3%BCte.JPG".toUri(),
                 license = "GFDL 1.3",
-                authorUrl = "https://de.wikipedia.org/wiki/Benutzer:Hans_Kadereit".toUri()
+                authorUrl = "https://de.wikipedia.org/wiki/Benutzer:Hans_Kadereit".toUri(),
+                caption = "Blüte"
             )
         ),
         season = Season.WINTER,
@@ -818,7 +859,7 @@ val speciesList = listOf(
             text("Viele Tiere suchen Eicheln als Nahrung."),
             text("Alte Eichen bieten vielen Tieren einen Lebens-Raum."),
             text("Manche Eichen werden über 500 Jahre alt."),
-            text("Es gibt verschiedene Eichen.")
+            text("Es gibt verschiedene Eichen-Arten.")
         ),
         listOf(
             "Suche in Parks und an Waldrändern."
@@ -826,46 +867,41 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.eiche_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.eiche_herbst,
-                author = "Dimìtar Nàydenov",
-                url = "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD_%D0%B4%D1%8A%D0%B1_(Quercus_robur_s.l.)_%E2%80%93_%D0%BB%D0%B8%D1%81%D1%82%D0%B0_3.jpg".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Utar_Sigmal".toUri()
-            ),
-            SpeciesImage(
                 resourceId = R.drawable.eiche_1,
                 author = "Dimìtar Nàydenov",
                 url = "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%B8%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD_%D0%B4%D1%8A%D0%B1_-_%D1%84%D0%B8%D0%B4%D0%B0%D0%BD%D0%BA%D0%B0.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Utar_Sigmal".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Utar_Sigmal".toUri(),
+                caption = "Stieleiche jung"
             ),
             SpeciesImage(
                 resourceId = R.drawable.eiche_pan,
                 author = "Nikanos",
                 url = "https://commons.wikimedia.org/wiki/File:Quercus_Robur_031.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Stieleiche mit Eicheln "
             )
         ),
         season = Season.AUTUMN
     ),
     SpeciesEntry(
-        10, "Wanze", Gender.FEMININE,
+        10, "Wanzen", Gender.FEMININE,
         listOf(
             text("Wanzen haben 6 Beine."),
-            text("Es gibt verschiedene Wanzen."),
+            text("Wanzen sind Insekten."),
+            text("Es gibt verschiedene Wanzen-Arten."),
             text("Viele haben einen breiten, flachen Körper."),
             text("Es gibt Wanzen in vielen Farben."),
             text("Manche sind grün."),
             text("Andere braun oder rot-schwarz."),
-            text("Wanzen sind Insekten."),
-            text("Viele Wanzen saugen Pflanzensaft."),
+            text("Viele Wanzen saugen Pflanzen-Saft."),
             text("Manche Wanzen können einen starken Geruch abgeben."),
             text("So schützen sie sich vor Feinden.")
         ),
         listOf(
             "Viele Wanzen suchen im Herbst einen Platz für den Winter.",
-            "Sie verstecken sich zum Beispiel unter Laub, in Ritzen oder unter Baumrinde.",
+            "Sie verstecken sich zum Beispiel unter Laub, in Ritzen oder unter Baum-Rinde.",
             "Schau vorsichtig unter Blätter.",
             "Lass Verstecke danach wieder so liegen, wie du sie gefunden hast.",
             "Die roten Feuerwanzen findet man manchmal in großen Gruppen."
@@ -873,25 +909,28 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.wanze_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.codophila_maculicollis_pentatomidae,
-                author = "Sarusscape",
-                url = "https://commons.wikimedia.org/wiki/File:Codophila_maculicollis_(Pentatomidae).jpg".toUri(),
-                license = "CC BY 4.0",
-                authorUrl = null
+                resourceId = R.drawable.wanze_1,
+                author = "André Karwath aka Aka",
+                url = "https://commons.wikimedia.org/wiki/File:Palomena_prasina_-_top_(aka).jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Aka".toUri(),
+                caption = "Grüne Stinkwanze",
+                alignment = BiasAlignment(0.0f, 0.4f)
             ),
             SpeciesImage(
-                resourceId = R.drawable.pentatomidae_halyomorpha_halys,
-                author = "Hectonichus",
-                url = "https://commons.wikimedia.org/wiki/File:Pentatomidae_-_Halyomorpha_halys-001.JPG".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Hectonichus".toUri()
+                resourceId = R.drawable.wanze_2,
+                author = "Jörg Hempel",
+                url = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_LC0130.jpg".toUri(),
+                license = "CC BY-SA 2.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
             ),
             SpeciesImage(
-                resourceId = R.drawable.pentatomidae_8676,
-                author = "Vengolis",
-                url = "https://commons.wikimedia.org/wiki/File:Pentatomidae_8676.jpg".toUri(),
+                resourceId = R.drawable.wanze_3,
+                author = "Slimguy",
+                url = "https://commons.wikimedia.org/wiki/File:2016_09_28_Oxycarenus_lavaterae.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Vengolis".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Slimguy".toUri(),
+                caption = "Lindenwanze"
             )
         ),
         season = Season.AUTUMN
@@ -900,10 +939,12 @@ val speciesList = listOf(
         11, "Nackt-Schnecke", Gender.FEMININE,
         listOf(
             text("Es gibt verschiedene Nackt-Schnecken."),
-            text("Nackt-Schnecken haben kein sichtbares Haus."),
+            bas {
+                appendLineWithBold("Nackt-Schnecken haben", "kein", "sichtbares Haus.")
+            },
             text("Ihr Körper ist weich und länglich."),
             text("Ihr Schleim hilft ihnen, über den Boden zu gleiten."),
-            text("Auf ihrem Kopf sind Fühler."),
+            text("Auf ihrem Kopf sind 4 Fühler."),
             text("Mit den oberen Fühlern können sie sehen und fühlen."),
             text("Nach Regen sind Nacktschnecken oft besonders aktiv.")
         ),
@@ -919,21 +960,24 @@ val speciesList = listOf(
                 author = "Syrio",
                 url = "https://commons.wikimedia.org/wiki/File:Arion_sp._Culloden_02.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Syrio".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Syrio".toUri(),
+                caption = "Rote Wegschnecke oder Schwarze Wegschnecke"
             ),
             SpeciesImage(
                 resourceId = R.drawable.nacktschnecke_2,
                 author = "Donald Hobern",
                 url = "https://commons.wikimedia.org/wiki/File:Arion_distinctus_(26732813176).jpg".toUri(),
                 license = "CC BY 2.0",
-                authorUrl = "https://www.flickr.com/people/25401497@N02".toUri()
+                authorUrl = "https://www.flickr.com/people/25401497@N02".toUri(),
+                caption = "Gemeine Wegschnecke"
             ),
             SpeciesImage(
                 resourceId = R.drawable.nacktschnecke_3,
                 author = "H. Krisp",
                 url = "https://commons.wikimedia.org/wiki/File:Genetzte_Ackerschnecke_Deroceras_reticulatum.jpg".toUri(),
                 license = "CC BY 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Holleday".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Holleday".toUri(),
+                caption = "Genetzte Ackerschnecke"
             )
         ),
         season = Season.AUTUMN
@@ -942,7 +986,7 @@ val speciesList = listOf(
         12, "Gans", Gender.FEMININE,
         listOf(
             text("Gänse sind große Vögel."),
-            text("Es gibt verschiedene Gänse."),
+            text("Es gibt verschiedene Gänse-Arten."),
             text("Sie haben einen langen Hals."),
             text("Sie haben Haut zwischen den Zehen."),
             text("Damit können sie gut schwimmen."),
@@ -962,11 +1006,12 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.gans_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.gans_pan,
-                author = "Acabashi",
-                url = "https://commons.wikimedia.org/wiki/File:%27Anser_anser%27_Greylag_goose_in_Lordship_Recreation_Ground_Haringey_London_England_1.jpg".toUri(),
+                resourceId = R.drawable.gans_1,
+                author = "H005",
+                url = "https://commons.wikimedia.org/wiki/File:Graugans_Anser_Anser.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Acabashi".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:H005".toUri(),
+                caption = "Graugans"
             ),
             SpeciesImage(
                 resourceId = R.drawable.gans_2,
@@ -988,16 +1033,19 @@ val speciesList = listOf(
         )
     ),
     SpeciesEntry(
-        13, "Weide", Gender.FEMININE,
+        13, "Weiden", Gender.FEMININE,
         listOf(
             text("Weiden sind Bäume oder Sträucher."),
-            text("Es gibt verschiedene Weiden."),
+            text("Es gibt verschiedene Weiden-Arten."),
             text("Viele Weiden wachsen an Flüssen, Bächen und Seen."),
             text("Ihre Zweige sind oft lang und biegsam."),
             text("Die Blätter sind meistens schmal und länglich."),
             text("Im Herbst werden die Blätter gelb und fallen ab."),
             text("Einige Schmetterlings-Raupen fressen die Blätter."),
-            text("Andere Tiere nutzen die Zweige als Versteck.")
+            text("Andere Tiere nutzen die Zweige als Versteck."),
+            text("Viele kleine Blüten hängen am Zweig dicht zusammen."),
+            text("Sie sehen aus wie kleine längliche Büschel."),
+            text("Diese Büschel heißen Kätzchen.")
         ),
         listOf(
             "Suche an Ufern, in Parks und auf feuchten Wiesen."
@@ -1005,34 +1053,37 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.weide_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.weide_herbst,
-                author = "Famartin",
-                url = "https://commons.wikimedia.org/wiki/File:2025-11-20_11_40_35_Weeping_Willow_changing_color_in_autumn_along_Willis_Drive_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Famartin".toUri()
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.weide_pan,
-                author = "Liné1",
-                url = "https://commons.wikimedia.org/wiki/File:Salix_alba_%27Tristis%27_02_by_Line1.jpg".toUri(),
+                resourceId = R.drawable.weide_1,
+                author = "Crusier",
+                url = "https://commons.wikimedia.org/wiki/File:Salix_alba_Marki_2.JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Lin%C3%A91".toUri(),
-                alignment = Alignment.TopCenter
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Crusier".toUri(),
+                caption = "Silberweide"
             ),
             SpeciesImage(
                 resourceId = R.drawable.weide_2,
+                author = "Willow",
+                url = "https://commons.wikimedia.org/wiki/File:Salix_caprea_036.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null,
+                caption = "Sal-Weide"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.weide_3,
+                author = "Alice Kracht",
+                url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(7).JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null,
+                caption = "Silberweide Kätzchen"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.weide_4,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(6).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
-                alignment = BiasAlignment(0.0f, -0.3f)
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.weide_1,
-                author = "Alice Kracht",
-                url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(7).JPG".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = null
+                alignment = BiasAlignment(0.0f, -0.3f),
+                caption = "Silberweide Blatt"
             )
         ),
         season = Season.AUTUMN
@@ -1047,7 +1098,9 @@ val speciesList = listOf(
             text("Im Herbst sucht der Igel einen sicheren Platz für den Winter."),
             text("Von Oktober bis März macht er meistens Winterschlaf."),
             text("Igel schlafen in Laub-Haufen."),
-            text("Ein Laub-Haufen ist aber kein Beweis dafür, dass dort ein Igel lebt."),
+            bas {
+                appendLineWithBold("Ein Laub-Haufen ist aber", "kein", "Beweis dafür, dass dort ein Igel lebt.")
+            },
             text("Lass Laub-Haufen liegen und störe sie nicht.")
         ),
         listOf(
@@ -1059,18 +1112,20 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.igel_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.igel_pan,
+                resourceId = R.drawable.igel_1,
                 author = "Jörg Hempel",
                 url = "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg".toUri(),
                 license = "CC BY-SA 2.0 DE",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri(),
+                caption = "Igel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.igel_2,
-                author = "James K. Lindsey",
-                url = "https://commons.wikimedia.org/wiki/File:Erinaceus.europaeus.-.lindsey.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "http://popgen.unimaas.nl/~jlindsey/commanster.html".toUri()
+                author = "James Lindsey",
+                url = "https://commons.wikimedia.org/wiki/File:Erinaceus.europaeus.tracks.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = null,
+                caption = "Fuß-Spuren"
             )
         ),
         season = Season.AUTUMN,
@@ -1113,14 +1168,24 @@ val speciesList = listOf(
                 author = "Martin Mecnarowski",
                 url = "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_(Martin_Mecnarowski).jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Trachemys~commonswiki/Martin_Mecnarowski".toUri(),
+                caption = "Rotfuchs"
             ),
             SpeciesImage(
                 resourceId = R.drawable.fuchs_2,
                 author = "Malene Thyssen",
                 url = "https://commons.wikimedia.org/wiki/File:R%C3%B8d_r%C3%A6v_(Vulpes_vulpes).jpg".toUri(),
                 license = "CC BY 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Malene".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Malene".toUri(),
+                caption = "Rotfuchs"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.fuchs_3,
+                author = "Erfil",
+                url = "https://commons.wikimedia.org/wiki/File:Caminozorro.JPG?uselang=de".toUri(),
+                license = "CC BY 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Erfil".toUri(),
+                caption = "Spuren im Schnee"
             )
         ),
         season = Season.AUTUMN,
@@ -1144,7 +1209,7 @@ val speciesList = listOf(
             text("Es versteckt einen Teil seiner Nahrung im Boden."),
             text("So hat es im Winter etwas zu fressen."),
             text("Manche versteckten Samen wachsen später zu neuen Pflanzen."),
-            text("Ihre Zähne wachsen das ganze Leben lang."),
+            text("Die Zähne von Eichhörnchen wachsen ihr ganzes Leben lang."),
             text("Deshalb müssen sie regelmäßig harte Nahrung nagen."),
             text("Ihr Nest heißt Kobel.")
         ),
@@ -1163,14 +1228,16 @@ val speciesList = listOf(
                 author = "Petra Taenzer",
                 url = "https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_(132716067).jpeg".toUri(),
                 license = "CC BY 3.0",
-                authorUrl = "https://500px.com/PetraTaenzer".toUri()
+                authorUrl = "https://500px.com/PetraTaenzer".toUri(),
+                caption = "Eichhörnchen mit Nuss"
             ),
             SpeciesImage(
                 resourceId = R.drawable.eichhoernchen_2,
                 author = "Darkone",
                 url = "https://commons.wikimedia.org/wiki/File:Red_squirrel_(Sciurus_vulgaris).jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Darkone".toUri(),
+                caption = "Eichhörnchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.eichhoernchen_3,
@@ -1178,7 +1245,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Sciurus_vulgaris_Park_Skaryszewski_3.JPG".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Crusier".toUri(),
-                alignment = BiasAlignment(0f, 0.6f)
+                alignment = BiasAlignment(0f, 0.6f),
+                caption = "Am Baum"
             )
         ),
         season = Season.AUTUMN,
@@ -1203,7 +1271,7 @@ val speciesList = listOf(
             text("Dazu gehören Insekten, Spinnen, Würmer und Schnecken."),
             text("Einige Rotkehlchen ziehen im Herbst in wärmere Gebiete."),
             text("Andere bleiben hier."),
-            text("Ihr Gesang ist fast das ganze Jahr zu hören."),
+            text("Sein Gesang ist fast das ganze Jahr zu hören."),
             text("Manchmal singt es sogar nachts."),
             text("Das passiert besonders oft in der Nähe von Straßen-Laternen.")
         ),
@@ -1222,21 +1290,24 @@ val speciesList = listOf(
                 author = "Joefrei",
                 url = "https://commons.wikimedia.org/wiki/File:Rotkehlchenportrait_aus_ca._1_Meter_Entfernung.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Rotkehlchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.rotkehlchen_2,
                 author = "Charlesjsharp",
                 url = "https://commons.wikimedia.org/wiki/File:European_robin_(Erithacus_rubecula)_juvenile.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Jungtier"
             ),
             SpeciesImage(
                 resourceId = R.drawable.rotkehlchen_pan,
                 author = "Diego Delso",
                 url = "https://commons.wikimedia.org/wiki/File:Petirrojo_europeo_(Erithacus_rubecula),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Rotkehlchen"
             )
         ),
         season = Season.AUTUMN,
@@ -1258,35 +1329,47 @@ val speciesList = listOf(
             text("Ein Blatt besteht aus mehreren kleineren Teilen."),
             text("Im Herbst fallen braune Kastanien auf den Boden."),
             text("Sie stecken zuerst in einer grünen Hülle mit Stacheln."),
-            text("Die Früchte reifen meistens im September und Oktober."),
+            text("Die Früchte reifen im September und Oktober."),
             text("Man kann die Kastanien nicht essen.")
         ),
         listOf(
             "Suche in Parks und auf Spiel-Plätzen.",
             "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
         ),
-        imageResourceIdSq = R.drawable.kastanie_sq,
+        imageResourceIdSq = R.drawable.kastanie_pan,
         images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.kastanie_3,
-                author = "Solipsist",
-                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_(jha).jpg".toUri(),
-                license = "CC BY-SA 2.5",
-                authorUrl = "https://en.wikipedia.org/wiki/User:Solipsist".toUri()
-            ),
             SpeciesImage(
                 resourceId = R.drawable.kastanie_pan,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Aesculus_hippocastanum_(14).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Blatt"
             ),
             SpeciesImage(
                 resourceId = R.drawable.kastanie_2,
                 author = "Alina Zienowicz Ala z",
                 url = "https://commons.wikimedia.org/wiki/File:Kasztan_oo003.JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://pl.wikipedia.org/wiki/User:Ala_z".toUri()
+                authorUrl = "https://pl.wikipedia.org/wiki/User:Ala_z".toUri(),
+                caption = "Blüten"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.kastanie_3,
+                author = "Solipsist",
+                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_fruit_(jha).jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://en.wikipedia.org/wiki/User:Solipsist".toUri(),
+                caption = "Frucht"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.kastanie_4,
+                author = "Nikanos",
+                url = "https://commons.wikimedia.org/wiki/File:Aesculus_hippocastanum_20.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = null,
+                caption = "Baum",
+                alignment = BiasAlignment(0.0f, -0.1f)
             )
         ),
         season = Season.AUTUMN,
@@ -1298,7 +1381,7 @@ val speciesList = listOf(
             text("Der Walnuss-Baum ist groß."),
             text("Seine Blätter bestehen aus mehreren kleinen Blättern."),
             text("Wenn du ein Blatt vorsichtig zwischen den Fingern reibst, riecht es kräftig."),
-            text("Die Walnüsse reifen meistens im September und Oktober."),
+            text("Die Walnüsse reifen im September und Oktober."),
             text("Ihre äußere Hülle ist zuerst grün."),
             text("Später wird sie braun und platzt auf."),
             text("Dann fällt die Walnuss heraus."),
@@ -1306,31 +1389,34 @@ val speciesList = listOf(
         ),
         listOf(
             "Suche in Gärten und Parks.",
-            "Walnussbäume stehen nicht überall."
+            "Walnussbäume findet man nur an wenigen Orten."
         ),
-        imageResourceIdSq = R.drawable.walnuss_sq,
+        imageResourceIdSq = R.drawable.walnuss_3,
         images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.walnuss_2,
-                author = "Böhringer Friedrich",
-                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_1.jpg".toUri(),
-                license = "CC BY-SA 2.5",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri()
-            ),
             SpeciesImage(
                 resourceId = R.drawable.walnuss_3,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Juglans_regia_(10).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Blatt"
             ),
             SpeciesImage(
                 resourceId = R.drawable.walnuss_1,
                 author = "Kruczy89",
                 url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_male_inflorescences.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Kruczy89".toUri()
-            )
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Kruczy89".toUri(),
+                caption = "männliche Blütenstände "
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.walnuss_2,
+                author = "Böhringer Friedrich",
+                url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_1.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri(),
+                caption = "Frucht"
+            ),
         ),
         season = Season.AUTUMN,
         isDifficult = true
@@ -1357,14 +1443,16 @@ val speciesList = listOf(
                 author = "M. Betley",
                 url = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris1_trzmiel_ziemny_small.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Dunkle Erd-Hummel "
             ),
             SpeciesImage(
                 resourceId = R.drawable.hummel_2,
                 author = "Ivar Leidus",
                 url = "https://commons.wikimedia.org/wiki/File:Bombus_lapidarius_(male)_-_Centaurea_scabiosa_-_Keila.jpg".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri(),
+                caption = "Steinhummel"
             )
         ),
         season = Season.SUMMER,
@@ -1378,7 +1466,7 @@ val speciesList = listOf(
         )
     ),
     SpeciesEntry(
-        2, "Libelle", Gender.FEMININE,
+        2, "Libellen", Gender.FEMININE,
         listOf(
             text("Libellen haben 4 durchsichtige Flügel."),
             text("Sie haben einen langen Körper."),
@@ -1402,14 +1490,24 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Calopteryx_splendens,_male.jpg".toUri(),
                 license = "CC0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:FK1954".toUri(),
-                alignment = Alignment.BottomCenter
+                alignment = Alignment.BottomCenter,
+                caption = "Gebänderte Prachtlibelle Männchen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.libelle_2,
                 author = "Andreas Eichler",
                 url = "https://commons.wikimedia.org/wiki/File:2013.08.04.-15-Ladenburg-Gebaenderte_Prachtlibelle-Weibchen.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Hockei".toUri(),
+                caption = "Gebänderte Prachtlibelle Weibchen"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.libelle_3,
+                author = "Loz",
+                url = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri(),
+                caption = "Hufeisen-Azurjungfer "
             )
         ),
         season = Season.SUMMER
@@ -1436,21 +1534,24 @@ val speciesList = listOf(
                 author = "Jörg Hempel",
                 url = "https://commons.wikimedia.org/w/iki/File:Aglais_urticae_LC0310.jpg".toUri(),
                 license = "CC BY-SA 3.0 DE",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri(),
+                caption = "Tagpfauenauge"
             ),
             SpeciesImage(
                 resourceId = R.drawable.schmetterling_2,
                 author = "Xulescu g",
                 url = "https://commons.wikimedia.org/wiki/File:Apatura_iris_female.jpg".toUri(),
                 license = "CC BY-SA 2.0",
-                authorUrl = "https://www.flickr.com/people/59161444@N05".toUri()
+                authorUrl = "https://www.flickr.com/people/59161444@N05".toUri(),
+                caption = "Großer Schillerfalter"
             ),
             SpeciesImage(
                 resourceId = R.drawable.schmetterling_3,
                 author = "Böhringer Friedrich",
                 url = "https://commons.wikimedia.org/wiki/File:Colias_hyale,_Goldene_Acht_04.JPG".toUri(),
                 license = "CC BY-SA 3.0 AT",
-                authorUrl = "mailto:rufre@lenz-nenning.at".toUri()
+                authorUrl = "mailto:rufre@lenz-nenning.at".toUri(),
+                caption = "Goldene Acht"
             )
         ),
         season = Season.SUMMER
@@ -1481,21 +1582,24 @@ val speciesList = listOf(
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Urtica_dioica_(16).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Große Brennnessel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.brennnessel_1,
                 author = "Jerome Prohaska",
                 url = "https://commons.wikimedia.org/wiki/File:Urtica_dioica_stinging_hair.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Brenn-Haar von Große Brennnessel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.brennnessel_3,
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Urtica_dioica_(2).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Blatt Große Brennessel"
             )
         ),
         season = Season.SUMMER
@@ -1516,26 +1620,28 @@ val speciesList = listOf(
         imageResourceIdSq = R.drawable.klee_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.klee_pan,
+                resourceId = R.drawable.klee_1,
                 author = "Algirdas",
                 url = "https://commons.wikimedia.org/wiki/File:Trifolium_repens1.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://lt.wikipedia.org/wiki/User:Algirdas".toUri()
+                authorUrl = "https://lt.wikipedia.org/wiki/User:Algirdas".toUri(),
+                caption = "Weißklee"
             ),
             SpeciesImage(
                 resourceId = R.drawable.klee_2,
                 author = "Sanja565658",
                 url = "https://commons.wikimedia.org/wiki/File:Trifolium_medium_01.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Sanja565658".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Sanja565658".toUri(),
+                caption = "Wiesenklee"
             )
         ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
-        6, "Distel", Gender.FEMININE,
+        6, "Disteln", Gender.FEMININE,
         listOf(
-            text("Disteln haben einen runden Blütenkopf."),
+            text("Disteln haben einen runden Blüten-Kopf."),
             text("Er ist lila oder rosa."),
             text("Die Blätter haben spitze Stacheln."),
             text("Sie geben Nahrung für viele Hummeln und Schmetterlinge."),
@@ -1548,7 +1654,6 @@ val speciesList = listOf(
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.distel_1,
-                alignment = Alignment.TopCenter,
                 author = "Robert Flogaus-Faust",
                 url = "https://commons.wikimedia.org/wiki/File:Carduus_crispus_RF.jpg".toUri(),
                 license = "CC BY 4.0",
@@ -1556,18 +1661,22 @@ val speciesList = listOf(
             ),
             SpeciesImage(
                 resourceId = R.drawable.distel_2,
-                author = "Georg Slickers",
-                url = "https://commons.wikimedia.org/wiki/File:Echinops_sphaerocephalus_20050705_565.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Georg_Slickers".toUri()
+                alignment = Alignment.TopCenter,
+                author = "Ivar Leidus",
+                url = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
+                license = "CC BY 3.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri(),
+                caption = "Ackerkratz-Distel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.distel_3,
-                author = "David Bauer",
-                url = "https://commons.wikimedia.org/wiki/File:Weg-Distel,_Carduus_acanthoides.jpg".toUri(),
-                license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Cerana".toUri()
+                author = "AnRo0002",
+                url = "https://commons.wikimedia.org/wiki/File:29121022Wegdistel_Hockenheimer_Rheinbogen3.jpg".toUri(),
+                license = "CC BY 1.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:AnRo0002".toUri()
             )
+
+
         ),
         season = Season.SUMMER
     ),
@@ -1593,20 +1702,22 @@ val speciesList = listOf(
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Acer_pseudoplatanus_(32).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Berg-Ahorn Frucht"
             ),
             SpeciesImage(
                 resourceId = R.drawable.ahorn_2,
                 author = "Alice Kracht",
                 url = "http://species-id.net/openmedia/File:Acer_platanoides_%286%29.JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Spitz-Ahorn Blatt"
             )
         ),
         season = Season.SUMMER
     ),
     SpeciesEntry(
-        8, "Meise", Gender.FEMININE,
+        8, "Meisen", Gender.FEMININE,
         listOf(
             text("Meisen hängen oft mit dem Kopf nach unten an Ästen."),
             text("Sie hüpfen schnell durch Bäume und Sträucher."),
@@ -1625,21 +1736,24 @@ val speciesList = listOf(
                 author = "Andreas Trepte",
                 url = "https://commons.wikimedia.org/wiki/File:Great-Tit.jpg".toUri(),
                 license = "CC BY-SA 2.5",
-                authorUrl = "http://photo-natur.de".toUri()
+                authorUrl = "http://photo-natur.de".toUri(),
+                caption = "Kohl-Meise"
             ),
             SpeciesImage(
                 resourceId = R.drawable.meise_2,
                 author = "Maximilian Dorsch",
                 url = "https://commons.wikimedia.org/wiki/File:ParusCaeruleus.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Blau-Meise"
             ),
             SpeciesImage(
                 resourceId = R.drawable.meise_3,
                 author = "Aviceda",
                 url = "https://commons.wikimedia.org/wiki/File:Coal_tit_UK09.JPG".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Aviceda".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Aviceda".toUri(),
+                caption = "Tannen-Meise"
             )
         ),
         season = Season.SUMMER,

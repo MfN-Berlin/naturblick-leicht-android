@@ -35,7 +35,7 @@ val OnBlueLinkStyle: TextLinkStyles
         ),
     )
 
-private const val OFFLINE_SOURCE = "offene-naturfuehrer.de"
+private val OFFLINE_SOURCES = listOf("offene-naturfuehrer.de", "species-id.net")
 
 val Copyright.sourceName: String
     get() = url.toUri().host?.removePrefix("www.") ?: url
@@ -110,7 +110,7 @@ fun CopyrightText(
                 append(copyright.author)
             }
             append("\nQuelle: ")
-            if (copyright.url.contains(OFFLINE_SOURCE)) {
+            if (OFFLINE_SOURCES.any { copyright.url.contains(it) }) {
                 append("${copyright.sourceName} (dauerhaft offline)")
             } else {
                 withLink(LinkAnnotation.Url(copyright.url, linkStyles)) {
