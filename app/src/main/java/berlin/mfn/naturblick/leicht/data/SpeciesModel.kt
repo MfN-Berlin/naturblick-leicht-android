@@ -10,17 +10,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.AnnotatedString
 import berlin.mfn.naturblick.leicht.Season
 
+// Alle Tonaufnahmen stammen aus dem Tierstimmenarchiv
+const val AUDIO_SOURCE_URL = "https://suche.tierstimmenarchiv.de"
+
 data class AudioAsset(
     val uri: Uri,
     val name: String,
     val license: String,
-    val author: String,
-    val url: Uri,
-    val authorUrl: Uri?
+    val author: String
 ) {
     val copyright: Copyright
-        get() =
-            Copyright(license, author, url.toString(), authorUrl?.toString())
+        get() = Copyright(license, author, AUDIO_SOURCE_URL, null)
 }
 
 enum class Gender(

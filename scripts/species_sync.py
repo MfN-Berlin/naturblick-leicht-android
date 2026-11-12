@@ -52,12 +52,17 @@ class Image:
 
 @dataclass
 class Audio:
-    file: str
     name: str
     license: str
     author: str
-    url: str
-    author_url: str | None = None
+
+
+def slug(name):
+    """Dateiname aus dem Artnamen: Kleinbuchstaben, ä→ae usw., nur a-z und 0-9."""
+    name = name.lower()
+    for umlaut, replacement in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        name = name.replace(umlaut, replacement)
+    return re.sub(r"[^a-z0-9]", "", name)
 
 
 @dataclass
@@ -67,11 +72,18 @@ class Species:
     gender: str  # Kotlin-Enum-Name
     season: str  # Kotlin-Enum-Name
     difficult: bool
-    image_sq: str
     description: list[str] = field(default_factory=list)  # **fett** als Markdown
     tips: list[str] = field(default_factory=list)
     images: list[Image] = field(default_factory=list)
     audio: Audio | None = None
+
+    @property
+    def image_sq(self):
+        return f"{slug(self.name)}_sq"
+
+    @property
+    def audio_file(self):
+        return f"{slug(self.name)}.mp3"
 
 
 class DataError(Exception):
@@ -298,10 +310,12 @@ def read_kotlin(path=SPECIES_LIST):
             gender=as_enum(a["gender"], "Gender", what),
             season=as_enum(a["season"], "Season", what),
             difficult=isinstance(a.get("isDifficult"), Ref) and a["isDifficult"].name == "true",
-            image_sq=as_drawable(a["imageResourceIdSq"], what),
             description=[description_to_md(d, what) for d in as_list(a["description"], what)],
             tips=[as_str(t, what) for t in as_list(a["tip"], what)],
         )
+        image_sq = as_drawable(a["imageResourceIdSq"], what)
+        if image_sq != s.image_sq:
+            raise DataError(f"{what}: quadratisches Bild muss R.drawable.{s.image_sq} heißen, ist R.drawable.{image_sq}")
         for img in as_list(a["images"], what):
             b = bind(img, ["resourceId", "license", "author", "url", "authorUrl", "caption", "alignment"])
             s.images.append(Image(
@@ -315,14 +329,14 @@ def read_kotlin(path=SPECIES_LIST):
             ))
         audio = a.get("audioAsset")
         if audio is not None and not (isinstance(audio, Ref) and audio.name == "null"):
-            c = bind(audio, ["uri", "name", "license", "author", "url", "authorUrl"])
+            c = bind(audio, ["uri", "name", "license", "author"])
+            audio_file = as_str(c["uri"], what).removeprefix("asset:///")
+            if audio_file != s.audio_file:
+                raise DataError(f"{what}: Audio-Datei muss {s.audio_file} heißen, ist {audio_file}")
             s.audio = Audio(
-                file=as_str(c["uri"], what).removeprefix("asset:///"),
                 name=as_str(c["name"], what),
                 license=as_str(c["license"], what),
                 author=as_str(c["author"], what),
-                url=as_str(c["url"], what),
-                author_url=as_str(c["authorUrl"], what) if "authorUrl" in c else None,
             )
         species.append(s)
     return species
@@ -393,12 +407,10 @@ def render_kotlin(species):
             a = s.audio
             lines += [
                 "        audioAsset = AudioAsset(",
-                f"            {kuri('asset:///' + a.file)},",
+                f"            {kuri('asset:///' + s.audio_file)},",
                 f"            {kstr(a.name)},",
                 f"            {kstr(a.license)},",
-                f"            {kstr(a.author)},",
-                f"            {kuri(a.url)},",
-                f"            {kuri(a.author_url)}",
+                f"            {kstr(a.author)}",
                 "        )",
             ]
         lines.append("    )")
@@ -438,18 +450,20 @@ SHEET_SPECIES = "Arten"
 SHEET_TEXTS = "Texte"
 SHEET_IMAGES = "Bilder"
 
-COLS_SPECIES = ["ID", "Name", "Artikel", "Jahreszeit", "Schwer", "Bild quadratisch",
-                "Audio Datei", "Audio Titel", "Audio Autor", "Audio Lizenz", "Audio Quelle", "Audio Autor-URL"]
+COLS_SPECIES = ["ID", "Name", "Artikel", "Jahreszeit", "Schwer", "Audio Titel", "Audio Autor", "Audio Lizenz"]
 COLS_TEXTS = ["ID", "Art", "Typ", "Text"]
 COLS_IMAGES = ["ID", "Art", "Datei", "Bildunterschrift", "Autor", "Autor-URL", "Quelle", "Lizenz", "Ausrichtung"]
 
 WIDTHS = {"ID": 6, "Name": 18, "Art": 18, "Artikel": 9, "Jahreszeit": 12, "Schwer": 9, "Typ": 14,
-          "Text": 90, "Bild quadratisch": 22, "Datei": 22, "Bildunterschrift": 32, "Autor": 26,
+          "Text": 90, "Datei": 22, "Bildunterschrift": 32, "Autor": 26,
           "Ausrichtung": 13, "Lizenz": 16, "Audio Lizenz": 16}
 
 HELP = [
     ("So funktioniert die Tabelle", None),
     ("Arten", "Eine Zeile pro Art. Die ID verbindet die Art mit den Zeilen in „Texte“ und „Bilder“."),
+    ("", "Das quadratische Bild und die Tonaufnahme werden über den Namen gefunden: aus „Eichhörnchen“ wird"),
+    ("", "eichhoernchen_sq (Bild) und eichhoernchen.mp3 (Ton). Wer eine Art umbenennt, muss auch diese Dateien umbenennen."),
+    ("", "Audio Titel, Autor und Lizenz nur ausfüllen, wenn es eine Tonaufnahme gibt."),
     ("Texte", "Eine Zeile pro Satz. Die Reihenfolge der Zeilen ist die Reihenfolge in der App."),
     ("", "Typ „Beschreibung“ = Text über die Art, Typ „Tipp“ = Such-Tipp."),
     ("", "Fett schreiben: Wörter in zwei Sternchen setzen, z. B. Regenwürmer haben **keine** Beine."),
@@ -501,9 +515,8 @@ def write_excel(species, path):
 
     ws = wb.create_sheet(SHEET_SPECIES)
     add_table(ws, "Arten", COLS_SPECIES, [
-        [s.id, s.name, GENDERS[s.gender], SEASONS[s.season], YES if s.difficult else NO, s.image_sq,
-         *((s.audio.file, s.audio.name, s.audio.author, s.audio.license, s.audio.url, s.audio.author_url)
-           if s.audio else [None] * 6)]
+        [s.id, s.name, GENDERS[s.gender], SEASONS[s.season], YES if s.difficult else NO,
+         *((s.audio.name, s.audio.author, s.audio.license) if s.audio else [None] * 3)]
         for s in species
     ])
     add_choice(ws, COLS_SPECIES, "Artikel", list(GENDERS.values()))
@@ -645,26 +658,27 @@ def read_excel(path):
             report.error(where, f"Jahreszeit ungültig: „{r['Jahreszeit']}“")
         if r["Schwer"] not in (None, YES, NO):
             report.error(where, f"Schwer muss ja/nein sein, ist „{r['Schwer']}“")
-        if r["Bild quadratisch"] is None or not drawable_exists(r["Bild quadratisch"]):
-            report.error(where, f"Bild quadratisch „{r['Bild quadratisch']}“ nicht in res/drawable* gefunden")
         s = Species(
             id=sid, name=r["Name"],
             gender=gender_by_article.get(r["Artikel"], "FEMININE"),
             season=season_by_name.get(r["Jahreszeit"], "SPRING"),
             difficult=r["Schwer"] == YES,
-            image_sq=r["Bild quadratisch"] or "",
         )
-        audio_cols = ["Audio Datei", "Audio Titel", "Audio Autor", "Audio Lizenz", "Audio Quelle"]
-        if any(r[c] for c in audio_cols + ["Audio Autor-URL"]):
+        same_slug = next((o for o in species if slug(o.name) == slug(s.name)), None)
+        if same_slug is not None and same_slug.name != s.name:
+            report.error(where, f"„{s.name}“ und „{same_slug.name}“ ergeben denselben Dateinamen „{slug(s.name)}“")
+        if not drawable_exists(s.image_sq):
+            report.error(where, f"quadratisches Bild „{s.image_sq}“ fehlt in res/drawable* (Name kommt aus dem Artnamen)")
+        audio_cols = ["Audio Titel", "Audio Autor", "Audio Lizenz"]
+        if any(r[c] for c in audio_cols):
             for c in audio_cols:
                 if r[c] is None:
                     report.error(where, f"„{c}“ fehlt (Audio ist nur teilweise ausgefüllt)")
-            if r["Audio Datei"] and not (ASSETS_DIR / r["Audio Datei"]).exists():
-                report.error(where, f"Audio-Datei „{r['Audio Datei']}“ nicht in app/src/main/assets gefunden")
-            check_url(r["Audio Quelle"], where, "Audio Quelle", report)
-            check_url(r["Audio Autor-URL"], where, "Audio Autor-URL", report, required=False, allow_mail=True)
-            s.audio = Audio(r["Audio Datei"] or "", r["Audio Titel"] or "", r["Audio Lizenz"] or "",
-                            r["Audio Autor"] or "", r["Audio Quelle"] or "", r["Audio Autor-URL"])
+            if not (ASSETS_DIR / s.audio_file).exists():
+                report.error(where, f"Audio-Datei „{s.audio_file}“ fehlt in app/src/main/assets (Name kommt aus dem Artnamen)")
+            s.audio = Audio(r["Audio Titel"] or "", r["Audio Lizenz"] or "", r["Audio Autor"] or "")
+        elif (ASSETS_DIR / s.audio_file).exists():
+            report.warn(where, f"{s.audio_file} liegt in assets, aber Audio Titel/Autor/Lizenz sind leer – kein Ton in der App")
         species.append(s)
         by_id[sid] = s
         by_name[s.name] = s

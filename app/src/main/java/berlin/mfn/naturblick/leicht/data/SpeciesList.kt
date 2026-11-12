@@ -75,7 +75,7 @@ val speciesList = listOf(
             "Manchmal liegen kleine Erd-Häufchen auf dem Boden.",
             "Sie können von Regenwürmern stammen."
         ),
-        imageResourceIdSq = R.drawable.regenwurm_sq,
+        imageResourceIdSq = R.drawable.regenwuermer_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.regenwurm_1,
@@ -214,9 +214,7 @@ val speciesList = listOf(
             "asset:///schwalbe.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Dr. Karl Frommolt"
         )
     ),
     SpeciesEntry(
@@ -332,9 +330,7 @@ val speciesList = listOf(
             "asset:///star.mp3".toUri(),
             "Schwarm-Laute",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -379,9 +375,7 @@ val speciesList = listOf(
             "asset:///bachstelze.mp3".toUri(),
             "Gesang und Flugrufe",
             "CC BY-SA 3.0",
-            "Tembrock und Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Tembrock und Frommolt"
         )
     ),
     SpeciesEntry(
@@ -432,9 +426,7 @@ val speciesList = listOf(
             "asset:///specht.mp3".toUri(),
             "Rufe und Trommeln",
             "CC BY-SA 3.0",
-            "Gnensch/Conrads",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Gnensch/Conrads"
         )
     ),
     SpeciesEntry(
@@ -491,9 +483,7 @@ val speciesList = listOf(
             "asset:///ente.mp3".toUri(),
             "Schnattern",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -537,9 +527,7 @@ val speciesList = listOf(
             "asset:///kraehe.mp3".toUri(),
             "Rufe",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Dr. Karl Frommolt"
         )
     ),
     SpeciesEntry(
@@ -672,9 +660,7 @@ val speciesList = listOf(
             "asset:///amsel.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -820,7 +806,7 @@ val speciesList = listOf(
             "Lass Verstecke danach wieder so liegen, wie du sie gefunden hast.",
             "Die roten Feuerwanzen findet man manchmal in großen Gruppen."
         ),
-        imageResourceIdSq = R.drawable.wanze_sq,
+        imageResourceIdSq = R.drawable.wanzen_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.wanze_1,
@@ -949,9 +935,7 @@ val speciesList = listOf(
             "asset:///gans.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Frommolt"
         )
     ),
     SpeciesEntry(
@@ -972,7 +956,7 @@ val speciesList = listOf(
         listOf(
             "Suche an Ufern, in Parks und auf feuchten Wiesen."
         ),
-        imageResourceIdSq = R.drawable.weide_sq,
+        imageResourceIdSq = R.drawable.weiden_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.weide_1,
@@ -1054,9 +1038,7 @@ val speciesList = listOf(
             "asset:///igel.mp3".toUri(),
             "Schnaufen und Boxen",
             "CC BY-SA 3.0",
-            "Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Tembrock"
         )
     ),
     SpeciesEntry(
@@ -1081,7 +1063,7 @@ val speciesList = listOf(
             "Oft liegen sie fast wie an einer Schnur hintereinander.",
             "Die Spuren können auch von einem Hund stammen."
         ),
-        imageResourceIdSq = R.drawable.fuchs_sq,
+        imageResourceIdSq = R.drawable.rotfuchs_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.fuchs_pan,
@@ -1111,12 +1093,10 @@ val speciesList = listOf(
         season = Season.AUTUMN,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///fuchs.mp3".toUri(),
+            "asset:///rotfuchs.mp3".toUri(),
             "Fuchsruf",
             "CC BY-SA 3.0",
-            "Gnensch",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Gnensch"
         )
     ),
     SpeciesEntry(
@@ -1175,9 +1155,7 @@ val speciesList = listOf(
             "asset:///eichhoernchen.mp3".toUri(),
             "Keckern",
             "CC BY-SA 3.0",
-            "Gnensch",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Gnensch"
         )
     ),
     SpeciesEntry(
@@ -1236,9 +1214,7 @@ val speciesList = listOf(
             "asset:///rotkehlchen.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Frommolt"
         )
     ),
     SpeciesEntry(
@@ -1256,7 +1232,7 @@ val speciesList = listOf(
             "Suche in Parks und auf Spiel-Plätzen.",
             "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
         ),
-        imageResourceIdSq = R.drawable.kastanie_pan,
+        imageResourceIdSq = R.drawable.rosskastanie_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.kastanie_pan,
@@ -1311,7 +1287,7 @@ val speciesList = listOf(
             "Suche in Gärten und Parks.",
             "Walnussbäume findet man nur an wenigen Orten."
         ),
-        imageResourceIdSq = R.drawable.walnuss_3,
+        imageResourceIdSq = R.drawable.walnuss_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.walnuss_3,
@@ -1380,9 +1356,7 @@ val speciesList = listOf(
             "asset:///hummel.mp3".toUri(),
             "Flug-Geräusche",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -1402,7 +1376,7 @@ val speciesList = listOf(
             "Warte am Ufer.",
             "Libellen kommen oft zurück."
         ),
-        imageResourceIdSq = R.drawable.libelle_sq,
+        imageResourceIdSq = R.drawable.libellen_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.libelle_1,
@@ -1566,7 +1540,7 @@ val speciesList = listOf(
         listOf(
             "Suche Disteln auf einer sonnigen Wiese."
         ),
-        imageResourceIdSq = R.drawable.distel_sq,
+        imageResourceIdSq = R.drawable.disteln_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.distel_1,
@@ -1646,7 +1620,7 @@ val speciesList = listOf(
             "Schau in Bäume und Sträucher.",
             "Höre auf ihren Gesang."
         ),
-        imageResourceIdSq = R.drawable.meise_sq,
+        imageResourceIdSq = R.drawable.meisen_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.meise_1,
@@ -1675,12 +1649,10 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///meise.mp3".toUri(),
+            "asset:///meisen.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
-            null
+            "Frommolt"
         )
     ),
     SpeciesEntry(
@@ -1716,9 +1688,7 @@ val speciesList = listOf(
             "asset:///teichfrosch.mp3".toUri(),
             "Quaken",
             "CC BY-SA 3.0",
-            "T. Trilar (PMSL)",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "T. Trilar (PMSL)"
         )
     ),
     SpeciesEntry(

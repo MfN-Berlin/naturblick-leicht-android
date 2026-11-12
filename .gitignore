@@ -16,3 +16,4 @@ local.properties
 .idea
 app/schemas/
 /scripts/.venv
+__pycache__/
