@@ -136,7 +136,7 @@ private fun Content(
             }
         }
         TwoButtons(
-            "Zurück",
+            back,
             R.drawable.arrow_back_24px,
             onReturn,
             "Doch nicht entdeckt",

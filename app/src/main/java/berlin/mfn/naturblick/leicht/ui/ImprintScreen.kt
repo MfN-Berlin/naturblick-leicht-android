@@ -19,10 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.speciesList
-import berlin.mfn.naturblick.leicht.startNavTitle
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -116,7 +115,7 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         }
         Text(liability)
         IconButton(
-            text = startNavTitle,
+            text = back,
             resourceId = R.drawable.arrow_back_24px,
             onClick = toStart,
             colors = ButtonDefaults.buttonColors(containerColor = customColorButton)

@@ -22,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
@@ -51,7 +50,7 @@ private val accessibilityText = buildAnnotatedString {
         appendLine("naturblick@mfn.berlin\n")
     }
     appendLine(
-                "Museum für Naturkunde\n" +
+        "Museum für Naturkunde\n" +
                 "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
                 "Invalidenstraße 43\n" +
                 "10115 Berlin, Germany\n\n" +
@@ -141,7 +140,7 @@ fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         )
         EasyText(accessibilityText)
         IconButton(
-            text = startNavTitle,
+            text = back,
             resourceId = R.drawable.arrow_back_24px,
             onClick = toStart,
             colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
