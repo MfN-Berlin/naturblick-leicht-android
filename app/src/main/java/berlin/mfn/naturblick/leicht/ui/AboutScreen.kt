@@ -8,14 +8,13 @@ package berlin.mfn.naturblick.leicht.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -45,14 +44,13 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.lebenshilfeColor
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private const val aboutTitle = "Über uns"
+const val aboutTitle = "Über uns"
 
 private const val developedAtMuseum = "Diese App wurde am Museum für Naturkunde Berlin"
 private const val developedByTeam = "vom Team Naturblick"
@@ -112,9 +110,9 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
-            iconId = R.drawable.outline_info_24,
+            iconId = null,
             ttsModel = ttsModel,
-            title = startNavTitle,
+            title = aboutTitle,
             tts = buildString {
                 appendLine(aboutTitle)
                 appendLine("$developedAtMuseum $developedByTeam $developedEnd")
@@ -123,7 +121,6 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 append("$appNotEasyLanguageStart $appNotEasyLanguageNot $appNotEasyLanguageEnd")
             }
         )
-        Headline(aboutTitle)
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),
@@ -157,7 +154,7 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                     inlineContent = inlineContent
                 )
                 IconButton(
-                    text = startNavTitle,
+                    text = back,
                     resourceId = R.drawable.arrow_back_24px,
                     onClick = toStart,
                     colors = ButtonDefaults.buttonColors(containerColor = customColorButton)

@@ -27,7 +27,7 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
 @Composable
 fun DefaultHeaderLayout(
-    iconId: Int,
+    iconId: Int?,
     ttsModel: TTSViewModel,
     tts: String,
     title: String,
@@ -46,14 +46,16 @@ fun DefaultHeaderLayout(
                 horizontalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    painter = painterResource(
-                        iconId
-                    ),
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(layoutConfig.iconSize)
-                )
+                if (iconId != null) {
+                    Icon(
+                        painter = painterResource(
+                            iconId
+                        ),
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(layoutConfig.iconSize)
+                    )
+                }
                 Headline(text = title, modifier = Modifier.semantics {
                     hideFromAccessibility()
                 })

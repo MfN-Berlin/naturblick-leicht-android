@@ -16,106 +16,81 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
 import berlin.mfn.naturblick.leicht.R
-import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
-import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private val accessibility = "Barriere-Freiheit"
-private val accessibilityText = buildAnnotatedString {
-    appendLine(
-        "Wir wollen die App barrierefrei zugänglich machen.\n" +
-                "Rechtsgrundlage sind das Behindertengleichstellungsgesetz (BGG) und die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0).\n" +
-                " \n"
-    )
-
-    withStyle(
-        style = SpanStyle(fontWeight = FontWeight.Bold)
-    ) {
-        appendLine("Feedback und Kontakt\n")
+const val accessibilityTitle = "Barriere-Freiheit"
+private val accessibilityBlocks = listOf(
+    textBlock {
+        line("Wir wollen die App barrierefrei zugänglich machen.")
+        line("Rechtsgrundlage sind das Behindertengleichstellungsgesetz (BGG) und die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0).")
+    },
+    textBlock(subtitle = "Feedback und Kontakt") {
+        line("Hast du Probleme mit der Barriere-Freiheit?")
+        line("Hast du Fragen zur Barriere-Freiheit?")
+        line("Dann kannst du uns gerne kontaktieren.")
+        paragraph()
+        line {
+            withLink(LinkAnnotation.Url("mailto:naturblick@mfn.berlin")) {
+                append("naturblick@mfn.berlin")
+            }
+        }
+        paragraph()
+        line("Museum für Naturkunde")
+        line("Leibniz-Institut für Evolutions- und Biodiversitätsforschung")
+        line("Invalidenstraße 43")
+        line("10115 Berlin, Germany")
+        paragraph()
+        line("+49 (0)30 889140-8591")
+    },
+    textBlock(subtitle = "Schlichtung") {
+        line("Wir möchten deine Fragen gut beantworten.")
+        line("Wir antworten normalerweise innerhalb von 3 Wochen.")
+        lineWithBold("Du hast", "keine", "Antwort bekommen?")
+        lineWithBold("Oder du bist mit unserer Antwort", "nicht", "zufrieden?")
+        line("Dann kannst du dich an die Schlichtungsstelle wenden.")
+        line("Die Schlichtungsstelle hilft Menschen mit Behinderungen.")
+        line("Sie schaut sich deinen Fall an.")
+        line("Sie versucht, gemeinsam mit allen Beteiligten eine gute Lösung zu finden.")
+    },
+    textBlock(subtitle = "So erreichst du die Schlichtungsstelle") {
+        line("Schlichtungsstelle zum Behindertengleichstellungsgesetz")
+        line("Beim Beauftragten der Bundesregierung für die Belange von Menschen mit Behinderungen")
+        line("Mauerstraße 53")
+        line("10117 Berlin")
+        line("Telefon: 030 18 527-2805")
+        line("Telefax: 030 18 527-2901")
+        line {
+            append("E-Mail: ")
+            withLink(LinkAnnotation.Url("mailto:info@schlichtungsstelle-bgg.de")) {
+                append("info@schlichtungsstelle-bgg.de")
+            }
+        }
+        line {
+            append("Internet: ")
+            withLink(LinkAnnotation.Url("https://www.schlichtungsstelle-bgg.de")) {
+                append("www.schlichtungsstelle-bgg.de")
+            }
+        }
+    },
+    textBlock(subtitle = "Du möchtest Hilfe von der Schlichtungsstelle") {
+        line("Dann kannst du einen Antrag stellen.")
+        line("Das geht auf verschiedene Arten:")
+        paragraph()
+        line("• Du füllst ein Formular im Internet aus.")
+        line("• Du schickst einen Brief.")
+        line("• Du schreibst eine E-Mail.")
+        line("• Du gehst persönlich zur Schlichtungsstelle.")
+        paragraph()
+        line("Die Schlichtungsstelle erklärt dir, wie das geht.")
+    },
+    textBlock(subtitle = "Datum der Erklärung") {
+        line("Die Erklärung wurde am 21.08.2026 erstellt.")
     }
-
-    appendLine(
-        "Hast du Probleme mit der Barriere-Freiheit?\n" +
-                "Hast du Fragen zur Barriere-Freiheit?\n" +
-                "Dann kannst du uns gerne kontaktieren.\n\n" +
-                "Museum für Naturkunde\n" +
-                "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
-                "Invalidenstraße 43\n" +
-                "10115 Berlin, Germany\n\n" +
-                "+49 (0)30 889140-8591\n"
-    )
-    withLink(LinkAnnotation.Url("mailto:naturblick@mfn.berlin")) {
-        appendLine("naturblick@mfn.berlin\n")
-    }
-
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-        appendLine("Schlichtung\n")
-    }
-    appendLine(
-        "Wir möchten deine Fragen gut beantworten.\n" +
-                "Wir antworten normalerweise innerhalb von 3 Wochen."
-    )
-    appendLineWithBold("Du hast", "keine", "Antwort bekommen?")
-    appendLineWithBold(
-        "Oder du bist mit unserer Antwort", "nicht", "zufrieden?"
-    )
-    appendLine(
-        "Dann kannst du dich an die Schlichtungsstelle wenden.\n" +
-                "Die Schlichtungsstelle hilft Menschen mit Behinderungen.\n" +
-                "Sie schaut sich deinen Fall an.\n" +
-                "Sie versucht, gemeinsam mit allen Beteiligten eine gute Lösung zu finden.\n"
-    )
-
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-        appendLine("So erreichst du die Schlichtungsstelle\n")
-    }
-    append(
-        "Schlichtungsstelle zum Behindertengleichstellungsgesetz\n" +
-                "Beim Beauftragten der Bundesregierung für die Belange von Menschen mit Behinderungen\n" +
-                "Mauerstraße 53\n" +
-                "10117 Berlin\n" +
-                "Telefon: 030 18 527-2805\n" +
-                "Telefax: 030 18 527-2901\n" +
-                "E-Mail: "
-    )
-    withLink(LinkAnnotation.Url("mailto:info@schlichtungsstelle-bgg.de")) {
-        appendLine("info@schlichtungsstelle-bgg.de")
-    }
-
-    append("Internet: ")
-
-    withLink(LinkAnnotation.Url("https://www.schlichtungsstelle-bgg.de")) {
-        appendLine("www.schlichtungsstelle-bgg.de")
-    }
-    appendLine()
-
-
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-        appendLine("Du möchtest Hilfe von der Schlichtungsstelle\n")
-    }
-    appendLine(
-        "Dann kannst du einen Antrag stellen.\n" +
-                "Das geht auf verschiedene Arten:\n\n" +
-                "• Du füllst ein Formular im Internet aus.\n" +
-                "• Du schickst einen Brief.\n" +
-                "• Du schreibst eine E-Mail.\n" +
-                "• Du gehst persönlich zur Schlichtungsstelle.\n\n" +
-                "Die Schlichtungsstelle erklärt dir, wie das geht.\n\n"
-    )
-    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-        appendLine("Datum der Erklärung\n")
-    }
-    appendLine("Die Erklärung wurde am 21.08.2026 erstellt.")
-}
-
+)
 
 @Composable
 fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
@@ -129,17 +104,17 @@ fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
-            iconId = R.drawable.outline_info_24,
+            iconId = null,
             ttsModel = ttsModel,
-            title = startNavTitle,
+            title = accessibilityTitle,
             tts = buildString {
-                appendLine(accessibility)
-                appendLine(accessibilityText)
+                appendLine(accessibilityTitle)
+                append(accessibilityBlocks.ttsText)
             }
         )
-        Div(accessibility, accessibilityText, layoutConfig)
+        TextBlocks(accessibilityBlocks)
         IconButton(
-            text = startNavTitle,
+            text = back,
             resourceId = R.drawable.arrow_back_24px,
             onClick = toStart,
             colors = ButtonDefaults.buttonColors(containerColor = customColorButton)

@@ -69,6 +69,8 @@ import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 import kotlinx.coroutines.launch
 
+const val back = "Zurück"
+
 @Composable
 private fun ImageOverlayButton(
     onClick: () -> Unit,
@@ -251,7 +253,7 @@ fun FullscreenImageDialog(
                 contentScale = ContentScale.Fit,
             )
             IconButton(
-                text = "Zurück",
+                text = back,
                 resourceId = R.drawable.arrow_back_24px,
                 onClick = onDismiss,
                 modifier = Modifier

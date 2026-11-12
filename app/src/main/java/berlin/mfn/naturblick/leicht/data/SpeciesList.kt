@@ -182,14 +182,16 @@ val speciesList = listOf(
                 author = "Arnstein Rønning",
                 url = "https://commons.wikimedia.org/wiki/File:Cepaea_hortensis.JPG".toUri(),
                 license = "CC BY 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Eaglestein".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Eaglestein".toUri(),
+                caption = "Garten-Bänderschnecke"
             ),
             SpeciesImage(
                 resourceId = R.drawable.gehaeuseschnecke_2,
                 author = "Jürgen Schoner",
                 url = "https://commons.wikimedia.org/wiki/File:Grapevinesnail_01.jpg".toUri(),
                 license = "CC BY-SA 3.0",
-                authorUrl = "https://de.wikipedia.org/wiki/User:Heliodor".toUri()
+                authorUrl = "https://de.wikipedia.org/wiki/User:Heliodor".toUri(),
+                caption = "Weinbergschnecke"
             ),
             SpeciesImage(
                 resourceId = R.drawable.gehaeuseschnecke_3,
@@ -197,7 +199,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Ena_montana.jpg".toUri(),
                 license = "Gemeinfrei",
                 authorUrl = "http://www.animalbase.uni-goettingen.de/zooweb/servlet/AnimalBase/home/collaborator?id=7".toUri(),
-                alignment = BiasAlignment(-0.8f, 0f)
+                alignment = BiasAlignment(-0.8f, 0f),
+                caption = "Berg-Turmschnecke"
             )
         ),
         season = Season.SPRING
@@ -784,7 +787,8 @@ val speciesList = listOf(
                 author = "Alice Kracht",
                 url = "https://offene-naturfuehrer.de/web/Datei:Fagus_sylvatica_%60purpurea_(14).JPG".toUri(),
                 license = "CC BY-SA 4.0",
-                authorUrl = null
+                authorUrl = null,
+                caption = "Blätter"
             ),
             SpeciesImage(
                 resourceId = R.drawable.rotbuche_1,
@@ -1013,7 +1017,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Deutsche_Legegans_Portr%C3%A4t_(6).jpg".toUri(),
                 license = "CC0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri(),
-                alignment = BiasAlignment(0.0f, -0.4f)
+                alignment = BiasAlignment(0.0f, -0.4f),
+                caption = "Deutsche Legegans"
             ),
             SpeciesImage(
                 resourceId = R.drawable.gans_3,
@@ -1660,7 +1665,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Carduus_crispus_RF.jpg".toUri(),
                 license = "CC BY 4.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Robert_Flogaus-Faust".toUri(),
-                caption = "Krause Distel"
+                caption = "Krause Distel",
+                alignment = Alignment.TopCenter
             ),
             SpeciesImage(
                 resourceId = R.drawable.distel_2,
@@ -1793,7 +1799,8 @@ val speciesList = listOf(
                 author = "Grand-Duc, Niabot",
                 url = "https://commons.wikimedia.org/wiki/File:Rana_esculenta_on_Nymphaea_edit.JPG".toUri(),
                 license = "CC BY 3.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri(),
+                caption = "Teichfrosch"
             )
         ),
         season = Season.SUMMER,
