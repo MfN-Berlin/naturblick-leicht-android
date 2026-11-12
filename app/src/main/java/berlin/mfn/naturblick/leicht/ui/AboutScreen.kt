@@ -52,7 +52,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.lebenshilfeColor
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private const val aboutTitle = "Über uns"
+const val aboutTitle = "Über uns"
 
 private const val developedAtMuseum = "Diese App wurde am Museum für Naturkunde Berlin"
 private const val developedByTeam = "vom Team Naturblick"
@@ -112,9 +112,9 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
-            iconId = R.drawable.outline_info_24,
+            iconId = null,
             ttsModel = ttsModel,
-            title = startNavTitle,
+            title = aboutTitle,
             tts = buildString {
                 appendLine(aboutTitle)
                 appendLine("$developedAtMuseum $developedByTeam $developedEnd")
@@ -123,7 +123,6 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 append("$appNotEasyLanguageStart $appNotEasyLanguageNot $appNotEasyLanguageEnd")
             }
         )
-        Headline(aboutTitle)
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),

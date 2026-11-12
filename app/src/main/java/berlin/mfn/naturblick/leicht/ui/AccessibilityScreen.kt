@@ -28,7 +28,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private val accessibility = "Barriere-Freiheit"
+const val accessibilityTitle = "Barriere-Freiheit"
 private val accessibilityText = buildAnnotatedString {
     appendLine(
         "Wir wollen die App barrierefrei zugänglich machen.\n" +
@@ -45,16 +45,18 @@ private val accessibilityText = buildAnnotatedString {
     appendLine(
         "Hast du Probleme mit der Barriere-Freiheit?\n" +
                 "Hast du Fragen zur Barriere-Freiheit?\n" +
-                "Dann kannst du uns gerne kontaktieren.\n\n" +
-                "Museum für Naturkunde\n" +
-                "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
-                "Invalidenstraße 43\n" +
-                "10115 Berlin, Germany\n\n" +
-                "+49 (0)30 889140-8591\n"
+                "Dann kannst du uns gerne kontaktieren."
     )
     withLink(LinkAnnotation.Url("mailto:naturblick@mfn.berlin")) {
         appendLine("naturblick@mfn.berlin\n")
     }
+    appendLine(
+                "Museum für Naturkunde\n" +
+                "Leibniz-Institut für Evolutions- und Biodiversitätsforschung\n" +
+                "Invalidenstraße 43\n" +
+                "10115 Berlin, Germany\n\n" +
+                "+49 (0)30 889140-8591"
+    )
 
     withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
         appendLine("Schlichtung\n")
@@ -129,15 +131,15 @@ fun AccessibilityScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
-            iconId = R.drawable.outline_info_24,
+            iconId = null,
             ttsModel = ttsModel,
-            title = startNavTitle,
+            title = accessibilityTitle,
             tts = buildString {
-                appendLine(accessibility)
+                appendLine(accessibilityTitle)
                 appendLine(accessibilityText)
             }
         )
-        Div(accessibility, accessibilityText, layoutConfig)
+        EasyText(accessibilityText)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,

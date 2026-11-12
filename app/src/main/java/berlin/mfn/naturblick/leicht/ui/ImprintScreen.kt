@@ -26,7 +26,7 @@ import berlin.mfn.naturblick.leicht.startNavTitle
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-val impressum = "Impressum"
+const val impressumTitle = "Impressum"
 val impressumText = buildAnnotatedString {
     appendLine("Museum für Naturkunde\nLeibniz-Institut für Evolutions- und Biodiversitätsforschung\nInvalidenstraße 43\n10115 Berlin, Germany\n")
     appendLine("Landesunmittelbare rechtsfähige Stiftung des öffentlichen Rechts\n")
@@ -50,7 +50,7 @@ val impressumText = buildAnnotatedString {
     append(".")
 }
 
-val impressumAdditional = "Weitere Bestimmungen"
+const val impressumAdditional = "Weitere Bestimmungen"
 val impressumAdditionalText = buildAnnotatedString {
     appendLine("Copyright\n")
     appendLine("Alle Inhalte, Bilder oder Grafiken sind urheberrechtlich geschützt und dürfen nur mit schriftlicher Genehmigung des jeweiligen Rechteinhabers verwendet werden.\n")
@@ -62,7 +62,7 @@ val impressumAdditionalText = buildAnnotatedString {
     append("Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.")
 }
 
-val copyrightAudio = "Urheberrecht Audioaufnahmen"
+const val copyrightAudio = "Urheberrecht Audioaufnahmen"
 val liability = buildAnnotatedString {
     appendLine("Allgemeiner Haftungsausschluss\n")
     append("Über die weiter oben dargelegten Punkte hinaus gilt für alle Seiten dieses Webauftritts der allgemeine ")
@@ -85,11 +85,11 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
-            iconId = R.drawable.outline_info_24,
+            iconId = null,
             ttsModel = ttsModel,
-            title = startNavTitle,
+            title = impressumTitle,
             tts = buildString {
-                appendLine(impressum)
+                appendLine(impressumTitle)
                 appendLine(impressumText)
                 appendLine(impressumAdditional)
                 appendLine(impressumAdditionalText)
@@ -103,7 +103,7 @@ fun ImprintScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 appendLine(liability)
             }
         )
-        Div(impressum, impressumText, layoutConfig)
+        EasyText(impressumText)
         Div(impressumAdditional, impressumAdditionalText, layoutConfig)
         Column {
             Text(copyrightAudio)

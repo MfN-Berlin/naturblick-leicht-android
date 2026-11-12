@@ -88,7 +88,7 @@ fun t3(todaySeason: Season): AnnotatedString {
     }
 }
 
-val otherSeasons = "Entdecke eine andere Jahresezeit"
+val otherSeasons = "Starte in einer anderen Jahresezeit"
 
 fun tts(todaySeason: Season, currentSeason: Season): String {
     return buildString {
@@ -96,7 +96,7 @@ fun tts(todaySeason: Season, currentSeason: Season): String {
         appendLine(t1)
         appendLine(t2)
         appendLine(t3(todaySeason))
-        append("Drücke auf den grünen Knopf und starte deine Entdeckung im ${currentSeason.gername}.")
+        append("Drücke auf den grünen Knopf und starte im ${currentSeason.gername}.")
         appendLine("Möchtest du eine andere Jahreszeit entdecken?")
         appendLine("Dann drücke auf:")
         appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
@@ -207,7 +207,7 @@ fun SplashScreen(
                 EasyText(t3(todaySeason = todaySeason))
                 Spacer(Modifier.height(flowRowVerticalPadding))
                 IconButton(
-                    "Starte deine Entdeckung im ${season.value.gername}",
+                    "Starte im ${season.value.gername}",
                     R.drawable.bird24,
                     onClick = { onNavigateToSpeciesList(season.value) },
                     colors = buttonColors(containerColor = customColorButton)
@@ -247,15 +247,15 @@ fun SplashScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    FooterLink("Impressum", onNavigateToCopyright)
-                    FooterLink("Barrierefreiheit", onNavigateToAccessibility)
+                    FooterLink(impressumTitle, onNavigateToCopyright)
+                    FooterLink(accessibilityTitle, onNavigateToAccessibility)
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    FooterLink("Datenschutz", onNavigateToPrivacy)
-                    FooterLink("Über", onNavigateToAbout)
+                    FooterLink(privacyTitle, onNavigateToPrivacy)
+                    FooterLink(aboutTitle, onNavigateToAbout)
                 }
             }
         }

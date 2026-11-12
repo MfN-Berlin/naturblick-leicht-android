@@ -18,16 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
-import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.startNavTitle
+import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.util.appendLineWithBold
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-private val privacy = "Datenschutz"
-
-
+const val privacyTitle = "Daten-Schutz"
 
 val privacyText = buildAnnotatedString {
     appendLine("1. Einleitung\n")
@@ -40,7 +38,7 @@ val privacyText = buildAnnotatedString {
 
     appendLineWithBold("Die Daten werden", "nicht", "an uns geschickt.")
     appendLineWithBold("Die Daten werden", "nicht", "an andere Personen oder Firmen weitergegeben.")
-    appendLineWithBold("Die App benutzt","kein", "Tracking.");
+    appendLineWithBold("Die App benutzt", "kein", "Tracking.");
 
     appendLine("\nLösche die App und es werden auch alle gespeicherten Daten gelöscht.");
 
@@ -67,15 +65,15 @@ fun PrivacyScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
     ) {
         DefaultHeaderLayout(
-            iconId = R.drawable.outline_info_24,
+            iconId = null,
             ttsModel = ttsModel,
-            title = startNavTitle,
+            title = privacyTitle,
             tts = buildString {
-                appendLine(privacy)
+                appendLine(privacyTitle)
                 appendLine(privacyText)
             }
         )
-        Div(privacy, privacyText, layoutConfig)
+        EasyText(privacyText)
         IconButton(
             text = startNavTitle,
             resourceId = R.drawable.arrow_back_24px,
