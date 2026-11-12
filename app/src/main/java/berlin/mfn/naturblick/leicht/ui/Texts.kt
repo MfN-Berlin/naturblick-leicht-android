@@ -34,6 +34,13 @@ fun AnnotatedString.Builder.boldAppend(text: String) {
 // Kurzform für Text ohne Formatierung
 fun text(text: String): AnnotatedString = AnnotatedString(text)
 
+// Text, in dem **so** markierte Stellen fett dargestellt werden
+fun md(text: String): AnnotatedString = buildAnnotatedString {
+    text.split("**").forEachIndexed { index, part ->
+        if (index % 2 == 1) boldAppend(part) else append(part)
+    }
+}
+
 @Composable
 fun Headline(
     text: String,
