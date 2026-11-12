@@ -8,6 +8,7 @@ package berlin.mfn.naturblick.leicht.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -40,6 +42,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.startNavTitle
@@ -85,7 +88,10 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
     val inlineContent = mapOf(
         museumLink to inlineLink(museumUrl, "Webseite vom Museum für Naturkunde öffnen"),
         naturblickLink to inlineLink(naturblickUrl, "Webseite von Naturblick öffnen"),
-        lebenshilfeLink to inlineLink(lebenshilfeUrl, "Webseite von der Lebenshilfe Braunschweig öffnen"),
+        lebenshilfeLink to inlineLink(
+            lebenshilfeUrl,
+            "Webseite von der Lebenshilfe Braunschweig öffnen"
+        ),
         naturblickAppLink to inlineLink(naturblickAppUrl, "Naturblick App im Play Store öffnen"),
         lebenshilfeLogo to inlineIcon(size = 33.sp) {
             Icon(
@@ -175,23 +181,27 @@ private fun MuseumInfo(inlineContent: Map<String, InlineTextContent>) {
     )
     Row(
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.Start
+        horizontalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         Image(
             painter = painterResource(id = R.drawable.ic_museum_logo_dark),
             contentDescription = null,
             modifier = Modifier.height(logoSize)
         )
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_logo),
+                contentDescription = null,
+                modifier = Modifier
+                    .width(ButtonDefaults.ExtraLargeIconSize)
+                    .aspectRatio(405f / 228f)
+            )
             Text(
                 text = "Naturblick",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold
-            )
-            Icon(
-                painter = painterResource(R.drawable.ic_logo),
-                contentDescription = null,
-                modifier = Modifier.size(ButtonDefaults.ExtraLargeIconSize)
             )
         }
     }
