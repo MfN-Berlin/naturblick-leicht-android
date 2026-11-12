@@ -165,7 +165,7 @@ val speciesList = listOf(
             text("Andere haben ein gelbes Haus oder dunkle Streifen."),
             text("Bei Gefahr ziehen sie sich in ihr Haus zurück."),
             text("Gehäuse-Schnecken haben einen weichen Körper."),
-            text("Auf ihrem Kopf sind Fühler."),
+            text("Auf ihrem Kopf sind 4 Fühler."),
             text("Mit den oberen Fühlern können viele Gehäuse-Schnecken sehen."),
             text("Schnecken bewegen sich auf einer Schleimspur fort."),
             text("Der Schleim hilft ihnen beim Kriechen.")
@@ -308,7 +308,7 @@ val speciesList = listOf(
             SpeciesImage(
                 resourceId = R.drawable.gaensebluemchen_1,
                 author = "Alice Kracht",
-                url = "https://offene-naturfuehrer.de/web/Datei:Bellis_perennis_(8).JPG".toUri(),
+                url = "https://species-id.net/openmedia/File:Bellis_perennis_(11).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
                 caption = "Gänseblümchen mit weißer Blüte"
@@ -476,13 +476,6 @@ val speciesList = listOf(
         ),
         imageResourceIdSq = R.drawable.specht_sq,
         images = listOf(
-            SpeciesImage(
-                resourceId = R.drawable.specht_winter,
-                author = "Herwig Winter",
-                url = "https://commons.wikimedia.org/wiki/File:Buntspecht_an_Spechtschmiede_im_Geo-Naturpark_Bergstra%C3%9Fe-Odenwald.jpg".toUri(),
-                license = "CC BY-SA 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Herwig_Winter".toUri()
-            ),
             SpeciesImage(
                 resourceId = R.drawable.specht_1,
                 author = "Andreas Eichler",
@@ -689,7 +682,7 @@ val speciesList = listOf(
             "Suche in Parks, an Straßen und an Wald-Rändern.",
             "Schau in die Kronen von Bäumen ohne Blätter.",
             "Misteln wachsen oft weit oben.",
-            "Sie sehen aus wie grüne Kugeln."
+            "Sie sehen oft aus wie grüne Kugeln."
         ),
         imageResourceIdSq = R.drawable.mistel_sq,
         images = listOf(
@@ -880,7 +873,7 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Quercus_Robur_031.jpg".toUri(),
                 license = "CC BY-SA 2.5",
                 authorUrl = null,
-                caption = "Stieleiche mit Eicheln "
+                caption = "Stieleiche mit Eicheln"
             )
         ),
         season = Season.AUTUMN
@@ -922,7 +915,8 @@ val speciesList = listOf(
                 author = "Jörg Hempel",
                 url = "https://commons.wikimedia.org/wiki/File:Pyrrhocoris_apterus_LC0130.jpg".toUri(),
                 license = "CC BY-SA 2.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri(),
+                caption = "Feuerwanzen"
             ),
             SpeciesImage(
                 resourceId = R.drawable.wanze_3,
@@ -1020,6 +1014,14 @@ val speciesList = listOf(
                 license = "CC0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri(),
                 alignment = BiasAlignment(0.0f, -0.4f)
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.gans_3,
+                author = "PantheraLeo1359531",
+                url = "https://commons.wikimedia.org/wiki/File:Ansichten_vom_Untreusee_20250316_HOF5276_RAW-Export.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:PantheraLeo1359531".toUri(),
+                caption = "Kanadagans"
             )
         ),
         season = Season.AUTUMN,
@@ -1074,7 +1076,7 @@ val speciesList = listOf(
                 url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(7).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
-                caption = "Silberweide Kätzchen"
+                caption = "Silberweide Blatt"
             ),
             SpeciesImage(
                 resourceId = R.drawable.weide_4,
@@ -1083,7 +1085,7 @@ val speciesList = listOf(
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
                 alignment = BiasAlignment(0.0f, -0.3f),
-                caption = "Silberweide Blatt"
+                caption = "Silberweide Kätzchen"
             )
         ),
         season = Season.AUTUMN
@@ -1407,7 +1409,7 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Juglans_regia_-_male_inflorescences.jpg".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Kruczy89".toUri(),
-                caption = "männliche Blütenstände "
+                caption = "männliche Blütenstände"
             ),
             SpeciesImage(
                 resourceId = R.drawable.walnuss_2,
@@ -1444,7 +1446,7 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Bombus_terrestris1_trzmiel_ziemny_small.jpg".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = null,
-                caption = "Dunkle Erd-Hummel "
+                caption = "Dunkle Erd-Hummel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.hummel_2,
@@ -1507,7 +1509,7 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Coenagrion_puella_3(loz).jpg".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Loz".toUri(),
-                caption = "Hufeisen-Azurjungfer "
+                caption = "Hufeisen-Azurjungfer"
             )
         ),
         season = Season.SUMMER
@@ -1532,10 +1534,10 @@ val speciesList = listOf(
             SpeciesImage(
                 resourceId = R.drawable.schmetterling_1,
                 author = "Jörg Hempel",
-                url = "https://commons.wikimedia.org/w/iki/File:Aglais_urticae_LC0310.jpg".toUri(),
+                url = "https://commons.wikimedia.org/wiki/File:Aglais_urticae_LC0310.jpg".toUri(),
                 license = "CC BY-SA 3.0 DE",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:LC-de".toUri(),
-                caption = "Tagpfauenauge"
+                caption = "Kleiner Fuchs"
             ),
             SpeciesImage(
                 resourceId = R.drawable.schmetterling_2,
@@ -1599,7 +1601,7 @@ val speciesList = listOf(
                 url = "https://offene-naturfuehrer.de/web/Datei:Urtica_dioica_(2).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
-                caption = "Blatt Große Brennessel"
+                caption = "Blatt Große Brennnessel"
             )
         ),
         season = Season.SUMMER
@@ -1657,7 +1659,8 @@ val speciesList = listOf(
                 author = "Robert Flogaus-Faust",
                 url = "https://commons.wikimedia.org/wiki/File:Carduus_crispus_RF.jpg".toUri(),
                 license = "CC BY 4.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Robert_Flogaus-Faust".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Robert_Flogaus-Faust".toUri(),
+                caption = "Krause Distel"
             ),
             SpeciesImage(
                 resourceId = R.drawable.distel_2,
@@ -1673,7 +1676,8 @@ val speciesList = listOf(
                 author = "AnRo0002",
                 url = "https://commons.wikimedia.org/wiki/File:29121022Wegdistel_Hockenheimer_Rheinbogen3.jpg".toUri(),
                 license = "CC BY 1.0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:AnRo0002".toUri()
+                authorUrl = "https://commons.wikimedia.org/wiki/User:AnRo0002".toUri(),
+                caption = "Weg-Distel"
             )
 
 
