@@ -3,85 +3,19 @@
  * This code is licensed under MIT license (see LICENSE.txt for details)
  */
 
+// Diese Datei wird mit "scripts/species-sync pull <datei.xlsx>" erzeugt.
+// Änderungen von Hand sind möglich, gehen aber beim nächsten pull verloren,
+// wenn sie nicht vorher mit "scripts/species-sync push <datei.xlsx>" in die Tabelle übernommen werden.
+
 package berlin.mfn.naturblick.leicht.data
 
-import android.net.Uri
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
-import androidx.compose.ui.text.AnnotatedString
 import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.Season
-import berlin.mfn.naturblick.leicht.ui.bas
-import berlin.mfn.naturblick.leicht.ui.boldAppend
+import berlin.mfn.naturblick.leicht.ui.md
 import berlin.mfn.naturblick.leicht.ui.text
-import berlin.mfn.naturblick.leicht.util.appendLineWithBold
-
-data class AudioAsset(
-    val uri: Uri,
-    val name: String,
-    val license: String,
-    val author: String,
-    val url: Uri,
-    val authorUrl: Uri?
-) {
-    val copyright: Copyright
-        get() =
-            Copyright(license, author, url.toString(), authorUrl?.toString())
-}
-
-enum class Gender(
-    val nominative: String,
-    val accusative: String,
-    val indefiniteAccusative: String
-) {
-    MASCULINE("der", "den", "einen"),
-    FEMININE("die", "die", "eine"),
-    NEUTRUM("das", "das", "ein")
-}
-
-data class Copyright(
-    val license: String,
-    val author: String,
-    val url: String,
-    val authorUrl: String?
-)
-
-data class SpeciesImage(
-    val resourceId: Int,
-    val license: String,
-    val author: String,
-    val url: Uri,
-    val authorUrl: Uri?,
-    val caption: String? = null,
-    val alignment: Alignment = Alignment.Center
-) {
-    val copyright: Copyright
-        get() = Copyright(
-            license,
-            author,
-            url.toString(),
-            authorUrl?.toString()
-        )
-}
-
-data class SpeciesEntry(
-    val id: Int,
-    val name: String,
-    val gender: Gender,
-    val description: List<AnnotatedString>,
-    val tip: List<String>,
-    val imageResourceIdSq: Int,
-    val images: List<SpeciesImage>,
-    val audioAsset: AudioAsset? = null,
-    val season: Season,
-    val isDifficult: Boolean = false
-) {
-    val article = gender.nominative
-    val articleAccusative = gender.accusative
-    val indefiniteArticleAccusative = gender.indefiniteAccusative
-}
-
 
 val speciesList = listOf(
     SpeciesEntry(
@@ -127,9 +61,7 @@ val speciesList = listOf(
         24, "Regenwürmer", Gender.MASCULINE,
         listOf(
             text("Es gibt verschiedene Regenwürmer-Arten."),
-            bas {
-                appendLineWithBold("Regenwürmer haben", "keine", "Beine")
-            },
+            md("Regenwürmer haben **keine** Beine"),
             text("Ihr Körper besteht aus vielen kleinen Ringen."),
             text("Sie leben im Boden."),
             text("Sie fressen abgestorbene Pflanzen."),
@@ -143,7 +75,7 @@ val speciesList = listOf(
             "Manchmal liegen kleine Erd-Häufchen auf dem Boden.",
             "Sie können von Regenwürmern stammen."
         ),
-        imageResourceIdSq = R.drawable.regenwurm_sq,
+        imageResourceIdSq = R.drawable.regenwuermer_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.regenwurm_1,
@@ -199,8 +131,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Ena_montana.jpg".toUri(),
                 license = "Gemeinfrei",
                 authorUrl = "http://www.animalbase.uni-goettingen.de/zooweb/servlet/AnimalBase/home/collaborator?id=7".toUri(),
-                alignment = BiasAlignment(-0.8f, 0f),
-                caption = "Berg-Turmschnecke"
+                caption = "Berg-Turmschnecke",
+                alignment = BiasAlignment(-0.8f, 0.0f)
             )
         ),
         season = Season.SPRING
@@ -282,9 +214,7 @@ val speciesList = listOf(
             "asset:///schwalbe.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Dr. Karl Frommolt"
         )
     ),
     SpeciesEntry(
@@ -396,15 +326,12 @@ val speciesList = listOf(
         ),
         season = Season.SPRING,
         isDifficult = true,
-        audioAsset =
-            AudioAsset(
-                "asset:///star.mp3".toUri(),
-                "Schwarm-Laute",
-                "CC BY-SA 3.0",
-                "Günter Tembrock",
-                "https://suche.tierstimmenarchiv.de".toUri(),
-                null
-            )
+        audioAsset = AudioAsset(
+            "asset:///star.mp3".toUri(),
+            "Schwarm-Laute",
+            "CC BY-SA 3.0",
+            "Günter Tembrock"
+        )
     ),
     SpeciesEntry(
         30, "Bachstelze", Gender.FEMININE,
@@ -448,9 +375,7 @@ val speciesList = listOf(
             "asset:///bachstelze.mp3".toUri(),
             "Gesang und Flugrufe",
             "CC BY-SA 3.0",
-            "Tembrock und Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Tembrock und Frommolt"
         )
     ),
     SpeciesEntry(
@@ -501,9 +426,7 @@ val speciesList = listOf(
             "asset:///specht.mp3".toUri(),
             "Rufe und Trommeln",
             "CC BY-SA 3.0",
-            "Gnensch/Conrads",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Gnensch/Conrads"
         )
     ),
     SpeciesEntry(
@@ -521,16 +444,8 @@ val speciesList = listOf(
             text("Manche Enten tauchen ganz unter Wasser."),
             text("Andere strecken nur den Kopf ins Wasser."),
             text("Dabei ragt ihr Hinter-Teil aus dem Wasser."),
-            bas {
-                append("Füttere Enten ")
-                boldAppend("nicht")
-                append(" mit Brot.")
-            },
-            bas {
-                append("Das ist ")
-                boldAppend("nicht")
-                append(" gut für sie und das Gewässer.")
-            }
+            md("Füttere Enten **nicht** mit Brot."),
+            md("Das ist **nicht** gut für sie und das Gewässer.")
         ),
         listOf(
             "Suche an Seen, Flüssen und Teichen.",
@@ -568,9 +483,7 @@ val speciesList = listOf(
             "asset:///ente.mp3".toUri(),
             "Schnattern",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -614,9 +527,7 @@ val speciesList = listOf(
             "asset:///kraehe.mp3".toUri(),
             "Rufe",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Dr. Karl Frommolt"
         )
     ),
     SpeciesEntry(
@@ -657,9 +568,8 @@ val speciesList = listOf(
                 license = "CC BY-SA 2.5",
                 authorUrl = null,
                 caption = "Schwarz-Erle Rinde"
-            ),
-
-            ),
+            )
+        ),
         season = Season.WINTER
     ),
     SpeciesEntry(
@@ -671,10 +581,7 @@ val speciesList = listOf(
             text("Die Blätter sind länglich und fest."),
             text("Auch im Winter bleiben sie grün."),
             text("Misteln haben weiße, runde Beeren."),
-            bas {
-                append("Die Beeren sind für Menschen ")
-                boldAppend("giftig")
-            },
+            md("Die Beeren sind für Menschen **giftig**"),
             text("Viele Vögel fressen die Beeren."),
             text("So helfen sie dabei, die Samen zu verbreiten."),
             text("Misteln holen Wasser und Nähr-Stoffe aus dem Baum."),
@@ -753,9 +660,7 @@ val speciesList = listOf(
             "asset:///amsel.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -765,9 +670,7 @@ val speciesList = listOf(
             text("Sie kann über 30 Meter hoch werden."),
             text("Ihre Rinde ist glatt und grau."),
             text("Daran kann man sie oft gut erkennen."),
-            bas {
-                appendLineWithBold("Im Winter hat die Rotbuche meistens", "keine", "Blätter mehr.")
-            },
+            md("Im Winter hat die Rotbuche meistens **keine** Blätter mehr."),
             text("Junge Rotbuchen behalten manchmal ihre braunen Blätter bis zum Frühling."),
             text("Die Knospen sind lang, schmal und spitz."),
             text("Sie sind an den Zweigen."),
@@ -903,7 +806,7 @@ val speciesList = listOf(
             "Lass Verstecke danach wieder so liegen, wie du sie gefunden hast.",
             "Die roten Feuerwanzen findet man manchmal in großen Gruppen."
         ),
-        imageResourceIdSq = R.drawable.wanze_sq,
+        imageResourceIdSq = R.drawable.wanzen_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.wanze_1,
@@ -937,9 +840,7 @@ val speciesList = listOf(
         11, "Nackt-Schnecke", Gender.FEMININE,
         listOf(
             text("Es gibt verschiedene Nackt-Schnecken."),
-            bas {
-                appendLineWithBold("Nackt-Schnecken haben", "kein", "sichtbares Haus.")
-            },
+            md("Nackt-Schnecken haben **kein** sichtbares Haus."),
             text("Ihr Körper ist weich und länglich."),
             text("Ihr Schleim hilft ihnen, über den Boden zu gleiten."),
             text("Auf ihrem Kopf sind 4 Fühler."),
@@ -1017,8 +918,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Deutsche_Legegans_Portr%C3%A4t_(6).jpg".toUri(),
                 license = "CC0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri(),
-                alignment = BiasAlignment(0.0f, -0.4f),
-                caption = "Deutsche Legegans"
+                caption = "Deutsche Legegans",
+                alignment = BiasAlignment(0.0f, -0.4f)
             ),
             SpeciesImage(
                 resourceId = R.drawable.gans_3,
@@ -1034,9 +935,7 @@ val speciesList = listOf(
             "asset:///gans.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Frommolt"
         )
     ),
     SpeciesEntry(
@@ -1057,7 +956,7 @@ val speciesList = listOf(
         listOf(
             "Suche an Ufern, in Parks und auf feuchten Wiesen."
         ),
-        imageResourceIdSq = R.drawable.weide_sq,
+        imageResourceIdSq = R.drawable.weiden_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.weide_1,
@@ -1089,8 +988,8 @@ val speciesList = listOf(
                 url = "https://offene-naturfuehrer.de/web/Datei:Salix_alba_(6).JPG".toUri(),
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
-                alignment = BiasAlignment(0.0f, -0.3f),
-                caption = "Silberweide Kätzchen"
+                caption = "Silberweide Kätzchen",
+                alignment = BiasAlignment(0.0f, -0.3f)
             )
         ),
         season = Season.AUTUMN
@@ -1105,9 +1004,7 @@ val speciesList = listOf(
             text("Im Herbst sucht der Igel einen sicheren Platz für den Winter."),
             text("Von Oktober bis März macht er meistens Winterschlaf."),
             text("Igel schlafen in Laub-Haufen."),
-            bas {
-                appendLineWithBold("Ein Laub-Haufen ist aber", "kein", "Beweis dafür, dass dort ein Igel lebt.")
-            },
+            md("Ein Laub-Haufen ist aber **kein** Beweis dafür, dass dort ein Igel lebt."),
             text("Lass Laub-Haufen liegen und störe sie nicht.")
         ),
         listOf(
@@ -1141,9 +1038,7 @@ val speciesList = listOf(
             "asset:///igel.mp3".toUri(),
             "Schnaufen und Boxen",
             "CC BY-SA 3.0",
-            "Tembrock",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Tembrock"
         )
     ),
     SpeciesEntry(
@@ -1168,7 +1063,7 @@ val speciesList = listOf(
             "Oft liegen sie fast wie an einer Schnur hintereinander.",
             "Die Spuren können auch von einem Hund stammen."
         ),
-        imageResourceIdSq = R.drawable.fuchs_sq,
+        imageResourceIdSq = R.drawable.rotfuchs_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.fuchs_pan,
@@ -1198,12 +1093,10 @@ val speciesList = listOf(
         season = Season.AUTUMN,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///fuchs.mp3".toUri(),
+            "asset:///rotfuchs.mp3".toUri(),
             "Fuchsruf",
             "CC BY-SA 3.0",
-            "Gnensch",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Gnensch"
         )
     ),
     SpeciesEntry(
@@ -1252,8 +1145,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Sciurus_vulgaris_Park_Skaryszewski_3.JPG".toUri(),
                 license = "CC BY-SA 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Crusier".toUri(),
-                alignment = BiasAlignment(0f, 0.6f),
-                caption = "Am Baum"
+                caption = "Am Baum",
+                alignment = BiasAlignment(0.0f, 0.6f)
             )
         ),
         season = Season.AUTUMN,
@@ -1262,9 +1155,7 @@ val speciesList = listOf(
             "asset:///eichhoernchen.mp3".toUri(),
             "Keckern",
             "CC BY-SA 3.0",
-            "Gnensch",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Gnensch"
         )
     ),
     SpeciesEntry(
@@ -1323,9 +1214,7 @@ val speciesList = listOf(
             "asset:///rotkehlchen.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "Frommolt"
         )
     ),
     SpeciesEntry(
@@ -1343,7 +1232,7 @@ val speciesList = listOf(
             "Suche in Parks und auf Spiel-Plätzen.",
             "Ohne Früchte kann es schwieriger sein, den Baum zu erkennen."
         ),
-        imageResourceIdSq = R.drawable.kastanie_pan,
+        imageResourceIdSq = R.drawable.rosskastanie_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.kastanie_pan,
@@ -1398,7 +1287,7 @@ val speciesList = listOf(
             "Suche in Gärten und Parks.",
             "Walnussbäume findet man nur an wenigen Orten."
         ),
-        imageResourceIdSq = R.drawable.walnuss_3,
+        imageResourceIdSq = R.drawable.walnuss_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.walnuss_3,
@@ -1423,7 +1312,7 @@ val speciesList = listOf(
                 license = "CC BY-SA 2.5",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:B%C3%B6hringer".toUri(),
                 caption = "Frucht"
-            ),
+            )
         ),
         season = Season.AUTUMN,
         isDifficult = true
@@ -1467,9 +1356,7 @@ val speciesList = listOf(
             "asset:///hummel.mp3".toUri(),
             "Flug-Geräusche",
             "CC BY-SA 3.0",
-            "Günter Tembrock",
-            "https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0594_Hummel_Fluggeraeusche".toUri(),
-            null
+            "Günter Tembrock"
         )
     ),
     SpeciesEntry(
@@ -1489,7 +1376,7 @@ val speciesList = listOf(
             "Warte am Ufer.",
             "Libellen kommen oft zurück."
         ),
-        imageResourceIdSq = R.drawable.libelle_sq,
+        imageResourceIdSq = R.drawable.libellen_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.libelle_1,
@@ -1497,8 +1384,8 @@ val speciesList = listOf(
                 url = "https://commons.wikimedia.org/wiki/File:Calopteryx_splendens,_male.jpg".toUri(),
                 license = "CC0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:FK1954".toUri(),
-                alignment = Alignment.BottomCenter,
-                caption = "Gebänderte Prachtlibelle Männchen"
+                caption = "Gebänderte Prachtlibelle Männchen",
+                alignment = Alignment.BottomCenter
             ),
             SpeciesImage(
                 resourceId = R.drawable.libelle_2,
@@ -1569,12 +1456,8 @@ val speciesList = listOf(
             text("Brennnesseln sind grüne Pflanzen mit Blättern."),
             text("Sie haben gezackte Blätter."),
             text("Sie können auf der Haut brennen."),
-            bas {
-                appendLineWithBold("Es ist", "nicht", "gefährlich.")
-            },
-            bas {
-                appendLineWithBold("Fasse sie trotzdem besser", "nicht", "an.")
-            },
+            md("Es ist **nicht** gefährlich."),
+            md("Fasse sie trotzdem besser **nicht** an."),
             text("Viele Raupen fressen Brennnesseln."),
             text("Darum sind sie wichtig für viele Tiere."),
             text("Menschen nutzen die Blätter für Tee.")
@@ -1657,7 +1540,7 @@ val speciesList = listOf(
         listOf(
             "Suche Disteln auf einer sonnigen Wiese."
         ),
-        imageResourceIdSq = R.drawable.distel_sq,
+        imageResourceIdSq = R.drawable.disteln_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.distel_1,
@@ -1670,12 +1553,12 @@ val speciesList = listOf(
             ),
             SpeciesImage(
                 resourceId = R.drawable.distel_2,
-                alignment = Alignment.TopCenter,
                 author = "Ivar Leidus",
                 url = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_-_p%C3%B5ldohakas.jpg".toUri(),
                 license = "CC BY 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Iifar".toUri(),
-                caption = "Ackerkratz-Distel"
+                caption = "Ackerkratz-Distel",
+                alignment = Alignment.TopCenter
             ),
             SpeciesImage(
                 resourceId = R.drawable.distel_3,
@@ -1685,8 +1568,6 @@ val speciesList = listOf(
                 authorUrl = "https://commons.wikimedia.org/wiki/User:AnRo0002".toUri(),
                 caption = "Weg-Distel"
             )
-
-
         ),
         season = Season.SUMMER
     ),
@@ -1739,7 +1620,7 @@ val speciesList = listOf(
             "Schau in Bäume und Sträucher.",
             "Höre auf ihren Gesang."
         ),
-        imageResourceIdSq = R.drawable.meise_sq,
+        imageResourceIdSq = R.drawable.meisen_sq,
         images = listOf(
             SpeciesImage(
                 resourceId = R.drawable.meise_1,
@@ -1768,12 +1649,10 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///meise.mp3".toUri(),
+            "asset:///meisen.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt",
-            "https://naturblick.museumfuernaturkunde.berlin/species/portrait/29132".toUri(),
-            null
+            "Frommolt"
         )
     ),
     SpeciesEntry(
@@ -1809,9 +1688,7 @@ val speciesList = listOf(
             "asset:///teichfrosch.mp3".toUri(),
             "Quaken",
             "CC BY-SA 3.0",
-            "T. Trilar (PMSL)",
-            "https://suche.tierstimmenarchiv.de".toUri(),
-            null
+            "T. Trilar (PMSL)"
         )
     ),
     SpeciesEntry(
