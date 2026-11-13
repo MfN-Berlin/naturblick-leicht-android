@@ -88,7 +88,7 @@ fun t3(todaySeason: Season): AnnotatedString {
     }
 }
 
-val otherSeasons = "Starte in einer anderen Jahres-Zeit"
+const val otherSeasons = "Starte in einer anderen Jahres-Zeit"
 
 fun tts(todaySeason: Season, currentSeason: Season): String {
     return buildString {

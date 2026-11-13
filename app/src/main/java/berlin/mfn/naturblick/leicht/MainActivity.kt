@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -138,6 +140,13 @@ sealed interface NavDest {
     object About : NavDest
 }
 
+fun NavController.navigateToTab(route: Any) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id)
+        launchSingleTop = true
+    }
+}
+
 class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -171,7 +180,8 @@ class MainActivity : ComponentActivity() {
                                 .background(MaterialTheme.colorScheme.background)
                                 .padding(contentPadding)
 
-                            navController.addOnDestinationChangedListener { _, _, _ ->
+                            val currentEntry by navController.currentBackStackEntryAsState()
+                            LaunchedEffect(currentEntry?.id) {
                                 ttsModel.stop()
                             }
 
@@ -186,7 +196,7 @@ class MainActivity : ComponentActivity() {
                                             ttsModel,
                                             seasonViewModel,
                                             onNavigateToSpeciesList = { season ->
-                                                navController.navigate(
+                                                navController.navigateToTab(
                                                     NavDest.SpeciesList(season)
                                                 )
                                             },
@@ -204,20 +214,20 @@ class MainActivity : ComponentActivity() {
                                             })
                                     }
                                     composable<NavDest.Privacy> {
-                                        PrivacyScreen(ttsModel) { navController.navigate(NavDest.Start) }
+                                        PrivacyScreen(ttsModel) { navController.navigateUp() }
                                     }
                                     composable<NavDest.Imprint> {
-                                        ImprintScreen(ttsModel) { navController.navigate(NavDest.Start) }
+                                        ImprintScreen(ttsModel) { navController.navigateUp() }
                                     }
                                     composable<NavDest.Accessibility> {
                                         AccessibilityScreen(
                                             ttsModel
-                                        ) { navController.navigate(NavDest.Start) }
+                                        ) { navController.navigateUp() }
                                     }
                                     composable<NavDest.About> {
                                         AboutScreen(
                                             ttsModel
-                                        ) { navController.navigate(NavDest.Start) }
+                                        ) { navController.navigateUp() }
                                     }
                                 }
                                 navigation<NavDest.Discover>(
@@ -235,14 +245,14 @@ class MainActivity : ComponentActivity() {
                                                     route = NavDest.SpeciesPortrait(
                                                         selectedSpecies
                                                     )
-                                                )
+                                                ) { launchSingleTop = true }
                                             },
                                             onNavigateToFieldbookPortrait = { selectedSpecies ->
                                                 navController.navigate(
                                                     route = NavDest.FieldbookPortrait(
                                                         selectedSpecies
                                                     )
-                                                )
+                                                ) { launchSingleTop = true }
                                             }
                                         )
                                     }
@@ -264,7 +274,7 @@ class MainActivity : ComponentActivity() {
                                                     route = NavDest.SpeciesDiscovered(
                                                         speciesId
                                                     )
-                                                )
+                                                ) { launchSingleTop = true }
                                             }
                                         ) {
                                             navController.navigateUp()
@@ -291,7 +301,10 @@ class MainActivity : ComponentActivity() {
                                                         discovered.speciesId
                                                     )
                                             }
-                                            navController.navigate(NavDest.SpeciesList(currentSeason))
+                                            navController.popBackStack(
+                                                NavDest.SpeciesList(currentSeason),
+                                                false
+                                            )
                                         }
                                     }
                                 }
@@ -304,10 +317,12 @@ class MainActivity : ComponentActivity() {
                                             fieldbookViewModel,
                                             ttsModel,
                                             onNavigateToFieldbookPortrait = { o ->
-                                                navController.navigate(NavDest.FieldbookPortrait(o.speciesId))
+                                                navController.navigate(NavDest.FieldbookPortrait(o.speciesId)) {
+                                                    launchSingleTop = true
+                                                }
                                             },
                                             onNavigateToSpeciesList = {
-                                                navController.navigate(
+                                                navController.navigateToTab(
                                                     NavDest.SpeciesList(currentSeason)
                                                 )
                                             }
@@ -370,7 +385,7 @@ class MainActivity : ComponentActivity() {
                         it.hasRoute(NavDest.Start::class)
                     } ?: false,
                     onClick = {
-                        navHostController.navigate(NavDest.Start)
+                        navHostController.navigateToTab(NavDest.Start)
                     }
                 )
                 NavigationBarItem(
@@ -386,7 +401,7 @@ class MainActivity : ComponentActivity() {
                         it.hasRoute(NavDest.Discover::class)
                     } ?: false,
                     onClick = {
-                        navHostController.navigate(NavDest.Discover)
+                        navHostController.navigateToTab(NavDest.Discover)
                     }
                 )
                 NavigationBarItem(
@@ -421,7 +436,7 @@ class MainActivity : ComponentActivity() {
                         it.hasRoute(NavDest.FieldBook::class)
                     } ?: false,
                     onClick = {
-                        navHostController.navigate(NavDest.FieldBook)
+                        navHostController.navigateToTab(NavDest.FieldBook)
                     }
                 )
             }
