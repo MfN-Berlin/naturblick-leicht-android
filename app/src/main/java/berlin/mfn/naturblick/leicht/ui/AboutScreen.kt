@@ -56,9 +56,12 @@ private const val developedAtMuseum = "Diese App wurde am Museum für Naturkunde
 private const val developedByTeam = "vom Team Naturblick"
 private const val developedEnd = "entwickelt."
 
-private const val cooperationIntro = "Die App entstand in Zusammenarbeit mit dem"
+private const val cooperationIntro = "Die App entstand in Zusammen-Arbeit mit dem"
 private const val cooperationOffice = "Büro für Leichte Sprache"
 private const val cooperationLebenshilfe = "der Lebenshilfe Braunschweig"
+
+private const val cooperationTintum =
+    "Tintum GbR Webdesign, Print & Barrierefreiheit unterstützte die App beim Design."
 
 private const val appDownload = "Du kannst dir auch die Naturblick App"
 private const val appDownloadEnd = "runterladen."
@@ -116,7 +119,7 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             tts = buildString {
                 appendLine(aboutTitle)
                 appendLine("$developedAtMuseum $developedByTeam $developedEnd")
-                appendLine("$cooperationIntro $cooperationOffice $cooperationLebenshilfe.")
+                appendLine("$cooperationIntro $cooperationOffice $cooperationLebenshilfe $cooperationTintum.")
                 appendLine("$appDownload $appDownloadEnd")
                 append("$appNotEasyLanguageStart $appNotEasyLanguageNot $appNotEasyLanguageEnd")
             }
@@ -140,6 +143,7 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                     },
                     inlineContent = inlineContent
                 )
+                EasyText(cooperationTintum)
                 EasyText(
                     buildAnnotatedString {
                         append(appDownload)
