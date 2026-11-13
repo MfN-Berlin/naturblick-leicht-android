@@ -914,15 +914,6 @@ val speciesList = listOf(
             ),
             SpeciesImage(
                 resourceId = R.drawable.gans_2,
-                author = "Pedalito",
-                url = "https://commons.wikimedia.org/wiki/File:Deutsche_Legegans_Portr%C3%A4t_(6).jpg".toUri(),
-                license = "CC0",
-                authorUrl = "https://commons.wikimedia.org/wiki/User:Pedalito".toUri(),
-                caption = "Deutsche Legegans",
-                alignment = BiasAlignment(0.0f, -0.4f)
-            ),
-            SpeciesImage(
-                resourceId = R.drawable.gans_3,
                 author = "PantheraLeo1359531",
                 url = "https://commons.wikimedia.org/wiki/File:Ansichten_vom_Untreusee_20250316_HOF5276_RAW-Export.jpg".toUri(),
                 license = "CC BY-SA 4.0",
