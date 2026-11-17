@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,12 +38,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import berlin.mfn.naturblick.leicht.BuildConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
@@ -156,6 +162,26 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                         append(" $appNotEasyLanguageEnd")
                     },
                     inlineContent = inlineContent
+                )
+                Text(
+                    text = buildAnnotatedString {
+                        appendLine("App-Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                        append("Fehlermeldungen an ")
+                        withLink(
+                            LinkAnnotation.Url(
+                                feedbackMailUrl("Fehlermeldung"),
+                                TextLinkStyles(
+                                    SpanStyle(
+                                        color = LocalContentColor.current,
+                                        textDecoration = TextDecoration.Underline
+                                    )
+                                )
+                            )
+                        ) {
+                            append("naturblick@mfn.berlin")
+                        }
+                    },
+                    style = MaterialTheme.typography.bodySmall
                 )
                 IconButton(
                     text = back,

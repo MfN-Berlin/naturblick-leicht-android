@@ -17,12 +17,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.withLink
+import berlin.mfn.naturblick.leicht.BuildConfig
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
+import java.net.URLEncoder
 
 const val accessibilityTitle = "Barriere-Freiheit"
+
+fun feedbackMailUrl(subject: String = "Feedback"): String {
+    val body = "App-Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n" +
+        "(bitte nicht entfernen)\n\n"
+    val encode = { text: String -> URLEncoder.encode(text, "UTF-8").replace("+", "%20") }
+    return "mailto:naturblick@mfn.berlin?subject=${encode(subject)}&body=${encode(body)}"
+}
 private val accessibilityBlocks = listOf(
     textBlock {
         line("Wir wollen die App barrierefrei zugänglich machen.")
@@ -34,7 +43,7 @@ private val accessibilityBlocks = listOf(
         line("Dann kannst du uns gerne kontaktieren.")
         paragraph()
         line {
-            withLink(LinkAnnotation.Url("mailto:naturblick@mfn.berlin")) {
+            withLink(LinkAnnotation.Url(feedbackMailUrl())) {
                 append("naturblick@mfn.berlin")
             }
         }
