@@ -39,7 +39,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -142,7 +144,8 @@ fun SplashScreen(
     onNavigateToPrivacy: () -> Unit,
     onNavigateToCopyright: () -> Unit,
     onNavigateToAccessibility: () -> Unit,
-    onNavigateToAbout: () -> Unit
+    onNavigateToAbout: () -> Unit,
+    onNavigateToFeedback: () -> Unit
 ) {
     val orientation = LocalConfiguration.current.orientation
     val layoutConfig = LocalLayoutConfig.current
@@ -240,22 +243,14 @@ fun SplashScreen(
                     }
                 }
             }
-            Section(spacing = layoutConfig.halfPadding) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    FooterLink(impressumTitle, onNavigateToCopyright)
-                    FooterLink(accessibilityTitle, onNavigateToAccessibility)
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    FooterLink(privacyTitle, onNavigateToPrivacy)
-                    FooterLink(aboutTitle, onNavigateToAbout)
-                }
-            }
+            val footerLinks = listOf(
+                feedbackTitle to onNavigateToFeedback,
+                aboutTitle to onNavigateToAbout,
+                impressumTitle to onNavigateToCopyright,
+                accessibilityTitle to onNavigateToAccessibility,
+                privacyTitle to onNavigateToPrivacy
+            )
+            FooterLinks(footerLinks)
         }
     }
 }
@@ -268,6 +263,83 @@ private fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         content = content
     )
+}
+
+/**
+ * Lays out the footer links centered in wrapping lines, with a "|" separator
+ * only between links that share a line (no separator at a line break).
+ */
+@Composable
+private fun FooterLinks(links: List<Pair<String, () -> Unit>>) {
+    val layoutConfig = LocalLayoutConfig.current
+    Layout(
+        modifier = Modifier.fillMaxWidth(),
+        content = {
+            links.forEach { (title, onClick) -> FooterLink(title, onClick) }
+            repeat(links.size - 1) {
+                Text(
+                    text = "|",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .padding(horizontal = layoutConfig.halfPadding)
+                        .clearAndSetSemantics { }
+                )
+            }
+        }
+    ) { measurables, constraints ->
+        val looseConstraints = constraints.copy(minWidth = 0, minHeight = 0)
+        val items = measurables.take(links.size).map { it.measure(looseConstraints) }
+        val separators = measurables.drop(links.size).map { it.measure(looseConstraints) }
+        val separatorWidth = separators.firstOrNull()?.width ?: 0
+        val maxWidth = constraints.maxWidth
+
+        // Greedy line breaking: each line is a list of item indices.
+        val lines = mutableListOf(mutableListOf<Int>())
+        var lineWidth = 0
+        items.forEachIndexed { index, item ->
+            val current = lines.last()
+            val needed = if (current.isEmpty()) item.width else separatorWidth + item.width
+            if (current.isNotEmpty() && lineWidth + needed > maxWidth) {
+                lines.add(mutableListOf(index))
+                lineWidth = item.width
+            } else {
+                current.add(index)
+                lineWidth += needed
+            }
+        }
+
+        val lineHeights = lines.map { line ->
+            line.maxOf { index ->
+                maxOf(items[index].height, separators.getOrNull(index)?.height ?: 0)
+            }
+        }
+        val width = if (constraints.hasBoundedWidth) maxWidth else lines.maxOf { line ->
+            line.sumOf { items[it].width } + (line.size - 1) * separatorWidth
+        }
+        val height = lineHeights.sum()
+
+        layout(width, height) {
+            var y = 0
+            lines.forEachIndexed { lineIndex, line ->
+                val lineHeight = lineHeights[lineIndex]
+                val contentWidth =
+                    line.sumOf { items[it].width } + (line.size - 1) * separatorWidth
+                var x = (width - contentWidth) / 2
+                line.forEachIndexed { position, index ->
+                    val item = items[index]
+                    item.placeRelative(x, y + (lineHeight - item.height) / 2)
+                    x += item.width
+                    if (position < line.lastIndex) {
+                        val separator = separators[index]
+                        separator.placeRelative(x, y + (lineHeight - separator.height) / 2)
+                        x += separator.width
+                    }
+                }
+                y += lineHeight
+            }
+        }
+    }
 }
 
 @Composable
