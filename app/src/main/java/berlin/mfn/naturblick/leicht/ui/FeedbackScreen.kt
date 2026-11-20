@@ -15,25 +15,63 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
+import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
+import berlin.mfn.naturblick.leicht.data.SpeciesImage
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-const val feedbackTitle = "Rückmeldung"
+const val feedbackTitle = "Feedback und Umfrage"
 
-private const val feedbackQuestion = "Du möchtest uns eine Rückmeldung geben?"
-private const val feedbackMailIntro = "Dann schreib uns gerne eine Email an"
-private const val feedbackMail = "naturblick@mfn.berlin"
+private val feedbackBlocks = listOf(
+    textBlock {
+        line("Sie können uns Feedback geben.")
+        line {
+            append("Dafür können Sie uns eine ")
+            withLink(LinkAnnotation.Url(feedbackMailUrl())) {
+                append("E-Mail")
+            }
+            append(" schreiben.")
+        }
+        line("Wenn Sie uns eine E-Mail schreiben, bekommen wir zum Beispiel:")
+        paragraph()
+        line("• Ihre E-Mail-Adresse,")
+        line("• Ihren Namen, wenn Sie ihn angeben,")
+        line("• den Inhalt Ihrer Nachricht.")
+        paragraph()
+        line("Wir nutzen diese Daten, um Ihr Feedback zu bearbeiten.")
+        line("Wir antworten Ihnen auf Ihre E-Mail.")
+        line("Wir löschen Ihre Daten, sobald sie nicht mehr benötigt werden.")
+        paragraph()
+        line("Begleit-Personen können an einer Umfrage teilnehmen.")
+        line("Für die Umfrage nutzen wir LamaPoll.")
+        line("Wir möchten wissen:")
+        paragraph()
+        line("• Wer hat die App genutzt?")
+        line("• Wie war die Nutzung der App?")
+        line("• Was war gut?")
+        line("• Was war schwierig?")
+        line("• Welche Ideen gibt es für die App?")
+        paragraph()
+        line("Die Antworten nutzen wir, um die App zu verbessern.")
+        line("Wir nutzen die Antworten auch für Berichte und Veröffentlichungen.")
+        line("Dabei veröffentlichen wir keine Namen und keine E-Mail-Adressen.")
+        line("Die Antworten werden so ausgewertet, dass einzelne Personen möglichst nicht erkannt werden können.")
+    }
+)
+
+private val feedbackImage = SpeciesImage(
+    resourceId = R.drawable.two_birds,
+    license = "CC BY-SA 4.0",
+    author = "Giles Laurent",
+    url = "https://commons.wikimedia.org/wiki/User:Giles_Laurent".toUri(),
+    authorUrl = "https://commons.wikimedia.org/wiki/User:Giles_Laurent".toUri()
+)
 
 @Composable
 fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
@@ -53,40 +91,24 @@ fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
             title = feedbackTitle,
             tts = buildString {
                 appendLine(feedbackTitle)
-                appendLine(feedbackQuestion)
-                append("$feedbackMailIntro $feedbackMail")
+                append(feedbackBlocks.ttsText)
             }
         )
         Card(modifier = Modifier.fillMaxWidth()) {
-            Column(
+            DefaultLayout(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),
-                verticalArrangement = Arrangement.spacedBy(layoutConfig.doublePadding)
+                image = feedbackImage,
+                ttsModel = ttsModel
             ) {
-                EasyText(
-                    buildAnnotatedString {
-                        appendLine(feedbackQuestion)
-                        append("$feedbackMailIntro ")
-                        withLink(
-                            LinkAnnotation.Url(
-                                feedbackMailUrl(),
-                                TextLinkStyles(
-                                    SpanStyle(
-                                        color = LocalContentColor.current,
-                                        textDecoration = TextDecoration.Underline
-                                    )
-                                )
-                            )
-                        ) {
-                            append(feedbackMail)
-                        }
-                    }
-                )
-                IconButton(
-                    text = back,
-                    resourceId = R.drawable.arrow_back_24px,
-                    onClick = toStart,
-                    colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.doublePadding)) {
+                    TextBlocks(feedbackBlocks)
+                    IconButton(
+                        text = back,
+                        resourceId = R.drawable.arrow_back_24px,
+                        onClick = toStart,
+                        colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+                    )
+                }
             }
         }
     }
