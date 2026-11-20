@@ -54,6 +54,7 @@ import androidx.navigation.toRoute
 import berlin.mfn.naturblick.leicht.data.fieldbook.FieldbookDb
 import berlin.mfn.naturblick.leicht.data.fieldbook.Observation
 import berlin.mfn.naturblick.leicht.ui.AboutScreen
+import berlin.mfn.naturblick.leicht.ui.FeedbackScreen
 import berlin.mfn.naturblick.leicht.ui.AccessibilityScreen
 import berlin.mfn.naturblick.leicht.ui.DensityScaledContent
 import berlin.mfn.naturblick.leicht.ui.FieldbookPortraitScreen
@@ -138,6 +139,9 @@ sealed interface NavDest {
 
     @Serializable
     object About : NavDest
+
+    @Serializable
+    object Feedback : NavDest
 }
 
 fun NavController.navigateToTab(route: Any) {
@@ -211,6 +215,11 @@ class MainActivity : ComponentActivity() {
                                                 navController.navigate(
                                                     NavDest.About
                                                 )
+                                            },
+                                            onNavigateToFeedback = {
+                                                navController.navigate(
+                                                    NavDest.Feedback
+                                                )
                                             })
                                     }
                                     composable<NavDest.Privacy> {
@@ -226,6 +235,11 @@ class MainActivity : ComponentActivity() {
                                     }
                                     composable<NavDest.About> {
                                         AboutScreen(
+                                            ttsModel
+                                        ) { navController.navigateUp() }
+                                    }
+                                    composable<NavDest.Feedback> {
+                                        FeedbackScreen(
                                             ttsModel
                                         ) { navController.navigateUp() }
                                     }

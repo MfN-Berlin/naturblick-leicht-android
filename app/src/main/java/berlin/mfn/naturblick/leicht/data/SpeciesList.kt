@@ -61,7 +61,7 @@ val speciesList = listOf(
         24, "Regenwürmer", Gender.MASCULINE,
         listOf(
             text("Es gibt verschiedene Regenwürmer-Arten."),
-            md("Regenwürmer haben **keine** Beine"),
+            md("Regenwürmer haben **keine** Beine."),
             text("Ihr Körper besteht aus vielen kleinen Ringen."),
             text("Sie leben im Boden."),
             text("Sie fressen abgestorbene Pflanzen."),
@@ -165,6 +165,14 @@ val speciesList = listOf(
                 license = "CC BY 4.0",
                 authorUrl = "https://www.inaturalist.org/users/59241".toUri(),
                 caption = "Kellerassel"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.assel_2,
+                author = "Kurt Kulac",
+                url = "https://commons.wikimedia.org/wiki/File:Oniscus_asellus_Furlbachtal01.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = "https://de.wikipedia.org/wiki/User:Kulac".toUri(),
+                caption = "Mauerassel"
             )
         ),
         season = Season.SPRING
@@ -245,6 +253,14 @@ val speciesList = listOf(
                 license = "CC BY-SA 4.0",
                 authorUrl = null,
                 caption = "Gänseblümchen mit weißer Blüte"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.gaensebluemchen_2,
+                author = "Krzysztof Ziarnek",
+                url = "https://commons.wikimedia.org/wiki/File:Bellis_perennis_kz07.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = "https://commons.wikimedia.org/wiki/User:Kenraiz".toUri(),
+                caption = "Blätter"
             )
         ),
         season = Season.SPRING,
@@ -281,6 +297,14 @@ val speciesList = listOf(
                 license = "CC BY-SA 3.0",
                 authorUrl = null,
                 caption = "Mehrere Huflattich-Pflanzen mit Blüten"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.huflattich_2,
+                author = "Uoaei1",
+                url = "https://commons.wikimedia.org/wiki/File:Tussilago_farfara_20160403_02.JPG".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null,
+                caption = "Blüten"
             )
         ),
         season = Season.SPRING,
@@ -581,7 +605,7 @@ val speciesList = listOf(
             text("Die Blätter sind länglich und fest."),
             text("Auch im Winter bleiben sie grün."),
             text("Misteln haben weiße, runde Beeren."),
-            md("Die Beeren sind für Menschen **giftig**"),
+            md("Die Beeren sind für Menschen **giftig**."),
             text("Viele Vögel fressen die Beeren."),
             text("So helfen sie dabei, die Samen zu verbreiten."),
             text("Misteln holen Wasser und Nähr-Stoffe aus dem Baum."),
@@ -700,6 +724,14 @@ val speciesList = listOf(
                 license = "CC BY-SA 4.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Famberhorst".toUri(),
                 caption = "Aufgebrochene, leere Frucht"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.rotbuche_3,
+                author = "Dominicus Johannes Bergsma",
+                url = "https://commons.wikimedia.org/wiki/File:Dor_blad_van_beuk_(Fagus_sylvatica)_na_langdurige_motregen_in_maart_01.jpg".toUri(),
+                license = "CC BY-SA 4.0",
+                authorUrl = null,
+                caption = "Ast"
             )
         ),
         season = Season.WINTER,
@@ -744,6 +776,14 @@ val speciesList = listOf(
                 license = "GFDL 1.3",
                 authorUrl = "https://de.wikipedia.org/wiki/Benutzer:Hans_Kadereit".toUri(),
                 caption = "Blüte"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.waldkiefer_3,
+                author = "Ramin Nakisa",
+                url = "https://commons.wikimedia.org/wiki/File:PinusSylvestrisBole.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null,
+                caption = "Rinde"
             )
         ),
         season = Season.WINTER,
@@ -781,6 +821,23 @@ val speciesList = listOf(
                 license = "CC BY-SA 2.5",
                 authorUrl = null,
                 caption = "Stieleiche mit Eicheln"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.eiche_2,
+                author = "David Gaya",
+                url = "https://commons.wikimedia.org/wiki/File:Quercus_petraea_tronc.jpg".toUri(),
+                license = "CC BY-SA 2.5",
+                authorUrl = null,
+                caption = "Rinde Traubeneiche"
+            ),
+            SpeciesImage(
+                resourceId = R.drawable.eiche_3,
+                author = "Willow",
+                url = "https://commons.wikimedia.org/wiki/File:Quercus_petraea_06.jpg".toUri(),
+                license = "CC BY-SA 3.0",
+                authorUrl = null,
+                caption = "Traubeneiche",
+                alignment = BiasAlignment(0f, -0.5f)
             )
         ),
         season = Season.AUTUMN
