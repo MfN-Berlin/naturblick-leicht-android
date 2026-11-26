@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -31,7 +30,6 @@ import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,9 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -56,6 +52,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
+import berlin.mfn.naturblick.leicht.ui.theme.sleep100
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -90,8 +87,8 @@ fun t3(todaySeason: Season): AnnotatedString {
 
 const val otherSeasons = "Starte in einer anderen Jahres-Zeit"
 
-const val yourOpinion = "Deine Meinung ist uns wichtig"
-const val yourOpinionAction = "Erfahre mehr"
+const val yourOpinion = "Wie findest du die App?"
+const val yourOpinionAction = "Sag es uns"
 
 fun tts(todaySeason: Season, currentSeason: Season): String {
     return buildString {
@@ -103,6 +100,8 @@ fun tts(todaySeason: Season, currentSeason: Season): String {
         appendLine("Möchtest du eine andere Jahreszeit entdecken?")
         appendLine("Dann drücke auf:")
         appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
+        appendLine(yourOpinion)
+        appendLine("Dann drücke auf $yourOpinionAction")
     }
 }
 
@@ -246,16 +245,18 @@ fun SplashScreen(
                     }
                 }
             }
+            Spacer(Modifier.height(flowRowVerticalPadding))
             Section(spacing = layoutConfig.halfPadding) {
                 EasyText(yourOpinion)
                 Spacer(Modifier.height(flowRowVerticalPadding))
                 IconButton(
                     yourOpinionAction,
-                    R.drawable.bird24,
+                    R.drawable.feedback,
                     onClick = { onNavigateToFeedback() },
-                    colors = buttonColors(containerColor = customColorButton)
+                    colors = buttonColors(containerColor = sleep100)
                 )
             }
+            Spacer(Modifier.height(flowRowVerticalPadding))
             Section(spacing = layoutConfig.halfPadding) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -277,7 +278,7 @@ fun SplashScreen(
 }
 
 @Composable
-private fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
+fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(spacing),

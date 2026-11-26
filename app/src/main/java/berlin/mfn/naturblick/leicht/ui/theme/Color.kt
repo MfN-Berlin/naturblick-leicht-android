@@ -14,5 +14,6 @@ val sleep700 = Color(0xFF0e3855)
 val sleep900 = Color(0xFF0b2a40)
 val customColorButton = Color(0xFFC7D96A)
 val gray = Color(0xFFD6DDE3)
+val sleep100 = Color(0xFF95D6FF)
 
 val lebenshilfeColor = Color(0xFF0B6BB4)

@@ -7,62 +7,41 @@ package berlin.mfn.naturblick.leicht.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.withLink
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.core.net.toUri
 import berlin.mfn.naturblick.leicht.R
 import berlin.mfn.naturblick.leicht.data.SpeciesImage
 import berlin.mfn.naturblick.leicht.ui.theme.LocalLayoutConfig
 import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
+import berlin.mfn.naturblick.leicht.ui.theme.sleep100
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
-const val feedbackTitle = "Feedback und Umfrage"
-
-private val feedbackBlocks = listOf(
-    textBlock {
-        line("Sie können uns Feedback geben.")
-        line {
-            append("Dafür können Sie uns eine ")
-            withLink(LinkAnnotation.Url(feedbackMailUrl())) {
-                append("E-Mail")
-            }
-            append(" schreiben.")
-        }
-        line("Wenn Sie uns eine E-Mail schreiben, bekommen wir zum Beispiel:")
-        paragraph()
-        line("• Ihre E-Mail-Adresse,")
-        line("• Ihren Namen, wenn Sie ihn angeben,")
-        line("• den Inhalt Ihrer Nachricht.")
-        paragraph()
-        line("Wir nutzen diese Daten, um Ihr Feedback zu bearbeiten.")
-        line("Wir antworten Ihnen auf Ihre E-Mail.")
-        line("Wir löschen Ihre Daten, sobald sie nicht mehr benötigt werden.")
-        paragraph()
-        line("Begleit-Personen können an einer Umfrage teilnehmen.")
-        line("Für die Umfrage nutzen wir LamaPoll.")
-        line("Wir möchten wissen:")
-        paragraph()
-        line("• Wer hat die App genutzt?")
-        line("• Wie war die Nutzung der App?")
-        line("• Was war gut?")
-        line("• Was war schwierig?")
-        line("• Welche Ideen gibt es für die App?")
-        paragraph()
-        line("Die Antworten nutzen wir, um die App zu verbessern.")
-        line("Wir nutzen die Antworten auch für Berichte und Veröffentlichungen.")
-        line("Dabei veröffentlichen wir keine Namen und keine E-Mail-Adressen.")
-        line("Die Antworten werden so ausgewertet, dass einzelne Personen möglichst nicht erkannt werden können.")
-    }
+const val feedbackHeadline = "Deine Meinung"
+const val expertsHeadline = "Für Fachkräfte und Begleit-Personen"
+const val feedbackMailSubject = "Meine Meinung zum Entdeckerspiel Naturblick"
+const val surveyUrl = "https://survey.lamapoll.de/Feedback-Entdeckerspiel-Naturblick"
+val feedbackTexts = listOf(
+    "Wie findest du die App?",
+    "Was gefällt dir?",
+    "Was ist schwierig?",
+    "Was sollen wir besser machen?"
+)
+val expertsTexts = listOf(
+    "Nutzt du die App mit einer Person oder einer Gruppe?",
+    "Dann nimm an unserer kurzen Umfrage teil."
 )
 
 private val feedbackImage = SpeciesImage(
@@ -76,6 +55,7 @@ private val feedbackImage = SpeciesImage(
 @Composable
 fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
     val layoutConfig = LocalLayoutConfig.current
+    val uriHandler = LocalUriHandler.current
 
     Column(
         modifier = Modifier
@@ -88,10 +68,21 @@ fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         DefaultHeaderLayout(
             iconId = null,
             ttsModel = ttsModel,
-            title = feedbackTitle,
+            title = feedbackHeadline,
             tts = buildString {
-                appendLine(feedbackTitle)
-                append(feedbackBlocks.ttsText)
+                appendLine(feedbackHeadline)
+                feedbackTexts.forEach {
+                    appendLine(it)
+                }
+                appendLine("Schreibe uns eine Email.")
+                appendLine("Drücke dafür auf den ersten blauen Knopf.")
+                appendLine(expertsHeadline)
+                expertsTexts.forEach {
+                    appendLine(it)
+                }
+                appendLine("Drücke dafür auf den zweiten blauen Knopf.")
+                append("Möchtest du zurück zur Startseite?")
+                append("Dann drücke den grünen Knopf.")
             }
         )
         Card(modifier = Modifier.fillMaxWidth()) {
@@ -100,13 +91,47 @@ fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 image = feedbackImage,
                 ttsModel = ttsModel
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.doublePadding)) {
-                    TextBlocks(feedbackBlocks)
+                Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)) {
+                    Section(spacing = layoutConfig.defaultPadding) {
+                        TextBlock(
+                            textBlock {
+                                feedbackTexts.forEach {
+                                    line(it)
+                                }
+                            })
+
+                        IconButton(
+                            "E-Mail schreiben",
+                            R.drawable.mail,
+                            onClick = { uriHandler.openUri(feedbackMailUrl(feedbackMailSubject)) },
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                            colors = buttonColors(containerColor = sleep100)
+                        )
+                    }
+
+                    Section(spacing = layoutConfig.defaultPadding) {
+                        TextBlock(
+                            textBlock(subtitle = expertsHeadline) {
+                                expertsTexts.forEach {
+                                    line(it)
+                                }
+                            }
+                        )
+                        IconButton(
+                            "Zur Umfrage",
+                            R.drawable.feedback,
+                            onClick = { uriHandler.openUri(surveyUrl) },
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                            colors = buttonColors(containerColor = sleep100)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(layoutConfig.defaultPadding))
                     IconButton(
                         text = back,
                         resourceId = R.drawable.arrow_back_24px,
                         onClick = toStart,
-                        colors = ButtonDefaults.buttonColors(containerColor = customColorButton)
+                        colors = buttonColors(containerColor = customColorButton)
                     )
                 }
             }
