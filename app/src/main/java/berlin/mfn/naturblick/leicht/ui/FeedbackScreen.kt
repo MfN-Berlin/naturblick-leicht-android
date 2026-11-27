@@ -41,7 +41,8 @@ val feedbackTexts = listOf(
 )
 val expertsTexts = listOf(
     "Nutzt du die App mit einer Person oder einer Gruppe?",
-    "Dann nimm an unserer kurzen Umfrage teil."
+    "Dann nimm an unserer kurzen Umfrage teil.",
+    "Mit Ihrer Teilnahme unterstützen Sie unsere Forschung am Museum für Naturkunde Berlin."
 )
 
 private val feedbackImage = SpeciesImage(
