@@ -21,7 +21,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.buttonLineHeight
 import berlin.mfn.naturblick.leicht.ui.theme.buttonTextSize
 import berlin.mfn.naturblick.leicht.ui.theme.lineHeight
 
-
+const val back = "Zurück"
 fun bas(builder: AnnotatedString.Builder.() -> Unit): AnnotatedString =
     buildAnnotatedString(builder)
 
