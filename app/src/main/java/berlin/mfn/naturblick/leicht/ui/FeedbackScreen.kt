@@ -33,12 +33,9 @@ const val feedbackHeadline = "Deine Meinung"
 const val expertsHeadline = "Für Fachkräfte und Begleit-Personen"
 const val feedbackMailSubject = "Meine Meinung zum Entdeckerspiel Naturblick"
 const val surveyUrl = "https://survey.lamapoll.de/Feedback-Entdeckerspiel-Naturblick"
-val feedbackTexts = listOf(
-    "Wie findest du die App?",
-    "Was gefällt dir?",
-    "Was ist schwierig?",
-    "Was sollen wir besser machen?"
-)
+
+val feedbackTexts = listOf("Wie findest du die App?", "Was gefällt dir?", "Was ist schwierig?", "Was sollen wir besser machen?")
+
 val expertsTexts = listOf(
     "Nutzt du die App mit einer Person oder einer Gruppe?",
     "Dann nimm an unserer kurzen Umfrage teil.",
@@ -89,11 +86,11 @@ fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         Card(modifier = Modifier.fillMaxWidth()) {
             DefaultLayout(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),
-                image = feedbackImage,
+                images = listOf(feedbackImage),
                 ttsModel = ttsModel
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)) {
-                    Section(spacing = layoutConfig.defaultPadding) {
+                    Section(spacing = layoutConfig.defaultPadding, horizontalAlignment = Alignment.Start) {
                         TextBlock(
                             textBlock {
                                 feedbackTexts.forEach {

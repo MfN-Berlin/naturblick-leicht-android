@@ -73,11 +73,6 @@ fun PortraitContent(
         AudioButton(isPlaying, s) { playing ->
             isPlaying = playing
         }
-        val leftImages = s.images.drop(1)
-        if (leftImages.isNotEmpty()) {
-            Headline(text = "Mehr Bilder", style = MaterialTheme.typography.headlineSmall)
-            ImageGallery(leftImages, ttsModel)
-        }
         BodyText(
             text = didYouDiscover(s.articleAccusative, s.name), fontWeight = FontWeight.Bold
         )
@@ -128,7 +123,7 @@ fun SpeciesPortraitScreen(
         Card {
             DefaultLayout(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),
-                image = species.images.first(),
+                images = species.images,
                 ttsModel = ttsModel
             ) {
                 PortraitContent(species, onSpeciesDiscovered, onBack, layoutConfig, ttsModel)

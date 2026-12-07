@@ -20,7 +20,7 @@ import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 @Composable
 fun DefaultLayout(
     modifier: Modifier = Modifier,
-    image: SpeciesImage,
+    images: List<SpeciesImage>,
     ttsModel: TTSViewModel,
     right: @Composable () -> Unit
 ) {
@@ -32,7 +32,7 @@ fun DefaultLayout(
             horizontalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
         ) {
             ImageGallery(
-                listOf(image),
+                images,
                 ttsModel,
                 modifier = Modifier.weight(1f, fill = false)
             )
@@ -47,7 +47,7 @@ fun DefaultLayout(
             modifier = modifier,
             verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)
         ) {
-            ImageGallery(listOf(image), ttsModel)
+            ImageGallery(images, ttsModel)
             Column {
                 right()
             }
