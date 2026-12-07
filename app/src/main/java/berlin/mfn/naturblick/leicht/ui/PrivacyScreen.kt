@@ -42,7 +42,28 @@ val privacyBlocks = listOf(
         paragraph()
         line("Lösche die App und es werden auch alle gespeicherten Daten gelöscht.")
     },
-    textBlock(subtitle = "2. Wer ist für den Datenschutz verantwortlich") {
+
+    textBlock(subtitle = "2. Rückmeldung per E-Mail") {
+        line("Du kannst uns eine E-Mail schreiben.")
+        line("Dann bekommen wir:")
+        line("• deine E -Mail - Adresse,")
+        line("• deinen Namen, wenn du ihn angibst,")
+        line("• deine Nachricht.")
+        line("Wir nutzen diese Daten, um dir zu antworten und die App zu verbessern.")
+        lineWithBold("Wir löschen die Daten, wenn wir sie", "nicht", "mehr benötigen.")
+    },
+
+    textBlock(subtitle = "3. Umfrage") {
+        line("Fach-Kräfte und Begleit-Personen können an einer freiwilligen Umfrage teilnehmen.")
+        lineWithBold("Die Umfrage wird mit", "lamaPoll", "durchgeführt.")
+        line("Beim Öffnen verlässt du die App.")
+        line("Wir nutzen die Antworten für unsere Forschung und um die App zu verbessern. ")
+        line("Name und E-Mail-Adresse können freiwillig angegeben werden.")
+        lineWithBold("Dann ist die Rückmeldung", "nicht", "anonym.")
+        line("Weitere Informationen zum Daten-Schutz stehen direkt bei der Umfrage .")
+    },
+
+    textBlock(subtitle = "4. Wer ist für den Daten-Schutz verantwortlich") {
         line("Museum für Naturkunde Berlin")
         line("Invalidenstr. 43")
         line("10115 Berlin")

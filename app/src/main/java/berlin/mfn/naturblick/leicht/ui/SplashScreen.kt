@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -31,7 +30,6 @@ import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,9 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -56,6 +52,7 @@ import berlin.mfn.naturblick.leicht.ui.theme.customColorButton
 import berlin.mfn.naturblick.leicht.ui.theme.flowRowVerticalPadding
 import berlin.mfn.naturblick.leicht.ui.theme.iconRowPadding
 import berlin.mfn.naturblick.leicht.ui.theme.logoSize
+import berlin.mfn.naturblick.leicht.ui.theme.sleep100
 import berlin.mfn.naturblick.leicht.viewmodel.SeasonViewModel
 import berlin.mfn.naturblick.leicht.viewmodel.TTSViewModel
 
@@ -90,6 +87,9 @@ fun t3(todaySeason: Season): AnnotatedString {
 
 const val otherSeasons = "Starte in einer anderen Jahres-Zeit"
 
+const val yourOpinion = "Wie findest du die App?"
+const val yourOpinionAction = "Sag es uns"
+
 fun tts(todaySeason: Season, currentSeason: Season): String {
     return buildString {
         appendLine(headline)
@@ -100,6 +100,8 @@ fun tts(todaySeason: Season, currentSeason: Season): String {
         appendLine("Möchtest du eine andere Jahreszeit entdecken?")
         appendLine("Dann drücke auf:")
         appendLine("${Season.SPRING.gername}, ${Season.SUMMER.gername}, ${Season.AUTUMN.gername} oder ${Season.WINTER.gername}")
+        appendLine(yourOpinion)
+        appendLine("Dann drücke auf $yourOpinionAction")
     }
 }
 
@@ -243,20 +245,40 @@ fun SplashScreen(
                     }
                 }
             }
-            val footerLinks = listOf(
-                feedbackTitle to onNavigateToFeedback,
-                aboutTitle to onNavigateToAbout,
-                impressumTitle to onNavigateToCopyright,
-                accessibilityTitle to onNavigateToAccessibility,
-                privacyTitle to onNavigateToPrivacy
-            )
-            FooterLinks(footerLinks)
+            Spacer(Modifier.height(flowRowVerticalPadding))
+            Section(spacing = layoutConfig.halfPadding) {
+                EasyText(yourOpinion)
+                Spacer(Modifier.height(flowRowVerticalPadding))
+                IconButton(
+                    yourOpinionAction,
+                    R.drawable.feedback,
+                    onClick = { onNavigateToFeedback() },
+                    colors = buttonColors(containerColor = sleep100)
+                )
+            }
+            Spacer(Modifier.height(flowRowVerticalPadding))
+            Section(spacing = layoutConfig.halfPadding) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    FooterLink(impressumTitle, onNavigateToCopyright)
+                    FooterLink(accessibilityTitle, onNavigateToAccessibility)
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    FooterLink(privacyTitle, onNavigateToPrivacy)
+                    FooterLink(aboutTitle, onNavigateToAbout)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
+fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(spacing),
@@ -265,82 +287,6 @@ private fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
     )
 }
 
-/**
- * Lays out the footer links centered in wrapping lines, with a "|" separator
- * only between links that share a line (no separator at a line break).
- */
-@Composable
-private fun FooterLinks(links: List<Pair<String, () -> Unit>>) {
-    val layoutConfig = LocalLayoutConfig.current
-    Layout(
-        modifier = Modifier.fillMaxWidth(),
-        content = {
-            links.forEach { (title, onClick) -> FooterLink(title, onClick) }
-            repeat(links.size - 1) {
-                Text(
-                    text = "|",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .padding(horizontal = layoutConfig.halfPadding)
-                        .clearAndSetSemantics { }
-                )
-            }
-        }
-    ) { measurables, constraints ->
-        val looseConstraints = constraints.copy(minWidth = 0, minHeight = 0)
-        val items = measurables.take(links.size).map { it.measure(looseConstraints) }
-        val separators = measurables.drop(links.size).map { it.measure(looseConstraints) }
-        val separatorWidth = separators.firstOrNull()?.width ?: 0
-        val maxWidth = constraints.maxWidth
-
-        // Greedy line breaking: each line is a list of item indices.
-        val lines = mutableListOf(mutableListOf<Int>())
-        var lineWidth = 0
-        items.forEachIndexed { index, item ->
-            val current = lines.last()
-            val needed = if (current.isEmpty()) item.width else separatorWidth + item.width
-            if (current.isNotEmpty() && lineWidth + needed > maxWidth) {
-                lines.add(mutableListOf(index))
-                lineWidth = item.width
-            } else {
-                current.add(index)
-                lineWidth += needed
-            }
-        }
-
-        val lineHeights = lines.map { line ->
-            line.maxOf { index ->
-                maxOf(items[index].height, separators.getOrNull(index)?.height ?: 0)
-            }
-        }
-        val width = if (constraints.hasBoundedWidth) maxWidth else lines.maxOf { line ->
-            line.sumOf { items[it].width } + (line.size - 1) * separatorWidth
-        }
-        val height = lineHeights.sum()
-
-        layout(width, height) {
-            var y = 0
-            lines.forEachIndexed { lineIndex, line ->
-                val lineHeight = lineHeights[lineIndex]
-                val contentWidth =
-                    line.sumOf { items[it].width } + (line.size - 1) * separatorWidth
-                var x = (width - contentWidth) / 2
-                line.forEachIndexed { position, index ->
-                    val item = items[index]
-                    item.placeRelative(x, y + (lineHeight - item.height) / 2)
-                    x += item.width
-                    if (position < line.lastIndex) {
-                        val separator = separators[index]
-                        separator.placeRelative(x, y + (lineHeight - separator.height) / 2)
-                        x += separator.width
-                    }
-                }
-                y += lineHeight
-            }
-        }
-    }
-}
 
 @Composable
 private fun FooterLink(text: String, onClick: () -> Unit) {
