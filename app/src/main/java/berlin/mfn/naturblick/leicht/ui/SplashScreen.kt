@@ -212,7 +212,10 @@ fun SplashScreen(
                 IconButton(
                     "Starte im ${todaySeason.gername}",
                     R.drawable.bird24,
-                    onClick = { onNavigateToSpeciesList(todaySeason) },
+                    onClick = {
+                        seasonViewModel.setSeason(todaySeason)
+                        onNavigateToSpeciesList(todaySeason)
+                      },
                     colors = buttonColors(containerColor = customColorButton)
                 )
             }
