@@ -215,7 +215,7 @@ fun SplashScreen(
                     onClick = {
                         seasonViewModel.setSeason(todaySeason)
                         onNavigateToSpeciesList(todaySeason)
-                      },
+                    },
                     colors = buttonColors(containerColor = customColorButton)
                 )
             }
@@ -281,11 +281,15 @@ fun SplashScreen(
 }
 
 @Composable
-fun Section(spacing: Dp, content: @Composable ColumnScope.() -> Unit) {
+fun Section(
+    spacing: Dp,
+    horizontalAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
+    content: @Composable ColumnScope.() -> Unit
+) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(spacing),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = horizontalAlignment,
         content = content
     )
 }
