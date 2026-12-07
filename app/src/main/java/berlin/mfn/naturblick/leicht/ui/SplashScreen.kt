@@ -210,9 +210,9 @@ fun SplashScreen(
                 EasyText(t3(todaySeason = todaySeason))
                 Spacer(Modifier.height(flowRowVerticalPadding))
                 IconButton(
-                    "Starte im ${season.value.gername}",
+                    "Starte im ${todaySeason.gername}",
                     R.drawable.bird24,
-                    onClick = { onNavigateToSpeciesList(season.value) },
+                    onClick = { onNavigateToSpeciesList(todaySeason) },
                     colors = buttonColors(containerColor = customColorButton)
                 )
             }
