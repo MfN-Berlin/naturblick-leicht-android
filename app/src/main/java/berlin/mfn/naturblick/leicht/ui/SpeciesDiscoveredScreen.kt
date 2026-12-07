@@ -138,7 +138,7 @@ fun SpeciesDiscoveredScreen(
             Card {
                 DefaultLayout(
                     modifier = Modifier.padding(layoutConfig.defaultPadding),
-                    image = species.images.first(),
+                    images = species.images,
                     ttsModel = ttsModel
                 ) {
                     Content(species, count ?: 0, countTotal ?: 0, layoutConfig, onReturn, onUndo)

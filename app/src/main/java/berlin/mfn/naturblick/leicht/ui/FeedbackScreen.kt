@@ -89,7 +89,7 @@ fun FeedbackScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
         Card(modifier = Modifier.fillMaxWidth()) {
             DefaultLayout(
                 modifier = Modifier.padding(layoutConfig.defaultPadding),
-                image = feedbackImage,
+                images = listOf(feedbackImage),
                 ttsModel = ttsModel
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.defaultPadding)) {

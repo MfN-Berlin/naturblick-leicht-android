@@ -99,7 +99,7 @@ fun FieldbookPortraitScreen(
                 iconTint = Color.Unspecified
             )
             DefaultLayout(
-                image = species.images.first(),
+                images = species.images,
                 ttsModel = ttsModel
             ) {
                 Content(species, observation, layoutConfig, ttsModel, onReturn, onUndo)
@@ -123,11 +123,6 @@ private fun Content(
         Div(species.name, species.description, layoutConfig)
         AudioButton(isPlaying, species) { playing ->
             isPlaying = playing
-        }
-        val leftImages = species.images.drop(1)
-        if (leftImages.isNotEmpty()) {
-            Headline(text = "Mehr Bilder", style = MaterialTheme.typography.headlineSmall)
-            ImageGallery(leftImages, ttsModel)
         }
         observation?.let {
             Column(verticalArrangement = Arrangement.spacedBy(layoutConfig.halfPadding)) {
