@@ -43,8 +43,7 @@ fun PortraitContent(
     s: SpeciesEntry,
     onSpeciesDiscovered: (Int) -> Unit,
     back: () -> Unit,
-    layoutConfig: LayoutConfig,
-    ttsModel: TTSViewModel
+    layoutConfig: LayoutConfig
 ) {
     var isPlaying by remember { mutableStateOf(false) }
     Column(
@@ -126,7 +125,7 @@ fun SpeciesPortraitScreen(
                 images = species.images,
                 ttsModel = ttsModel
             ) {
-                PortraitContent(species, onSpeciesDiscovered, onBack, layoutConfig, ttsModel)
+                PortraitContent(species, onSpeciesDiscovered, onBack, layoutConfig)
             }
         }
     }
