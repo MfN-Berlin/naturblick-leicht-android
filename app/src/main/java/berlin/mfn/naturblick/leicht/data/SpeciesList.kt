@@ -222,8 +222,8 @@ val speciesList = listOf(
             "asset:///schwalbe.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt"
-        )
+            "Dr. Karl Frommolt",
+            "Todo"        )
     ),
     SpeciesEntry(
         37, "Gänseblümchen", Gender.NEUTRUM,
@@ -354,8 +354,8 @@ val speciesList = listOf(
             "asset:///star.mp3".toUri(),
             "Schwarm-Laute",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Todo"        )
     ),
     SpeciesEntry(
         30, "Bachstelze", Gender.FEMININE,
@@ -399,8 +399,8 @@ val speciesList = listOf(
             "asset:///bachstelze.mp3".toUri(),
             "Gesang und Flugrufe",
             "CC BY-SA 3.0",
-            "Tembrock und Frommolt"
-        )
+            "Tembrock und Frommolt",
+            "Todo"        )
     ),
     SpeciesEntry(
         31, "Specht", Gender.MASCULINE,
@@ -450,8 +450,8 @@ val speciesList = listOf(
             "asset:///specht.mp3".toUri(),
             "Rufe und Trommeln",
             "CC BY-SA 3.0",
-            "Gnensch/Conrads"
-        )
+            "Gnensch/Conrads",
+            "Todo"        )
     ),
     SpeciesEntry(
         32, "Ente", Gender.FEMININE,
@@ -507,8 +507,8 @@ val speciesList = listOf(
             "asset:///ente.mp3".toUri(),
             "Schnattern",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Todo"        )
     ),
     SpeciesEntry(
         33, "Krähe", Gender.FEMININE,
@@ -549,10 +549,10 @@ val speciesList = listOf(
         season = Season.WINTER,
         audioAsset = AudioAsset(
             "asset:///kraehe.mp3".toUri(),
-            "Rufe",
+            "Rufe einer Nebelkrähe",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt"
-        )
+            "Dr. Karl Frommolt",
+            "Todo"        )
     ),
     SpeciesEntry(
         38, "Erle", Gender.FEMININE,
@@ -684,8 +684,8 @@ val speciesList = listOf(
             "asset:///amsel.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Todo"        )
     ),
     SpeciesEntry(
         35, "Rotbuche", Gender.FEMININE,
@@ -837,7 +837,7 @@ val speciesList = listOf(
                 license = "CC BY-SA 3.0",
                 authorUrl = null,
                 caption = "Traubeneiche",
-                alignment = BiasAlignment(0f, -0.5f)
+                alignment = BiasAlignment(0.0f, -0.5f)
             )
         ),
         season = Season.AUTUMN
@@ -983,8 +983,8 @@ val speciesList = listOf(
             "asset:///gans.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt"
-        )
+            "Frommolt",
+            "Graugans"        )
     ),
     SpeciesEntry(
         13, "Weiden", Gender.FEMININE,
@@ -1086,8 +1086,8 @@ val speciesList = listOf(
             "asset:///igel.mp3".toUri(),
             "Schnaufen und Boxen",
             "CC BY-SA 3.0",
-            "Tembrock"
-        )
+            "Tembrock",
+            "Todo")
     ),
     SpeciesEntry(
         18, "Rotfuchs", Gender.MASCULINE,
@@ -1144,8 +1144,8 @@ val speciesList = listOf(
             "asset:///rotfuchs.mp3".toUri(),
             "Fuchsruf",
             "CC BY-SA 3.0",
-            "Gnensch"
-        )
+            "Gnensch",
+            "Todo"        )
     ),
     SpeciesEntry(
         17, "Eichhörnchen", Gender.NEUTRUM,
@@ -1203,8 +1203,8 @@ val speciesList = listOf(
             "asset:///eichhoernchen.mp3".toUri(),
             "Keckern",
             "CC BY-SA 3.0",
-            "Gnensch"
-        )
+            "Gnensch",
+            "Todo"        )
     ),
     SpeciesEntry(
         16, "Rotkehlchen", Gender.NEUTRUM,
@@ -1262,8 +1262,8 @@ val speciesList = listOf(
             "asset:///rotkehlchen.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt"
-        )
+            "Frommolt",
+            "Todo"        )
     ),
     SpeciesEntry(
         15, "Rosskastanie", Gender.FEMININE,
@@ -1404,8 +1404,8 @@ val speciesList = listOf(
             "asset:///hummel.mp3".toUri(),
             "Flug-Geräusche",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Todo"        )
     ),
     SpeciesEntry(
         2, "Libellen", Gender.FEMININE,
@@ -1700,8 +1700,8 @@ val speciesList = listOf(
             "asset:///meisen.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt"
-        )
+            "Frommolt",
+            "Todo"        )
     ),
     SpeciesEntry(
         21, "Teichfrosch", Gender.MASCULINE,
@@ -1736,8 +1736,8 @@ val speciesList = listOf(
             "asset:///teichfrosch.mp3".toUri(),
             "Quaken",
             "CC BY-SA 3.0",
-            "T. Trilar (PMSL)"
-        )
+            "T. Trilar (PMSL)",
+            "Todo"        )
     ),
     SpeciesEntry(
         22, "Tagpfauenauge", Gender.NEUTRUM,

@@ -17,7 +17,8 @@ data class AudioAsset(
     val uri: Uri,
     val name: String,
     val license: String,
-    val author: String
+    val author: String,
+    val caption: String
 ) {
     val copyright: Copyright
         get() = Copyright(license, author, AUDIO_SOURCE_URL, null)

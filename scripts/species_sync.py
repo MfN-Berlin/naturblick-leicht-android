@@ -55,6 +55,7 @@ class Audio:
     name: str
     license: str
     author: str
+    caption: str
 
 
 def slug(name):
@@ -329,7 +330,7 @@ def read_kotlin(path=SPECIES_LIST):
             ))
         audio = a.get("audioAsset")
         if audio is not None and not (isinstance(audio, Ref) and audio.name == "null"):
-            c = bind(audio, ["uri", "name", "license", "author"])
+            c = bind(audio, ["uri", "name", "license", "author", "caption"])
             audio_file = as_str(c["uri"], what).removeprefix("asset:///")
             if audio_file != s.audio_file:
                 raise DataError(f"{what}: Audio-Datei muss {s.audio_file} heißen, ist {audio_file}")
@@ -337,6 +338,7 @@ def read_kotlin(path=SPECIES_LIST):
                 name=as_str(c["name"], what),
                 license=as_str(c["license"], what),
                 author=as_str(c["author"], what),
+                caption=as_str(c["caption"], what)
             )
         species.append(s)
     return species
@@ -410,7 +412,8 @@ def render_kotlin(species):
                 f"            {kuri('asset:///' + s.audio_file)},",
                 f"            {kstr(a.name)},",
                 f"            {kstr(a.license)},",
-                f"            {kstr(a.author)}",
+                f"            {kstr(a.author)},",
+                f"            {kstr(a.caption)}"
                 "        )",
             ]
         lines.append("    )")
@@ -450,13 +453,13 @@ SHEET_SPECIES = "Arten"
 SHEET_TEXTS = "Texte"
 SHEET_IMAGES = "Bilder"
 
-COLS_SPECIES = ["ID", "Name", "Artikel", "Jahreszeit", "Schwer", "Audio Titel", "Audio Autor", "Audio Lizenz"]
+COLS_SPECIES = ["ID", "Name", "Artikel", "Jahreszeit", "Schwer", "Audio Titel", "Audio Autor", "Audio Lizenz", "Audio Artname"]
 COLS_TEXTS = ["ID", "Art", "Typ", "Text"]
 COLS_IMAGES = ["ID", "Art", "Datei", "Bildunterschrift", "Autor", "Autor-URL", "Quelle", "Lizenz", "Ausrichtung"]
 
 WIDTHS = {"ID": 6, "Name": 18, "Art": 18, "Artikel": 9, "Jahreszeit": 12, "Schwer": 9, "Typ": 14,
           "Text": 90, "Datei": 22, "Bildunterschrift": 32, "Autor": 26,
-          "Ausrichtung": 13, "Lizenz": 16, "Audio Lizenz": 16}
+          "Ausrichtung": 13, "Lizenz": 16, "Audio Lizenz": 16, "Audio Artname": 16}
 
 HELP = [
     ("So funktioniert die Tabelle", None),
@@ -516,7 +519,7 @@ def write_excel(species, path):
     ws = wb.create_sheet(SHEET_SPECIES)
     add_table(ws, "Arten", COLS_SPECIES, [
         [s.id, s.name, GENDERS[s.gender], SEASONS[s.season], YES if s.difficult else NO,
-         *((s.audio.name, s.audio.author, s.audio.license) if s.audio else [None] * 3)]
+         *((s.audio.name, s.audio.author, s.audio.license, s.audio.caption) if s.audio else [None] * 3)]
         for s in species
     ])
     add_choice(ws, COLS_SPECIES, "Artikel", list(GENDERS.values()))
@@ -669,14 +672,14 @@ def read_excel(path):
             report.error(where, f"„{s.name}“ und „{same_slug.name}“ ergeben denselben Dateinamen „{slug(s.name)}“")
         if not drawable_exists(s.image_sq):
             report.error(where, f"quadratisches Bild „{s.image_sq}“ fehlt in res/drawable* (Name kommt aus dem Artnamen)")
-        audio_cols = ["Audio Titel", "Audio Autor", "Audio Lizenz"]
+        audio_cols = ["Audio Titel", "Audio Autor", "Audio Lizenz", "Audio Artname"]
         if any(r[c] for c in audio_cols):
             for c in audio_cols:
                 if r[c] is None:
                     report.error(where, f"„{c}“ fehlt (Audio ist nur teilweise ausgefüllt)")
             if not (ASSETS_DIR / s.audio_file).exists():
                 report.error(where, f"Audio-Datei „{s.audio_file}“ fehlt in app/src/main/assets (Name kommt aus dem Artnamen)")
-            s.audio = Audio(r["Audio Titel"] or "", r["Audio Lizenz"] or "", r["Audio Autor"] or "")
+            s.audio = Audio(r["Audio Titel"] or "", r["Audio Lizenz"] or "", r["Audio Autor"] or "", r["Audio Artname"] or "")
         elif (ASSETS_DIR / s.audio_file).exists():
             report.warn(where, f"{s.audio_file} liegt in assets, aber Audio Titel/Autor/Lizenz sind leer – kein Ton in der App")
         species.append(s)
