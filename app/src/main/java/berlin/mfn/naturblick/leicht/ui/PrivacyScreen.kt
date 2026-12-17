@@ -68,14 +68,38 @@ val privacyBlocks = listOf(
         line("Invalidenstr. 43")
         line("10115 Berlin")
         paragraph()
+        line("Vertreten durch:")
+        line("Prof. Dr. Johannes Vogel")
+        line("General-Direktor des Museums für Naturkunde Berlin")
+        line {
+            append("E-Mail: ")
+            withLink(LinkAnnotation.Url("mailto:johannes.vogel@mfn.berlin")) {
+                append("johannes.vogel@mfn.berlin")
+            }
+        }
+        line("Telefon: +49 30 889140-8544")
+        paragraph()
         line("Datenschutzbeauftragter des Museums für Naturkunde:")
-        line("Tel.: +49 30 889140 - 8440")
         line {
             append("E-Mail: ")
             withLink(LinkAnnotation.Url("mailto:datenschutz@mfn.berlin")) {
                 append("datenschutz@mfn.berlin")
             }
         }
+        line("Telefon: +49 30 889140-8440")
+    },
+
+    textBlock(subtitle = "5. Welche Rechte hast du?") {
+        line("Du kannst deine Einwilligung jederzeit zurücknehmen.")
+        line("Du kannst uns fragen, welche Daten wir von dir gespeichert haben.")
+        line("Du kannst verlangen:")
+        paragraph()
+        line("• Wir sollen falsche Daten verbessern.")
+        line("• Wir sollen deine Daten löschen.")
+        line("• Wir sollen deine Daten nur noch eingeschränkt nutzen.")
+        line("• Wir sollen dir deine Daten übergeben.")
+        paragraph()
+        line("Du kannst dich bei der Berliner Beauftragten für Daten-Schutz beschweren.")
     }
 )
 
