@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -273,6 +274,11 @@ fun FullscreenImageDialog(
                         )
                         .padding(layoutConfig.defaultPadding)
                 )
+                DisposableEffect(imageId) {
+                    onDispose {
+                        ttsModel.stop()
+                    }
+                }
             }
         }
     }

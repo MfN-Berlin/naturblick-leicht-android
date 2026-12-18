@@ -45,7 +45,7 @@ fun AudioButton(isPlaying: Boolean, s: SpeciesEntry, setIsPlaying: (Boolean) -> 
             Icon(
                 painter = painterResource(if (isPlaying) R.drawable.outline_stop_circle_24 else R.drawable.outline_play_circle_24),
                 contentDescription = null,
-                modifier = Modifier.size(ButtonDefaults.MediumIconSize)
+                modifier = Modifier.size(ButtonDefaults.LargeIconSize)
             )
             Spacer(modifier = Modifier.width(ButtonDefaults.MediumIconSpacing))
             ButtonText(if (isPlaying) "Stoppen" else "${asset.name} anhören")
