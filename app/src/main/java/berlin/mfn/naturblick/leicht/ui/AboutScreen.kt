@@ -165,7 +165,7 @@ fun AboutScreen(ttsModel: TTSViewModel, toStart: () -> Unit) {
                 )
                 Text(
                     text = buildAnnotatedString {
-                        appendLine("App-Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                        appendLine("App-Version: ${BuildConfig.VERSION_NAME}")
                         append("Fehlermeldungen an ")
                         withLink(
                             LinkAnnotation.Url(

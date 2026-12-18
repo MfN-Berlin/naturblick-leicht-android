@@ -27,7 +27,7 @@ import java.net.URLEncoder
 const val accessibilityTitle = "Barriere-Freiheit"
 
 fun feedbackMailUrl(subject: String = "Feedback"): String {
-    val body = "App-Version: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n" +
+    val body = "App-Version: ${BuildConfig.VERSION_NAME}\n" +
         "(bitte nicht entfernen)\n\n"
     val encode = { text: String -> URLEncoder.encode(text, "UTF-8").replace("+", "%20") }
     return "mailto:naturblick@mfn.berlin?subject=${encode(subject)}&body=${encode(body)}"
