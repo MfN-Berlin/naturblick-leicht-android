@@ -22,6 +22,7 @@ import java.util.Locale
 class TTSViewModel(app: Application) : AndroidViewModel(app), TextToSpeech.OnInitListener {
     private val tts = TextToSpeech(app, this)
     val available = MutableStateFlow(false)
+    val isPlaying = MutableStateFlow(false)
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
@@ -30,25 +31,24 @@ class TTSViewModel(app: Application) : AndroidViewModel(app), TextToSpeech.OnIni
                 tts.language = Locale.GERMAN
                 tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     override fun onDone(utteranceId: String?) {
-                        available.update { true }
+                        isPlaying.update { false }
                     }
 
                     override fun onError(utteranceId: String?) {
-                        available.update { false }
+                        isPlaying.update { false }
                     }
 
                     override fun onError(utteranceId: String?, errorCode: Int) {
-                        available.update { false }
+                        isPlaying.update { false }
                     }
 
                     override fun onStop(utteranceId: String?, interrupted: Boolean) {
-                        available.update { true }
+                        isPlaying.update { false }
                     }
 
                     override fun onStart(utteranceId: String?) {
-                        available.update { false }
+                        isPlaying.update { true }
                     }
-
                 })
                 available.update { true }
             }
@@ -66,4 +66,5 @@ class TTSViewModel(app: Application) : AndroidViewModel(app), TextToSpeech.OnIni
     override fun onCleared() {
         tts.shutdown()
     }
+
 }
