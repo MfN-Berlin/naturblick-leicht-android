@@ -1,6 +1,6 @@
 # Contributing to naturblick-leicht
 
-First off, thanks for taking the time to contribute! The following is a set of guidelines for contributing to naturblick-android, which is hosted [under](https://github.com/MfN-Berlin/naturblick-leicht-android) on GitHub.
+First off, thanks for taking the time to contribute! The following is a set of guidelines for contributing to naturblick-leicht-android, which is hosted [under](https://github.com/MfN-Berlin/naturblick-leicht-android) on GitHub.
 
 ## How Can I Contribute?
 
