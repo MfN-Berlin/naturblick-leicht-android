@@ -203,6 +203,7 @@ private fun LeftImage(
 fun FullscreenImageDialog(
     imageId: Int,
     ttsModel: TTSViewModel,
+    caption: String?,
     onDismiss: () -> Unit
 ) {
     val layoutConfig = LocalLayoutConfig.current
@@ -265,8 +266,9 @@ fun FullscreenImageDialog(
                         .padding(layoutConfig.defaultPadding),
                     colors = buttonColors(containerColor = customColorButton)
                 )
+                val tts = "Du kannst das Bild größer machen.\nLege dazu 2 Finger auf das Bild.\nZiehe die Finger auseinander.\nMit einem Finger verschiebst du das Bild.\nDrücke auf den grünen Knopf und das Bild schließt sich."
                 TTSButton(
-                    "Du kannst das Bild größer machen.\nLege dazu 2 Finger auf das Bild.\nZiehe die Finger auseinander.\nMit einem Finger verschiebst du das Bild.\nDrücke auf den grünen Knopf und das Bild schließt sich.",
+                    caption?.let { it + "\n\n" + tts} ?: tts,
                     ttsModel,
                     modifier = Modifier
                         .align(
@@ -292,14 +294,15 @@ fun ImageGallery(
 ) {
     var fullscreen by remember { mutableStateOf(false) }
     val pagerState = rememberPagerState { images.size }
+    val caption = images[pagerState.currentPage].caption
     if (fullscreen) {
         FullscreenImageDialog(
             imageId = images[pagerState.currentPage].resourceId,
             ttsModel,
+            caption,
             onDismiss = { fullscreen = false }
         )
     }
-    val caption = images[pagerState.currentPage].caption
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(LocalLayoutConfig.current.halfPadding / 2)
