@@ -219,11 +219,11 @@ val speciesList = listOf(
         ),
         season = Season.SPRING,
         audioAsset = AudioAsset(
-            "asset:///schwalbe.mp3".toUri(),
-            "Gesang",
+            "asset:///bird_68754a34_eaf021e1c0.mp3".toUri(),
+            "Rufe",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt"
-        )
+            "Dr. Karl Frommolt",
+            "Mehlschwalbe")
     ),
     SpeciesEntry(
         37, "Gänseblümchen", Gender.NEUTRUM,
@@ -351,11 +351,11 @@ val speciesList = listOf(
         season = Season.SPRING,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///star.mp3".toUri(),
+            "asset:///bird_33905da8_c19adc870e.mp3".toUri(),
             "Schwarm-Laute",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Star"        )
     ),
     SpeciesEntry(
         30, "Bachstelze", Gender.FEMININE,
@@ -396,11 +396,11 @@ val speciesList = listOf(
         season = Season.SPRING,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///bachstelze.mp3".toUri(),
+            "asset:///bird_7c55cfb3_ff29b483fc.mp3".toUri(),
             "Gesang und Flugrufe",
             "CC BY-SA 3.0",
-            "Tembrock und Frommolt"
-        )
+            "Tembrock und Frommolt",
+            "Bachstelze")
     ),
     SpeciesEntry(
         31, "Specht", Gender.MASCULINE,
@@ -447,11 +447,11 @@ val speciesList = listOf(
         ),
         season = Season.WINTER,
         audioAsset = AudioAsset(
-            "asset:///specht.mp3".toUri(),
+            "asset:///bird_a19936ec_56e00534ce.mp3".toUri(),
             "Rufe und Trommeln",
             "CC BY-SA 3.0",
-            "Gnensch/Conrads"
-        )
+            "Gnensch/Conrads",
+            "Buntspecht")
     ),
     SpeciesEntry(
         32, "Ente", Gender.FEMININE,
@@ -504,11 +504,11 @@ val speciesList = listOf(
         ),
         season = Season.WINTER,
         audioAsset = AudioAsset(
-            "asset:///ente.mp3".toUri(),
+            "asset:///bird_256abe19_f10bfb2ead.mp3".toUri(),
             "Schnattern",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Stockente")
     ),
     SpeciesEntry(
         33, "Krähe", Gender.FEMININE,
@@ -548,11 +548,11 @@ val speciesList = listOf(
         ),
         season = Season.WINTER,
         audioAsset = AudioAsset(
-            "asset:///kraehe.mp3".toUri(),
-            "Rufe",
+            "asset:///bird_a3b9de46_201af0c596.mp3".toUri(),
+            "Rufe im Flug",
             "CC BY-SA 3.0",
-            "Dr. Karl Frommolt"
-        )
+            "Dr. Karl Frommolt",
+            "Nebelkrähe")
     ),
     SpeciesEntry(
         38, "Erle", Gender.FEMININE,
@@ -681,11 +681,11 @@ val speciesList = listOf(
         season = Season.WINTER,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///amsel.mp3".toUri(),
+            "asset:///bird_838e3f1b_8a478feb20.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Amsel")
     ),
     SpeciesEntry(
         35, "Rotbuche", Gender.FEMININE,
@@ -837,7 +837,7 @@ val speciesList = listOf(
                 license = "CC BY-SA 3.0",
                 authorUrl = null,
                 caption = "Traubeneiche",
-                alignment = BiasAlignment(0f, -0.5f)
+                alignment = BiasAlignment(0.0f, -0.5f)
             )
         ),
         season = Season.AUTUMN
@@ -980,11 +980,11 @@ val speciesList = listOf(
         ),
         season = Season.AUTUMN,
         audioAsset = AudioAsset(
-            "asset:///gans.mp3".toUri(),
-            "Gesang",
+            "asset:///bird_82d519a6_2e6da5519e.mp3".toUri(),
+            "Rufe",
             "CC BY-SA 3.0",
-            "Frommolt"
-        )
+            "Frommolt",
+            "Graugans")
     ),
     SpeciesEntry(
         13, "Weiden", Gender.FEMININE,
@@ -1083,11 +1083,11 @@ val speciesList = listOf(
         season = Season.AUTUMN,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///igel.mp3".toUri(),
+            "asset:///mammal_89969ab6_a9603da514.mp3".toUri(),
             "Schnaufen und Boxen",
             "CC BY-SA 3.0",
-            "Tembrock"
-        )
+            "Tembrock",
+            "Braunbrustigel")
     ),
     SpeciesEntry(
         18, "Rotfuchs", Gender.MASCULINE,
@@ -1141,11 +1141,11 @@ val speciesList = listOf(
         season = Season.AUTUMN,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///rotfuchs.mp3".toUri(),
-            "Fuchsruf",
+            "asset:///mammal_f1bf7715_c145d4e374.mp3".toUri(),
+            "Laute während der Ranzzeit",
             "CC BY-SA 3.0",
-            "Gnensch"
-        )
+            "Gnensch",
+            "Rotfuchs")
     ),
     SpeciesEntry(
         17, "Eichhörnchen", Gender.NEUTRUM,
@@ -1200,11 +1200,11 @@ val speciesList = listOf(
         season = Season.AUTUMN,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///eichhoernchen.mp3".toUri(),
-            "Keckern",
+            "asset:///mammal_0214773c_b7cc2f6120.mp3".toUri(),
+            "Kontaktlaute",
             "CC BY-SA 3.0",
-            "Gnensch"
-        )
+            "Gnensch",
+            "Eichhörnchen")
     ),
     SpeciesEntry(
         16, "Rotkehlchen", Gender.NEUTRUM,
@@ -1259,11 +1259,11 @@ val speciesList = listOf(
         season = Season.AUTUMN,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///rotkehlchen.mp3".toUri(),
+            "asset:///bird_e60cfe67_66aeb1cc25.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt"
-        )
+            "Frommolt",
+            "Rotkehlchen")
     ),
     SpeciesEntry(
         15, "Rosskastanie", Gender.FEMININE,
@@ -1404,8 +1404,8 @@ val speciesList = listOf(
             "asset:///hummel.mp3".toUri(),
             "Flug-Geräusche",
             "CC BY-SA 3.0",
-            "Günter Tembrock"
-        )
+            "Günter Tembrock",
+            "Hummel")//TODO
     ),
     SpeciesEntry(
         2, "Libellen", Gender.FEMININE,
@@ -1697,21 +1697,21 @@ val speciesList = listOf(
         ),
         season = Season.SUMMER,
         audioAsset = AudioAsset(
-            "asset:///meisen.mp3".toUri(),
+            "asset:///bird_19b17548_e8319e41c8.mp3".toUri(),
             "Gesang",
             "CC BY-SA 3.0",
-            "Frommolt"
-        )
+            "Frommolt",
+            "Kohlmeise")
     ),
     SpeciesEntry(
-        21, "Teichfrosch", Gender.MASCULINE,
+        21, "Kleiner Wasserfrosch", Gender.MASCULINE,
         listOf(
             text("Er ist meistens grün und hat dunkle Flecken auf dem Rücken."),
             text("Er hat lange Hinterbeine."),
             text("Damit kann er weit springen."),
             text("Seine Füße helfen ihm beim Schwimmen."),
             text("Bei Gefahr springt er schnell ins Wasser."),
-            text("Teichfrösche fressen Insekten und andere kleine Tiere."),
+            text("Kleiner Wasserfrösche fressen Insekten und andere kleine Tiere."),
             text("Die Männchen quaken und rufen im Sommer die Weibchen.")
         ),
         listOf(
@@ -1719,25 +1719,25 @@ val speciesList = listOf(
             "Oft hört man den Frosch zuerst.",
             "Zwischen den Pflanzen ist er gut versteckt."
         ),
-        imageResourceIdSq = R.drawable.teichfrosch_sq,
+        imageResourceIdSq = R.drawable.kleinerwasserfrosch_sq,
         images = listOf(
             SpeciesImage(
-                resourceId = R.drawable.teichfrosch_pan,
+                resourceId = R.drawable.kleinerwasserfrosch_pan,
                 author = "Grand-Duc, Niabot",
                 url = "https://commons.wikimedia.org/wiki/File:Rana_esculenta_on_Nymphaea_edit.JPG".toUri(),
                 license = "CC BY 3.0",
                 authorUrl = "https://commons.wikimedia.org/wiki/User:Grand-Duc".toUri(),
-                caption = "Teichfrosch"
+                caption = "Kleiner Wasserfrosch"
             )
         ),
         season = Season.SUMMER,
         isDifficult = true,
         audioAsset = AudioAsset(
-            "asset:///teichfrosch.mp3".toUri(),
-            "Quaken",
+            "asset:///amphibian_ff61ea2f_5da08c2801.mp3".toUri(),
+            "Rufe",
             "CC BY-SA 3.0",
-            "T. Trilar (PMSL)"
-        )
+            "Günther, Rainer",
+            "Kleiner Wasserfrosch")
     ),
     SpeciesEntry(
         22, "Tagpfauenauge", Gender.NEUTRUM,
